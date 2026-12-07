@@ -1,24 +1,43 @@
-export type PersonalKind = '她的表达' | '被观看的时刻' | '结构背景'
-export type SocialKind = '回应' | '行动' | '仍在争议'
+export type Chapter = 1 | 2 | 3 | 4 | 5
 
-export interface PersonalEvent {
-  id: string
-  year: string
-  kind: PersonalKind
-  title: string
-  description: string
-  tags: string[]
+export type Placement =
+  | 'china-about' | 'china-self' | 'joseon-about' | 'joseon-self' | 'japan-about' | 'japan-self'
+  | 'publication' | 'personal' | 'media' | 'responses' | 'korea' | 'background' | 'international'
+
+export interface ArchiveQuote {
+  text: string
+  translationKind: string
+  translation: string
+  attribution?: string
 }
 
-export interface SocialEvent {
+export interface ArchiveCard {
   id: string
-  year: string
-  kind: SocialKind
   title: string
-  happened: string
-  response: string
-  unresolved: string
-  relatedPersonalIds: string[]
+  chapter: Chapter
+  placement: Placement
+  date: string
+  sortDate?: string
+  actor: string
+  archive: string
+  body: string
+  displaySections?: { label: string; text: string }[]
+  source: string
+  quote?: ArchiveQuote
+  context?: { situation: string; actors: string; action: string }
 }
 
-export interface Connection { id: string; personalId: string; socialId: string; removed?: boolean }
+export interface Relation {
+  id: string
+  from: string
+  to: string
+  type: string
+  basis: string
+  basisSource: { kind: 'document'; cardId: string } | { kind: 'chapter' }
+}
+
+export interface Connection {
+  id: string
+  personalId: string
+  socialId: string
+}

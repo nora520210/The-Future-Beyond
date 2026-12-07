@@ -5,7 +5,7 @@ import type { Connection } from '../types'
 type Point = { x: number; y: number }
 type Line = {
   id: string
-  past: Point
+  past?: Point
   later: Point
   pastBreak: Point
   laterBreak: Point
@@ -17,6 +17,8 @@ type Props = {
   connections: Connection[]
   nodes: RefObject<Record<string, HTMLButtonElement | null>>
   lateZone: RefObject<HTMLElement | null>
+  blankSource?: string
+  layoutKey: string
 }
 
 function centerInLayer(node: Element, layer: DOMRect): Point {
@@ -32,23 +34,27 @@ function curve(from: Point, to: Point) {
   return `M ${from.x} ${from.y} C ${middleX} ${from.y}, ${middleX} ${to.y}, ${to.x} ${to.y}`
 }
 
-export function ConnectionLayer({ connections, nodes, lateZone }: Props) {
+export function ConnectionLayer({ connections, nodes, lateZone, blankSource, layoutKey }: Props) {
   const svgRef = useRef<SVGSVGElement>(null)
   const [lines, setLines] = useState<Line[]>([])
 
   useLayoutEffect(() => {
     const svg = svgRef.current
     const zone = lateZone.current
-    if (!svg || !zone || connections.length === 0) {
+    if (!svg || !zone || (!connections.length && !blankSource)) {
       setLines([])
       return
     }
 
-    const anchors = connections.flatMap(connection => {
+    const anchors: { id: string; past?: Element; later: Element }[] = connections.flatMap(connection => {
       const past = nodes.current[connection.personalId]?.querySelector('.event-node')
       const later = nodes.current[connection.socialId]?.querySelector('.event-node')
       return past && later ? [{ id: connection.id, past, later }] : []
     })
+    if (blankSource) {
+      const later = nodes.current[blankSource]?.querySelector('.event-node')
+      if (later) anchors.push({ id: `blank-${blankSource}`, later })
+    }
 
     const measure = () => {
       const layer = svg.getBoundingClientRect()
@@ -58,21 +64,24 @@ export function ConnectionLayer({ connections, nodes, lateZone }: Props) {
       }
 
       const gap = zone.getBoundingClientRect()
-      const withinLayer = ({ y }: Point) => y >= 0 && y <= layer.height
+      const withinTimeline = (point: Point, node: Element) => {
+        const bounds = node.closest('.timeline')?.getBoundingClientRect()
+        return !!bounds && point.y >= bounds.top - layer.top && point.y <= bounds.bottom - layer.top
+      }
       const clampY = (y: number) => Math.max(0, Math.min(layer.height, y))
 
       setLines(anchors.map(anchor => {
-        const past = centerInLayer(anchor.past, layer)
+        const past = anchor.past && centerInLayer(anchor.past, layer)
         const later = centerInLayer(anchor.later, layer)
-        const breakY = (clampY(past.y) + clampY(later.y)) / 2
+        const breakY = past ? (clampY(past.y) + clampY(later.y)) / 2 : clampY(later.y)
         return {
           id: anchor.id,
           past,
           later,
           pastBreak: { x: gap.left - layer.left - 3, y: breakY },
           laterBreak: { x: gap.right - layer.left + 8, y: breakY },
-          showPast: withinLayer(past),
-          showLater: withinLayer(later),
+          showPast: !!past && !!anchor.past && withinTimeline(past, anchor.past),
+          showLater: withinTimeline(later, anchor.later),
         }
       }))
     }
@@ -91,7 +100,7 @@ export function ConnectionLayer({ connections, nodes, lateZone }: Props) {
     resizeObserver.observe(zone)
     for (const anchor of anchors) {
       for (const node of [anchor.past, anchor.later]) {
-        const track = node.closest('.timeline-track')
+        const track = node?.closest('.timeline-track')
         if (track) resizeObserver.observe(track)
       }
     }
@@ -103,7 +112,7 @@ export function ConnectionLayer({ connections, nodes, lateZone }: Props) {
       resizeObserver.disconnect()
       cancelAnimationFrame(frame)
     }
-  }, [connections, lateZone, nodes])
+  }, [connections, lateZone, nodes, blankSource, layoutKey])
 
   return (
     <svg ref={svgRef} className="connection-layer" aria-hidden="true">
@@ -113,12 +122,12 @@ export function ConnectionLayer({ connections, nodes, lateZone }: Props) {
             <path className="connection-path" pathLength={1} d={curve(line.later, line.laterBreak)} />
             <circle className="absence-dot" cx={line.laterBreak.x - 4} cy={line.laterBreak.y} r={2.5} />
           </g>
-          <path
+          {line.past && <path
             className="connection-path connection-echo"
             pathLength={1}
             visibility={line.showPast ? 'visible' : 'hidden'}
             d={curve(line.pastBreak, line.past)}
-          />
+          />}
         </g>
       ))}
     </svg>
