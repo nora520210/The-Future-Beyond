@@ -7,8 +7,10 @@ import { EventDetail } from './components/EventDetail'
 import { ConnectionLayer } from './components/ConnectionLayer'
 import { RelationPanel } from './components/RelationPanel'
 import { ConstellationView } from './components/ConstellationView'
+import { CinematicStage, RevealText } from './components/CinematicStage'
 import type { ArchiveCard, Chapter, Connection, Relation } from './types'
 import './styles.css'
+import './cinematic.css'
 
 const chapters = [
   { id: 1, title: '谁书写了女性？', english: 'Who Wrote Her?' },
@@ -157,16 +159,17 @@ export default function App() {
 
   const heading = current && <div className="chapter-heading">
     <p>第 {current.id} 章</p>
-    <h1 tabIndex={-1} ref={chapterHeading}>{current.title}</h1>
+    <h1 key={current.id} tabIndex={-1} ref={chapterHeading} aria-label={current.title}><RevealText text={current.title} /></h1>
     <span lang="en">{current.english}</span>
     {chapter === 4 && <a className="social-jump" href="#social-timeline">跳到社会时间</a>}
   </div>
 
-  return <div className={`work-shell ${timelineChapter ? 'has-timelines' : ''}`}>
+  return <div className={`work-shell ${timelineChapter ? 'has-timelines' : ''}`} data-chapter={chapter}>
+    <CinematicStage chapter={chapter} />
     {chapter === 0 ? (
       <main className="opening">
         <div className="opening-content">
-          <h1>身后未来 <em lang="en">The Future After Death</em></h1>
+          <h1 aria-label="身后未来 The Future After Death"><RevealText text="身后未来" /> <em lang="en">The Future After Death</em></h1>
           <blockquote>世界或许终于有时间重新理解她们，<br />她们却再也没有时间生活在一个更加理解她们的世界里。</blockquote>
           <button className="enter-button" onClick={() => go(1)}>进入时间之间</button>
           <p className="content-note">内容提示：本作品涉及死亡、网络暴力与性别化伤害。你可随时跳过材料或退出。</p>

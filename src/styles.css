@@ -1,16 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Noto+Serif+SC:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap');
 
 :root {
   color-scheme: dark;
-  font-family: 'Space Grotesk', 'Noto Serif SC', system-ui, sans-serif;
-  --background: #0a0f16;
-  --surface: #111922;
-  --line: #c6d0d538;
-  --text: #e4e8e9;
-  --muted: #acb7bf;
-  --accent: #d6c6a1;
+  font-family: 'Outfit', system-ui, sans-serif;
+  --background: #050506;
+  --surface: #12100edb;
+  --line: #e9cfb331;
+  --text: #fff6ed;
+  --muted: #c2b8b0;
+  --accent: #e2b28a;
   --serif: 'Noto Serif SC', 'Songti SC', serif;
-  --mono: 'DM Mono', monospace;
+  --mono: 'Outfit', system-ui, sans-serif;
   color: var(--text);
   background: var(--background);
 }
