@@ -1120,6 +1120,57 @@ function finishReading(){
  go(4,false,true)
  offerThread(id)
 }
+let revealGeneration=0
+function openSocialTime(oldNodes,oldSprites){
+ const token=++revealGeneration
+ opening=true
+ const start=performance.now()
+ const buttons=stage.querySelectorAll('.bud')
+ const ids=currentIds()
+ const width=innerWidth,height=innerHeight
+ const duration=1450
+ gauze.animate([{opacity:0},{opacity:.86}],{duration})
+ stage.classList.add('turning')
+ for(const part of stage.querySelectorAll('.wing,.axis,.turn,.trail')){
+  part.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],{duration})
+ }
+ function reveal(now){
+  if(!opening||token!==revealGeneration)return
+  const t=Math.min(1,(now-start)/duration)
+  const ease=u=>u*u*(3-2*u)
+  const left=ease(Math.min(1,t*1.45))
+  const right=ease(Math.max(0,(t-.36)/.64))
+  moving.clearRect(0,0,width,height)
+  moving.save()
+  moving.globalCompositeOperation='source-over'
+  for(const [j,id] of personalIds.entries()){
+   if(ids.includes(id))continue
+   const hidden=oldSprites[j]
+   moving.globalAlpha=1-left
+   moving.drawImage(hidden.image,oldNodes[j][0]*width-hidden.center,0,hidden.width,hidden.height)
+  }
+  sprites.forEach((sprite,k)=>{
+   const [x,y]=nodes[k]
+   const prev=personalIds.indexOf(ids[k])
+   const dx=prev<0?width*.19*(1-right):(oldNodes[prev][0]-x)*width*(1-left)
+   const dy=prev<0?0:(oldNodes[prev][1]-y)*height*(1-left)
+   const scale=prev<0?1:1+(oldSprites[prev].r/sprite.r-1)*(1-left)
+   const alpha=prev<0?right:1
+   moving.globalAlpha=alpha
+   moving.drawImage(sprite.image,x*width+dx-sprite.center*scale,y*height+dy-sprite.y*scale,sprite.width*scale,sprite.height*scale)
+   buttons[k].style.translate=dx+'px '+(dy+sprite.r*(scale-1))+'px'
+   buttons[k].style.opacity=alpha
+  })
+  moving.restore()
+  if(t<1)requestAnimationFrame(reveal)
+  else{
+   opening=false
+   stage.classList.remove('turning')
+   animateDust(now)
+  }
+ }
+ reveal(start)
+}
 let transition=null
 let hoverIndex=-1
 let pointerX=0,pointerY=0
@@ -1631,6 +1682,16 @@ function nextPair(id){
  return options.find(k=>k.split('-').every(x=>currentIds().includes(x)))||options[0]
 }
 function offerThread(id){
+ if(opening){
+  const token=revealGeneration
+  function afterOpening(){
+   if(token!==revealGeneration||page!==4)return
+   if(opening)requestAnimationFrame(afterOpening)
+   else if(!modal.open)offerThread(id)
+  }
+  requestAnimationFrame(afterOpening)
+  return
+ }
  focusTarget=null
  if(page!==4||personalView())return
  invitation=id
@@ -1939,6 +2000,7 @@ function hangSilk(ms){
 let curtain=null,regionRun=null
 const scene=document.querySelector('#scene')
 function endPassage(){
+ revealGeneration++
  if(curtain)curtain.remove()
  curtain=null
  opening=false
@@ -2006,7 +2068,9 @@ function changeRegion(next){
 function go(i,translating=false,unfold=false){
  stopRegion()
  endPassage()
- const outgoing=!translating&&!reduced.matches&&(i!==page||unfold)?captureScene():null
+ const gather=i===4&&!translating&&!reduced.matches&&(page===3||unfold)&&finished.size===4&&nodes.length===4
+ const oldNodes=gather?nodes:null,oldSprites=gather?sprites.slice():null
+ const outgoing=!gather&&!translating&&!reduced.matches&&i!==page?captureScene():null
  readingId=null
  transition=null
  hoverIndex=-1
@@ -2085,7 +2149,8 @@ function go(i,translating=false,unfold=false){
  loose=null
  if(i===4&&!personalView())bindWeaving()
  else paint()
- if(outgoing)slideLeft(outgoing)
+ if(gather)openSocialTime(oldNodes,oldSprites)
+ else if(outgoing)slideLeft(outgoing)
 }
 const air=document.createElement('canvas')
 canvas.after(air)
@@ -2279,57 +2344,128 @@ function cocoon(x,y,r,tilt,cool,lit,ctx,particles){
  ctx.restore()
 }
 // Warped, irregular cells form a continuous openwork veil around the hanging cocoons.
+// All scenes meet at the same height and tangent. Only the interior folds vary.
+const warp=document.createElement('canvas')
+gauze.before(warp)
+warp.setAttribute('aria-hidden','true')
+let warpKey='',warpDust=[]
+function fibreHeight(scene,u,v,phase){
+ const s=tau*u,fold=Math.sin(Math.PI*u)**2
+ const join=.745+.075*v+.024*Math.sin(phase)+.038*Math.sin(s+v*2)
+ const shape=scene===4?3:scene
+ const rise=[.105,.055,.184,.073,.073,.048,.07,.127][shape]
+ const crest=[.8,2.15,1.4,2.8,2.8,1.67,.9,2.85][shape]
+ const fan=[.13,.18,.235,.145,.145,.085,.12,.24][shape]
+ const local=.736+rise*Math.sin(s+crest+1.6*v)+.043*Math.sin(2*s+phase+v*3)+fan*v
+ const late=scene===6?.795+.028*Math.sin(u*8+v*3)+.016*Math.cos(u*18-v*4)+v*.118:
+  .83+.11*Math.sin(6*u+v*2)+.07*Math.cos(11*u-v)+v*.25
+ return join+fold*((scene>=6?late:local)-join)
+}
+function paintWarp(w,h,d){
+ const key=[page,w,h,d].join(':')
+ if(key!==warpKey){
+  warpKey=key
+  warp.width=Math.round(w*d);warp.height=Math.round(h*d)
+  const c=warp.getContext('2d')
+  c.scale(warp.width/w,warp.height/h)
+  c.globalCompositeOperation='lighter'
+  const old=seed
+  seed=8377
+  const start=motes.length
+  const steps=Math.max(110,Math.ceil(w/5))
+  for(let k=0;k<124;k++){
+   const v=random()-.5,phase=tau*random()
+   const shade=k%5<2?gold:blue
+   const weight=k%23===0?1.04:k%4===0?.63:.36
+   c.strokeStyle=shade
+   c.lineWidth=weight
+   c.globalAlpha=weight>.9?.19:.092
+   c.beginPath()
+   for(let j=0;j<=steps;j++){
+    const u=j/steps,x=w*u,y=h*fibreHeight(page,u,v,phase)
+    c.lineTo(x,y)
+    if(j>1&&j<steps-1&&random()<.074){
+     mote(x,y,shade,.95,true,.48+random()*.88,.39)
+     motes[motes.length-1].warp=true
+    }
+   }
+   c.stroke()
+  }
+  warpDust=motes.splice(start)
+  seed=old
+ }
+ for(const p of warpDust){p.dx=p.dy=0;motes.push(p)}
+}
+// Scattered seeds and their bisectors form a different polygon for each opening.
 function coverSilk(c,w,h){
- const mobile=w<=700
- const previous=seed
- seed=7216
+ const mobile=w<=700,previous=seed
+ seed=49281
  c.save()
- const left=w*(mobile?.025:.414),top=mobile?h*.38:-h*.09
- const width=w-left,height=h-top
- c.translate(left,top)
- const tint=c.createLinearGradient(0,0,width,0)
- tint.addColorStop(0,'#dbd0ec00')
- tint.addColorStop(.18,'#c5bacc83')
- tint.addColorStop(.65,'#eaded7')
- tint.addColorStop(1,'#bdc5eaab')
- c.strokeStyle=tint
  c.globalCompositeOperation='lighter'
- const rows=7,cols=5
- const points=Array.from({length:rows+1},(_,j)=>Array.from({length:cols+1},(_,i)=>{
-  const u=(i-.45+random()*.47)/4.28,v=(j-.65+random()*.48)/5.94
-  return [width*(u+.075*Math.sin(v*8+u*4)),height*(v+.063*Math.cos(u*7-v*6))]
- }))
+ const left=mobile?-.05:.125,top=mobile?.1:-.11
+ const width=w*(1.14-left),height=h*(1.22-top)
+ c.translate(w*left,h*top)
+ const randPoint=()=>[random()*width,random()*height]
  const mix=(a,b,s)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s]
- for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-  const corners=[points[j][i],points[j][i+1],points[j+1][i+1],points[j+1][i]]
-  const centre=mix(mix(corners[0],corners[2],.5),mix(corners[1],corners[3],.5),.5)
-  const open=.43+random()*.48
-  const edge=Array.from({length:24},(_,n)=>{
-   const k=Math.floor(n/6)
-   const a=mix(corners[k],corners[(k+1)%4],n%6/6)
-   return mix(a,centre,.21*(1-Math.sin(Math.PI*(n%6)/6)))
+ const sites=[]
+ for(let i=0;i<110;i++){
+  const p=randPoint()
+  const gap=(.047+.065*random())*Math.min(width,height)
+  if(sites.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>gap))sites.push(p)
+ }
+ function cell(p){
+  let ring=[[0,0],[width,0],[width,height],[0,height]]
+  for(const q of sites){
+   if(q===p)continue
+   const mid=mix(p,q,.5)
+   const side=a=>(a[0]-mid[0])*(q[0]-p[0])+(a[1]-mid[1])*(q[1]-p[1])
+   const next=[]
+   for(let n=0;n<ring.length;n++){
+    const a=ring[n],b=ring[(n+1)%ring.length],da=side(a),db=side(b)
+    if(da<=0)next.push(a)
+    if((da<=0)!==(db<=0))next.push(mix(a,b,da/(da-db)))
+   }
+   ring=next
+  }
+  return ring
+ }
+ const fade=c.createLinearGradient(0,height*.6,width*.8,-height*.08)
+ fade.addColorStop(0,'#d8c7e500');fade.addColorStop(.29,'#dbd1f024')
+ fade.addColorStop(.58,'#c1c6e89c');fade.addColorStop(1,'#f7e5d4dc')
+ c.strokeStyle=fade
+ for(const p of sites){
+  const corners=cell(p)
+  const margin=.13+.41*random()
+  const edge=corners.flatMap((a,n)=>{
+   const b=corners[(n+1)%corners.length]
+   return [mix(a,p,margin*.42),mix(a,b,.31),mix(a,b,.68)]
   })
   let last=edge
-  for(let l=0;l<18;l++){
-   const layer=edge.map((p,n)=>{
-    const s=open+(1-open)*(1-l/17)+noise()*.13
-    return mix(centre,mix(p,edge[(n+1)%24],noise()*.93),s)
-   })
+  const density=8+Math.floor(random()*14)
+  for(let j=0;j<density;j++){
+   const layer=edge.map((a,i)=>mix(mix(a,edge[(i+1)%edge.length],noise()*.78),p,margin*j/density+.11*noise()))
    c.beginPath()
-   for(let n=0;n<24;n++){
-    c.moveTo(...layer[n]);c.lineTo(...layer[(n+1)%24])
-    if(random()<.5)c.lineTo(...last[n])
+   for(let i=0;i<layer.length;i++){
+    c.moveTo(...layer[i]);c.lineTo(...layer[(i+1)%layer.length])
+    if(random()<.4)c.lineTo(...last[i])
    }
-   c.globalAlpha=.055+random()*.14
-   c.lineWidth=.32+random()*.43
-   c.stroke()
+   c.globalAlpha=.061+.14*random();c.lineWidth=.3+.42*random();c.stroke()
    last=layer
+  }
+  // Irregular, very fine bridles across the open centre of each cell.
+  const anchor=()=>last[Math.floor(random()*last.length)]
+  const centre=mix(p,anchor(),.27)
+  for(let j=0;j<10;j++){
+   const a=anchor(),b=anchor()
+   const knot=mix(centre,mix(a,b,.5),random()*.8)
+   c.beginPath();c.moveTo(...a);c.lineTo(...knot);c.lineTo(...b)
+   if(j%3===0){c.moveTo(...knot);c.lineTo(...mix(centre,anchor(),.75))}
+   c.lineWidth=.26+.27*random();c.globalAlpha=.105+.17*random();c.stroke()
   }
  }
  c.restore()
  seed=previous
 }
-
 function paint(){
  updateCloth()
  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2)
@@ -2343,6 +2479,7 @@ function paint(){
  clouds.length=0
  sprites.length=0
  motes.length=0
+ paintWarp(w,h,d)
  seed=213
  function silk(start,end,y,drop,count){
   beam(ctx,start*w,y*h,end*w,y*h,drop*h*.75,count*h*.002)
@@ -2412,6 +2549,16 @@ function paint(){
   }
   if(page===7&&note)silk(0,1,.76,.09,35)
  }
+ // Fade scene-specific layers into the shared fibres before each seam.
+ if([0,2,5,6,7].includes(page)){
+  const fade=ctx.createLinearGradient(0,0,w,0)
+  fade.addColorStop(0,'#0000');fade.addColorStop(.105,'#000')
+  fade.addColorStop(.895,'#000');fade.addColorStop(1,'#0000')
+  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-in'
+  ctx.fillStyle=fade;ctx.fillRect(0,0,w,h);ctx.restore()
+  for(const p of motes)if(!p.warp&&p.owner===undefined)
+   p.opacity*=Math.max(0,Math.min(1,p.x/(w*.105),(w-p.x)/(w*.105)))
+ }
  animateDust(performance.now())
 }
 function animateDust(ms){
@@ -2426,12 +2573,12 @@ function animateDust(ms){
   if(p.fiber&&(wake.length||Math.abs(p.dx)+Math.abs(p.dy)>.01))stir(p,ms)
   if(p.owner!==undefined&&!p.fiber&&clouds[p.owner].amount>.25)continue
   const drop=page===6&&p.owner!==undefined?clouds[p.owner].drop:0
-  if(page===6&&(p.owner===undefined?p.x>innerWidth*(.12+.79*pulled)/.91:clouds[p.owner].hidden))continue
+  if(page===6&&!p.warp&&(p.owner===undefined?p.x>innerWidth*(.12+.79*pulled)/.91:clouds[p.owner].hidden))continue
   const a=t*p.speed+p.phase
   moving.fillStyle=p.color
   moving.globalAlpha=p.opacity*(page===4&&p.fiber?.46+.09*Math.sin(1.5*a):.6+.35*Math.sin(3*a))
   moving.fillRect(p.x+p.dx+p.spread*Math.cos(a),p.y+drop+p.dy+p.spread*Math.sin(a*1.7),p.size,p.size)
-  if(page===6&&p.fiber&&p.phase<.21)glimmer(p.x+p.dx,p.y+p.dy+drop,p.phase*620,t,1.26)
+  if(page===6&&!p.warp&&p.fiber&&p.phase<.21)glimmer(p.x+p.dx,p.y+p.dy+drop,p.phase*620,t,1.26)
  }
 
  if(loose){
