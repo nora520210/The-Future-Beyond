@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>身后未来 · 丝</title>
 <!-- 汇文明朝体 · 特里王 / ZeoSeven Fonts 256 -->
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/256/main/result.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&amp;display=swap" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% 50%,#19151b,#09090e 65%);color:#f6e9d7;font:16px/1.8 "Songti SC",serif;min-height:100svh}
 button,input{font:inherit;color:inherit;background:none;border:0;letter-spacing:.12em;padding:9px;cursor:pointer}button:hover,button:focus-visible,.active{color:#ffc285;text-decoration:underline;text-underline-offset:8px}
@@ -96,7 +97,7 @@ dialog.fabric article{background:#100d1852;box-shadow:0 0 35px 24px #100d1852}
 .pair-links button{font-size:14px;text-align:left;border-top:1px solid #fde8b733;color:#efc7a1}
 /* Silk exhibition */
 :root{--book:"Baskerville","Palatino Linotype","Palatino","Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;--display:"Didot","Bodoni 72",var(--book);--honey:#e8c69c}
-body{background:radial-gradient(ellipse at 74% 50%,#19172580,transparent 63%),radial-gradient(ellipse at 24% 60%,#271a1744,transparent 45%),#07070b;font-family:var(--book);font-weight:400;color:#f5ebdb;text-rendering:optimizeLegibility}
+:root{--night:radial-gradient(ellipse at 74% 50%,#19172580,transparent 63%),radial-gradient(ellipse at 24% 60%,#271a1744,transparent 45%),#07070b}body{background:var(--night);font-family:var(--book);font-weight:400;color:#f5ebdb;text-rendering:optimizeLegibility}
 header,footer{left:4.6%;right:4.6%;font-size:14px}
 header{border:none;top:3.6%;gap:1.5vw}footer{bottom:3.3%}
 #brand{margin-right:auto;letter-spacing:.22em}#extra{margin:0;font-size:.92em}
@@ -172,6 +173,31 @@ html:lang(zh-CN) :is(h1,h2,.wing strong,#brand){font-family:"Huiwen-mincho","汇
 #unroll{position:absolute;top:86%;width:100%;pointer-events:none;color:#ffe6c4;letter-spacing:.1em;font-size:14px;text-shadow:0 0 6px #080611,0 0 12px #080611}
 @media(max-width:760px){.bud.future{width:44%}.future span{padding-top:4px;font-size:13px}#unroll{font-size:12px}#selvage span{width:40px;height:40px}}
 @media(max-height:540px){.future span{font-size:11px}#unroll{top:84%;font-size:11px}#selvage span{width:34px;height:34px}}
+/* Prefer installed Bellagia faces. The hosted fallback keeps cursive joins intact. */
+@font-face{font-family:"Bellagia Local";src:local("Bellagia"),local("Bellagia Regular"),local("Bellagia-Regular"),local("Bellagia Script"),local("Bellagia Display");font-display:swap}
+html:lang(en) :is(.hero h1,h1,.wing strong){
+ font-family:"Bellagia Local","Bellagia","Allura","Snell Roundhand",cursive;
+ font-style:normal;font-weight:400;letter-spacing:0;line-height:1.22;
+ font-synthesis:none;font-kerning:normal;font-variant-ligatures:common-ligatures contextual;
+}
+html:lang(en) .hero h1{font-size:clamp(60px,7vw,132px);max-width:6.5em;line-height:1.08}
+html:lang(en) section h1,html:lang(en) .center h1{font-size:clamp(38px,4.1vw,78px)}
+html:lang(en) .wing strong{font-size:clamp(30px,3vw,54px)}
+@media(max-width:760px){
+ html:lang(en) .hero h1{font-size:clamp(46px,12vw,64px)}
+ html:lang(en) section h1,html:lang(en) .center h1{font-size:clamp(31px,8.6vw,45px)}
+ html:lang(en) .wing strong{font-size:clamp(22px,6vw,32px)}
+}
+@media(max-height:540px){
+ html:lang(en) .hero h1{font-size:clamp(36px,10vh,54px)}
+ html:lang(en) section h1,html:lang(en) .center h1{font-size:30px}
+ html:lang(en) .wing strong{font-size:23px}
+}
+.passage-wrap,.passage,.filament{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.passage-wrap{z-index:1;isolation:isolate}
+.passage{background:var(--night)}
+.filament svg{width:100%;height:100%}
+.filament path{vector-effect:non-scaling-stroke;stroke-width:.7px}
 </style>
 <canvas></canvas><header><button id="brand" onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button id="contents" onclick="menu()">目录</button><button class="language" onclick="switchLanguage()">EN</button></header><main></main><footer></footer>
 <dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><button class="language" onclick="switchLanguage()">EN</button><div id="reader"></div></dialog>
@@ -1084,58 +1110,9 @@ function finishReading(){
   stage.querySelectorAll('.bud')[personalIds.indexOf(id)].focus({preventScroll:true})
   return
  }
- const oldNodes=nodes
- const oldSprites=sprites.slice()
  offset.fill(0)
- go(4)
+ go(4,false,true)
  offerThread(id)
- if(reduced.matches)return
- opening=true
- const start=performance.now()
- const buttons=stage.querySelectorAll('.bud')
- const ids=currentIds()
- const width=innerWidth,height=innerHeight
- const duration=1450
- stage.classList.add('turning')
- for(const part of stage.querySelectorAll('.wing,.axis,.turn,.trail')){
-  part.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],{duration})
- }
- function reveal(now){
-  if(!opening)return
-  const t=Math.min(1,(now-start)/duration)
-  const ease=u=>u*u*(3-2*u)
-  const left=ease(Math.min(1,t*1.45))
-  const right=ease(Math.max(0,(t-.36)/.64))
-  moving.clearRect(0,0,width,height)
-  moving.save()
-  moving.globalCompositeOperation='source-over'
-  for(const [index,id] of personalIds.entries()){
-   if(ids.includes(id))continue
-   const hidden=oldSprites[index]
-   moving.globalAlpha=1-left
-   moving.drawImage(hidden.image,oldNodes[index][0]*width-hidden.center,0,hidden.width,hidden.height)
-  }
-  sprites.forEach((sprite,k)=>{
-   const [x,y]=nodes[k]
-   const prev=personalIds.indexOf(ids[k])
-   const dx=prev<0?(k<3?-1:1)*width*.19*(1-right):(oldNodes[prev][0]-x)*width*(1-left)
-   const dy=prev<0?0:(oldNodes[prev][1]-y)*height*(1-left)
-   const scale=prev<0?1:1+(oldSprites[prev].r/sprite.r-1)*(1-left)
-   const alpha=prev<0?right:1
-   moving.globalAlpha=alpha
-   moving.drawImage(sprite.image,x*width+dx-sprite.center*scale,y*height+dy-sprite.y*scale,sprite.width*scale,sprite.height*scale)
-   buttons[k].style.translate=dx+'px '+(dy+sprite.r*(scale-1))+'px'
-   buttons[k].style.opacity=alpha
-  })
-  moving.restore()
-  if(t<1)requestAnimationFrame(reveal)
-  else{
-   opening=false
-   stage.classList.remove('turning')
-   animateDust(now)
-  }
- }
- reveal(start)
 }
 let transition=null
 let hoverIndex=-1
@@ -1539,11 +1516,16 @@ function luminousSilk(t){
  moving.save()
  moving.globalCompositeOperation='lighter'
  if(page===4){
+  moving.globalCompositeOperation="source-over"
   const d=discSize/1000
   for(const [x,y,phase] of glints){
    const px=innerWidth*.5+x*d,py=innerHeight+y*d
    if(px<0||px>innerWidth||py<0||py>innerHeight)continue
-   glimmer(px+Math.cos(t+phase)*1.5,py+Math.sin(t+phase),phase,t,1.18)
+   // Fixed to the curve: subtle changes in reflected light, without a flare.
+   const sheen=.5+.5*Math.sin(phase+t*.54)
+   moving.globalAlpha=.13+.105*sheen
+   moving.fillStyle=phase%3>1?'#e7c8aa':'#c1bed9'
+   moving.fillRect(px-.55,py-.55,1.1,1.1)
   }
  }
  if(page===6&&unfurled<4){
@@ -1596,9 +1578,12 @@ function updateCloth(){
    const b=a+.7+rand()*3.9
    const [x,y]=rim(a),[u,v]=rim(b)
    const curl=(rand()-.5)*210
-   const f=(i*.618034+layer*.37)%1,g=1-f
+   // Small groups on selected fibres make the weave legible without filling the gaps.
+   if(i%9===0)for(let j=0;j<4;j++){
+   const f=.035+.84*((i*.618034+layer*.37)%1)+j*.013,g=1-f
    glints.push([g**3*x+3*g*g*f*(x*.72+curl)+3*g*f*f*u*.67+f**3*u,
-    g**3*y+3*g*g*f*y*.78+3*g*f*f*(v*.63-curl)+f**3*v,i*4.12+layer])
+    g**3*y+3*g*g*f*y*.78+3*g*f*f*(v*.63-curl)+f**3*v,i*4.12+layer+j*.22])
+   }
    c.beginPath()
    c.moveTo(x,y)
    c.bezierCurveTo(x*.72+curl,y*.78,u*.67,v*.63-curl,u,v)
@@ -1615,7 +1600,7 @@ function updateCloth(){
    c.lineWidth=.56;c.globalAlpha=.029;c.stroke()
   }
  }
- for(let i=0;i<460;i++)glints.push([...rim(Math.PI+i*Math.PI/460,460+7*Math.sin(i*50)),i*2.31])
+
  veil(0)
  Object.keys(relations).forEach((key,i)=>{if(woven.has(key))veil(i+1)})
  c.restore()
@@ -1632,7 +1617,7 @@ function updateCloth(){
  c.globalAlpha=.42;c.lineWidth=1.1
  c.beginPath();c.moveTo(0,-650);c.lineTo(0,-485)
  c.stroke();c.beginPath();c.arc(0,-477,8,0,tau);c.stroke()
- if(grew&&!reduced.matches)gauze.animate([{opacity:.54},{opacity:.94},{opacity:.86}],{duration:950})
+ if(grew&&!reduced.matches)gauze.animate([{opacity:.78},{opacity:.86}],{duration:1100})
 }
 let invitation=null
 function nextPair(id){
@@ -1942,8 +1927,71 @@ function hangSilk(ms){
  })
 }
 
-function go(i,translating=false){
+// Freeze the outgoing scene only. The next scene stays live below the advancing edge.
+let curtain=null
+function endPassage(){
+ if(curtain)curtain.remove()
+ curtain=null
  opening=false
+}
+function captureScene(){
+ const layer=document.createElement('div')
+ layer.className='passage'
+ layer.inert=true
+ layer.setAttribute('aria-hidden','true')
+ const still=document.createElement('canvas')
+ still.width=canvas.width;still.height=canvas.height
+ const c=still.getContext('2d')
+ const w=still.width,h=still.height
+ if(!gauze.hidden){
+  const size=discSize*w/innerWidth
+  c.drawImage(gauze,(w-size)/2,h-.65*size,size,size*1.3)
+ }
+ c.save()
+ if(page===6){
+  c.beginPath();c.rect(0,0,w*(.12+.79*pulled)/.91,h);c.clip()
+ }
+ c.drawImage(canvas,0,0)
+ c.restore()
+ c.drawImage(air,0,0)
+ const previous=stage.cloneNode(true)
+ layer.append(still,previous)
+ const ribbon=document.createElement('div')
+ ribbon.className='filament'
+ // Fine fibres run in the direction of travel, with their tips just ahead of the reveal.
+ const lines=Array.from({length:32},(_,k)=>{
+  const d=Math.sin(k*23.3),e=Math.cos(k*13.1)
+  return '<path d="M -10 '+(55+d*16)+' C 22 '+(38+e*15)+' 66 '+(70+d*17)+' 106 '+(48+e*10)+'" stroke="'+(k%3?'#f5c68c':'#c9c4fb')+'" stroke-opacity="'+(.13+.09*d)+'" />'
+ })
+ ribbon.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">'+lines.join('')+'</svg>'
+ const cover=document.createElement('div')
+ cover.className='passage-wrap'
+ cover.inert=true
+ cover.append(layer,ribbon)
+ return {cover,layer,ribbon}
+}
+function extendRight({cover,layer,ribbon}){
+ opening=true
+ curtain=cover
+ document.body.append(cover)
+ const duration=1000,easing='cubic-bezier(.48,.04,.23,1)'
+ const motion={duration,easing,fill:'both'}
+ layer.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}],motion)
+ ribbon.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],motion)
+ ribbon.animate([{opacity:0},{opacity:.85,offset:.32},{opacity:.64,offset:.6},{opacity:0}],{duration})
+ document.querySelector('footer').animate([{opacity:0,transform:'translateX(-16px)'},{opacity:1,transform:'translateX(0)'}],{duration:560,delay:340,fill:'backwards'})
+ function reveal(now){
+  if(curtain!==cover)return
+  if(now-start<duration)requestAnimationFrame(reveal)
+  else endPassage()
+ }
+ const start=performance.now()
+ requestAnimationFrame(reveal)
+}
+
+function go(i,translating=false,unfold=false){
+ endPassage()
+ const outgoing=!translating&&!reduced.matches&&(i!==page||unfold)?captureScene():null
  readingId=null
  transition=null
  hoverIndex=-1
@@ -2022,6 +2070,7 @@ function go(i,translating=false){
  loose=null
  if(i===4&&!personalView())bindWeaving()
  else paint()
+ if(outgoing)extendRight(outgoing)
 }
 const air=document.createElement('canvas')
 canvas.after(air)
@@ -2312,9 +2361,9 @@ function animateDust(ms){
   if(page===6&&(p.owner===undefined?p.x>innerWidth*(.12+.79*pulled)/.91:clouds[p.owner].hidden))continue
   const a=t*p.speed+p.phase
   moving.fillStyle=p.color
-  moving.globalAlpha=p.opacity*(.6+.35*Math.sin(3*a))
+  moving.globalAlpha=p.opacity*(page===4&&p.fiber?.46+.09*Math.sin(1.5*a):.6+.35*Math.sin(3*a))
   moving.fillRect(p.x+p.dx+p.spread*Math.cos(a),p.y+drop+p.dy+p.spread*Math.sin(a*1.7),p.size,p.size)
-  if((page===4||page===6)&&p.fiber&&p.phase<.21)glimmer(p.x+p.dx,p.y+p.dy+drop,p.phase*620,t,1.26)
+  if(page===6&&p.fiber&&p.phase<.21)glimmer(p.x+p.dx,p.y+p.dy+drop,p.phase*620,t,1.26)
  }
 
  if(loose){
@@ -2337,5 +2386,5 @@ languageChrome()
 go(0)
 requestAnimationFrame(tick)
 modal.addEventListener('close',()=>{if(!modal.open){fromList=false;finishReading()}})
-onresize=()=>{opening=false;transition=null;stage.classList.remove("turning");if(page===6)go(6,true);else if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
+onresize=()=>{endPassage();transition=null;stage.classList.remove("turning");if(page===6)go(6,true);else if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
 </script></html>
