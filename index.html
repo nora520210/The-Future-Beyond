@@ -1995,7 +1995,7 @@ function hangSilk(ms){
  })
 }
 
-// Move two viewport-sized scenes along the same track. No wipe or opacity mask.
+// Share the outgoing snapshot and cleanup across entrance and chapter transitions.
 let curtain=null,regionRun=null
 const scene=document.querySelector('#scene')
 function endPassage(){
@@ -2017,7 +2017,7 @@ function captureScene(){
  })
  return outgoing
 }
-function slideChapter(outgoing,backward){
+function transitionChapter(outgoing,backward,entrance){
  opening=true
  const strip=document.createElement('div')
  strip.className='scene-track'
@@ -2026,7 +2026,10 @@ function slideChapter(outgoing,backward){
  const timing={duration:1080,easing:'cubic-bezier(.56,.05,.18,1)',fill:'both'}
  const shift=backward?100:-100
  const pose=x=>({transform:'translate3d('+x+'%,0,0)'})
- const moves=[strip.animate([pose(0),pose(shift)],timing),
+ const moves=entrance?[
+  strip.animate([{opacity:1},{opacity:0}],{duration:620,easing:'ease-in-out',fill:'both'}),
+  scene.animate([{opacity:0},{opacity:1}],{delay:520,duration:780,easing:'ease-in-out',fill:'both'})
+ ]:[strip.animate([pose(0),pose(shift)],timing),
   scene.animate([pose(-shift),pose(0)],timing)]
  const trip=curtain={remove(){strip.remove();for(const move of moves)move.cancel()}}
  moves[1].onfinish=()=>{if(curtain===trip)endPassage()}
@@ -2071,6 +2074,7 @@ function go(i,translating=false,unfold=false){
  endPassage()
  if(i===5&&page!==5&&page!==6)endpoint=eyeStart
  const backward=i<page&&!(page===7&&i===0)
+ const entrance=page===0&&i===1&&!modal.open
  const gather=i===4&&!translating&&!reduced.matches&&(page===3||unfold)&&finished.size===4&&nodes.length===4
  const oldNodes=gather?nodes:null,oldSprites=gather?sprites.slice():null
  const outgoing=!gather&&!translating&&!reduced.matches&&i!==page?captureScene():null
@@ -2163,7 +2167,7 @@ function go(i,translating=false,unfold=false){
  if(i===4&&!personalView())bindWeaving()
  else paint()
  if(gather)openSocialTime(oldNodes,oldSprites)
- else if(outgoing)slideChapter(outgoing,backward)
+ else if(outgoing)transitionChapter(outgoing,backward,entrance)
 }
 const air=document.createElement('canvas')
 canvas.after(air)
