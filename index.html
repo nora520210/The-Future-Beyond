@@ -197,6 +197,8 @@ html:lang(en) .wing strong{font-size:clamp(30px,3vw,54px)}
 .scene-track{z-index:5;pointer-events:none}
 .exchanging .archive-hit,.exchanging .label{pointer-events:none}
 .exchanging section{z-index:2;text-shadow:0 1px 12px #08070e}
+#thread{display:grid;place-items:center;padding:0;width:46px;height:46px;letter-spacing:0;font-size:25px;color:#ffe8bf;text-shadow:0 0 12px #ffb864;background:radial-gradient(#0c0a12 19%,transparent 70%);text-decoration:none}
+#thread[aria-disabled="true"]{cursor:default!important;color:#c8b999}
 </style>
 <div id="scene"><canvas></canvas><header><button id="brand" onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button id="contents" onclick="menu()">目录</button><button class="language" onclick="switchLanguage()">EN</button></header><main></main><footer></footer></div>
 <dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><button class="language" onclick="switchLanguage()">EN</button><div id="reader"></div></dialog>
@@ -661,7 +663,8 @@ const archive=[
 const titles=['身后未来','谁书写了女性？','女性如何回应书写？','她的声音与选择','她离开之后，什么继续发生？','她的时间停在这里。','未来仍在发生','你想为未来留下什么？']
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), stage=document.querySelector('main'), modal=document.querySelector('dialog')
 const reader=document.querySelector("#reader")
-let endpoint=.83,dragging=false
+const eyeStart=.665,eyeStop=.5
+let endpoint=eyeStart,dragging=false
 let page=0,region=0,nodes=[],note='',pointer=0
 
 let selected=-1,fromList=false
@@ -1077,7 +1080,7 @@ function compareLinks(id){
  }).join('')
 }
 function openGap(){
- endpoint=.83
+ endpoint=eyeStart
  go(5)
 }
 const personalIds=['S01','S03','S04','S02']
@@ -1585,13 +1588,6 @@ function luminousSilk(t){
    moving.fillRect(px-.55,py-.55,1.1,1.1)
   }
  }
- if(page===6&&unfurled<4){
-  const x=innerWidth*(.12+.79*pulled),y=innerHeight*.795
-  for(let i=0;i<74;i++){
-   const f=(i/74+t*.19)%1
-   glimmer(x-85*(1-f),y+Math.sin(i*27+t)*18*(1-f),i*3.27,t,1.5)
-  }
- }
  moving.restore()
 }
 
@@ -1938,12 +1934,12 @@ function futureScene(){
 }
 function positionSilk(){
  const edge=.12+.79*pulled
- canvas.style.clipPath='inset(0 '+100*(1-edge*(1/.91))+'% 0 0)'
+ warpDirty=true
  const handle=stage.querySelector('#selvage')
  handle.style.setProperty('--edge',edge*100+'%')
  const complete=unfurled===4
  const prompt=complete?(english?'Open any cocoon to read':'点击任意一枚茧，阅读她们的行动'):
-  (english?'Pull the silk to the right':'向右拉动丝织品，展开下一枚茧')
+  (english?'Pull the silk to the right':'向右牵动丝线，展开下一枚茧')
  handle.setAttribute('aria-label',english?'Reveal the next cocoon':'展开下一枚茧')
  handle.disabled=complete
  stage.querySelector('#unroll').textContent=prompt+'　'+unfurled+' / 4'
@@ -2018,15 +2014,17 @@ function captureScene(){
  })
  return outgoing
 }
-function slideLeft(outgoing){
+function slideChapter(outgoing,backward){
  opening=true
  const strip=document.createElement('div')
  strip.className='scene-track'
  strip.append(outgoing)
  document.body.append(strip)
  const timing={duration:1080,easing:'cubic-bezier(.56,.05,.18,1)',fill:'both'}
- const moves=[strip.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(-100%,0,0)'}],timing),
-  scene.animate([{transform:'translate3d(100%,0,0)'},{transform:'translate3d(0,0,0)'}],timing)]
+ const shift=backward?100:-100
+ const pose=x=>({transform:'translate3d('+x+'%,0,0)'})
+ const moves=[strip.animate([pose(0),pose(shift)],timing),
+  scene.animate([pose(-shift),pose(0)],timing)]
  const trip=curtain={remove(){strip.remove();for(const move of moves)move.cancel()}}
  moves[1].onfinish=()=>{if(curtain===trip)endPassage()}
 }
@@ -2068,6 +2066,8 @@ function changeRegion(next){
 function go(i,translating=false,unfold=false){
  stopRegion()
  endPassage()
+ if(i===5&&page!==5&&page!==6)endpoint=eyeStart
+ const backward=i<page&&!(page===7&&i===0)
  const gather=i===4&&!translating&&!reduced.matches&&(page===3||unfold)&&finished.size===4&&nodes.length===4
  const oldNodes=gather?nodes:null,oldSprites=gather?sprites.slice():null
  const outgoing=!gather&&!translating&&!reduced.matches&&i!==page?captureScene():null
@@ -2077,7 +2077,6 @@ function go(i,translating=false,unfold=false){
  stage.classList.remove('turning')
  if(!translating)modal.close()
  page=i;if(!translating){selected=-1;invitation=null;focusSlots=null;focusTarget=null}
- canvas.style.clipPath=''
  stage.classList.toggle('sliding',i===4&&!personalView())
  stage.classList.toggle('personal-view',personalView())
  if(!translating)fromList=false
@@ -2107,7 +2106,7 @@ function go(i,translating=false,unfold=false){
  if(i===1)content+=group(pair.split(' ').slice(0,2).map(id=>archive.find(a=>a.id===id).title),[pair.slice(0,3),pair.slice(4)])+action('并读',pair,.5,.57)
  if(i===2)content+='<div class="manifesto"><small>'+(english?'Hiratsuka Raichō · Seitō · 1911':'平塚雷鸟　·　《青鞜》　·　1911')+'</small><h2>'+(english?'“In the beginning, woman was indeed the sun.”':'「远古之初，女性确实是太阳。」')+'</h2><button onclick="read(&quot;H08&quot;)">'+(english?'Read the first issue ↗':'读创刊词　↗')+'</button></div>'
  if(i===3||i===4)content=personalView()?personalStage():dual()
- if(i===5)content='<button id="thread" class="center" style="top:49%;left:'+(endpoint*100)+'%;touch-action:none;cursor:grab" aria-label="将丝线牵向左侧">◯</button><small class="center" style="top:36%;left:68%;width:60%">向左牵动丝线</small><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
+ if(i===5)content='<button id="thread" class="center" style="top:49%;left:'+(endpoint*100)+'%;touch-action:none;cursor:grab" aria-label="将丝线牵向左侧">◯</button><small class="center" style="top:36%;left:50%;width:80%" id="eyeCue">向左牵动丝线</small><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
  if(i===6)content+=futureScene()
  if(i===7)content='<div class="center" style="left:50%;top:40%;width:min(85%,640px)"><h1>'+titles[i]+'</h1><form><input aria-label="观众留言" maxlength="60" required><small>观众留言 · 仅在本次页面保留</small><br><button>织入这幅绢 →</button></form><p id="result"></p></div>'
 
@@ -2127,15 +2126,26 @@ function go(i,translating=false,unfold=false){
  }
  if(i===5){
  const handle=stage.querySelector('#thread')
- function pull(value){
- endpoint=Math.min(.83,Math.max(.53,value))
- handle.style.left=endpoint*100+'%'
- paint()
+ const cue=stage.querySelector('#eyeCue')
+ function updateEye(){
+  const held=endpoint===eyeStop
+  handle.style.left=endpoint*100+'%'
+  handle.setAttribute('aria-disabled',String(held))
+  cue.textContent=held?'':ui('向左牵动丝线')
  }
+ function pull(value){
+  endpoint=Math.max(eyeStop,Math.min(endpoint,value))
+  updateEye()
+  warpDirty=true
+  if(reduced.matches)animateDust(performance.now())
+ }
+ updateEye()
  handle.onpointerdown=e=>{dragging=true;handle.setPointerCapture(e.pointerId)}
  handle.onpointermove=e=>{if(dragging)pull(e.clientX/innerWidth)}
  handle.onlostpointercapture=()=>dragging=false
- handle.onclick=e=>{if(!e.detail||endpoint===.83)pull(.53)}
+ handle.onpointerup=()=>dragging=false
+ handle.onclick=e=>{if(!e.detail||endpoint===eyeStart)pull(eyeStop)}
+ handle.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();pull(endpoint-.04)}}
  }
  if(i===7){
  const form=stage.querySelector('form')
@@ -2150,7 +2160,7 @@ function go(i,translating=false,unfold=false){
  if(i===4&&!personalView())bindWeaving()
  else paint()
  if(gather)openSocialTime(oldNodes,oldSprites)
- else if(outgoing)slideLeft(outgoing)
+ else if(outgoing)slideChapter(outgoing,backward)
 }
 const air=document.createElement('canvas')
 canvas.after(air)
@@ -2348,54 +2358,86 @@ function cocoon(x,y,r,tilt,cool,lit,ctx,particles){
 const warp=document.createElement('canvas')
 gauze.before(warp)
 warp.setAttribute('aria-hidden','true')
-let warpKey='',warpDust=[]
+// One bundle, from the Seitō cocoon to the last page. Anchors are in viewport units.
+let warpKey='',warpDust=[],warpDirty=false
+const silkEdge=()=>unfurled===4?1:.12+.79*pulled
+const easeFibre=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 function fibreHeight(scene,u,v,phase){
  const s=tau*u,fold=Math.sin(Math.PI*u)**2
  const join=.745+.075*v+.024*Math.sin(phase)+.038*Math.sin(s+v*2)
- const shape=scene===4?3:scene
- const rise=[.105,.055,.184,.073,.073,.048,.07,.127][shape]
- const crest=[.8,2.15,1.4,2.8,2.8,1.67,.9,2.85][shape]
- const fan=[.13,.18,.235,.145,.145,.085,.12,.24][shape]
- const local=.736+rise*Math.sin(s+crest+1.6*v)+.043*Math.sin(2*s+phase+v*3)+fan*v
- const late=scene===6?.795+.028*Math.sin(u*8+v*3)+.016*Math.cos(u*18-v*4)+v*.118:
-  .83+.11*Math.sin(6*u+v*2)+.07*Math.cos(11*u-v)+v*.25
- return join+fold*((scene>=6?late:local)-join)
+ if(scene===2){
+  const t=Math.max(0,(u-.3)/.7)
+  const body=.49+.26*Math.sin(t*2.6)+.052*Math.sin(t*8)*t
+  const wide=body+Math.sin(Math.PI*t)*(.24*v+.036*Math.sin(phase+t*6))
+  return wide+(join-wide)*easeFibre((t-.62)/.38)
+ }
+ if(scene===3||scene===4){
+  const local=.736+.073*Math.sin(s+2.8+1.6*v)+.043*Math.sin(2*s+phase+v*3)+.145*v
+  return join+fold*(local-join)
+ }
+ // Both sides slide through one eye. The point stops at 2019.
+ if(scene===5){
+  const distance=u-endpoint
+  const t=distance<0?u/endpoint:(1-u)/(1-endpoint)
+  const thread=.49+.018*Math.sin(phase+v*5)*Math.sin(Math.PI*t)+.15*v*(1-t)
+  return join+(thread-join)*easeFibre(t)
+ }
+ if(scene===6){
+  const edge=silkEdge()
+  const wave=.795+.03*Math.sin(u*8+v*3)+.018*Math.cos(u*18-v*4)+.15*v
+  const fabric=join+(wave-join)*easeFibre(u/.21)*easeFibre((1-u)/.19)
+  if(edge===1)return fabric
+  const pinch=easeFibre(1-(edge-u)/Math.min(.16,edge))
+  return fabric+(.795-fabric)*pinch
+ }
+ const cloth=.83+.11*Math.sin(6*u+v*2)+.07*Math.cos(11*u-v)+v*.25
+ return join+(cloth-join)*easeFibre(u/.21)
 }
-function paintWarp(w,h,d){
- const key=[page,w,h,d].join(':')
+function paintWarp(w,h,d,refresh=false){
+ warpDirty=false
+ warp.hidden=page<2
+ if(warp.hidden){warpKey='';warpDust=[];return}
+ const startX=page===2?.3:0,endX=page===6?silkEdge():1
+ const key=[page,w,h,d,endX,page===5?endpoint:0,page===7&&!!note].join(':')
  if(key!==warpKey){
   warpKey=key
-  warp.width=Math.round(w*d);warp.height=Math.round(h*d)
+  const width=Math.round(w*d),height=Math.round(h*d)
+  if(warp.width!==width||warp.height!==height){warp.width=width;warp.height=height}
   const c=warp.getContext('2d')
-  c.scale(warp.width/w,warp.height/h)
+  c.setTransform(width/w,0,0,height/h,0,0)
+  c.clearRect(0,0,w,h)
   c.globalCompositeOperation='lighter'
   const old=seed
   seed=8377
   const start=motes.length
-  const steps=Math.max(110,Math.ceil(w/5))
-  for(let k=0;k<124;k++){
+  const steps=Math.min(310,Math.max(100,Math.ceil(w/5)))
+  const count=180
+  for(let k=0;k<count;k++){
    const v=random()-.5,phase=tau*random()
    const shade=k%5<2?gold:blue
    const weight=k%23===0?1.04:k%4===0?.63:.36
    c.strokeStyle=shade
    c.lineWidth=weight
-   c.globalAlpha=weight>.9?.19:.092
+   c.globalAlpha=(weight>.9?.176:.085)*(page===7&&note?1.22:1)
    c.beginPath()
    for(let j=0;j<=steps;j++){
-    const u=j/steps,x=w*u,y=h*fibreHeight(page,u,v,phase)
+    const u=startX+(endX-startX)*j/steps,x=w*u,y=h*fibreHeight(page,u,v,phase)
     c.lineTo(x,y)
-    if(j>1&&j<steps-1&&random()<.074){
-     mote(x,y,shade,.95,true,.48+random()*.88,.39)
+    if(j>1&&j<steps-1&&random()<.075){
+     mote(x,y,shade,.95,true,.48+random()*.88,.48*Math.sqrt(endX-startX))
      motes[motes.length-1].warp=true
     }
    }
    c.stroke()
   }
-  warpDust=motes.splice(start)
+  const next=motes.splice(start)
+  if(refresh)motes.splice(0,warpDust.length,...next)
+  warpDust=next
   seed=old
  }
- for(const p of warpDust){p.dx=p.dy=0;motes.push(p)}
+ if(!refresh)for(const p of warpDust){p.dx=p.dy=0;motes.push(p)}
 }
+
 // Scattered seeds and their bisectors form a different polygon for each opening.
 function coverSilk(c,w,h){
  const mobile=w<=700,previous=seed
@@ -2486,7 +2528,7 @@ function paint(){
  }
  if(page===0)coverSilk(ctx,w,h)
  if(page===1)silk(.24,.76,.51,.18,22)
- if(page===2)silk(.3,1.25,.55,.25,118)
+
  const split=page===4&&!personalView()
  if(split){
   const ids=currentIds()
@@ -2497,7 +2539,7 @@ function paint(){
    beam(ctx,x*w,y*h,u*w,v*h,h*(w<=760?.03:[-.09,-.145,.18][j%3]),h*.065)
   }
  }
- if(page===5){silk(-.1,.43,.46,.03,20);silk(endpoint,1.1,.49,-.03,18)}
+
  for(const [index,[x,y,size]] of nodes.entries()){
   seed=1234+(page===1?region*1129:0)+(split?lanes.flat().indexOf(currentIds()[index]):index)*373
   const r=Math.min(h*size*.5,w*(page===0?.25:split?.114:.17))
@@ -2524,61 +2566,34 @@ function paint(){
   for(const group of particles)group.data=new Float32Array(group.data)
   clouds.push({x:w*x,y:h*y,r,tilt,button:targets[index],amount:0,particles,color:tone})
  }
- if(page>=6){
-  ctx.globalCompositeOperation='lighter'
-  for(let i=0;i<235;i++){
-   const v=random()-.5
-   const shade=i%3?blue:gold
-   ctx.beginPath()
-   ctx.fillStyle=shade
-   for(let j=0;j<=w;j+=3){
-    const u=j/w
-    const y=h*(page===7?.83+.11*Math.sin(6*u+v*2)+.07*Math.cos(11*u-v)+v*.25:
-      .795+.028*Math.sin(u*8+v*3)+.016*Math.cos(u*18-v*4)+v*.118)+noise()*1.2
-    ctx.lineTo(j,y)
-    if(random()<.38){
-     const size=.4+random()*.88
-     ctx.globalAlpha=.16+random()*.52
-     if(j%(3*Math.ceil(w/420))===0)mote(j+noise()*3,y+noise()*3,shade,1.6,true,size*1.6,.78)
-    }
-   }
-   ctx.lineWidth=.42
-   ctx.globalAlpha=.11
-   ctx.strokeStyle=shade
-   ctx.stroke()
-  }
-  if(page===7&&note)silk(0,1,.76,.09,35)
- }
- // Fade scene-specific layers into the shared fibres before each seam.
- if([0,2,5,6,7].includes(page)){
+ if(page===0){
   const fade=ctx.createLinearGradient(0,0,w,0)
   fade.addColorStop(0,'#0000');fade.addColorStop(.105,'#000')
   fade.addColorStop(.895,'#000');fade.addColorStop(1,'#0000')
   ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-in'
   ctx.fillStyle=fade;ctx.fillRect(0,0,w,h);ctx.restore()
-  for(const p of motes)if(!p.warp&&p.owner===undefined)
-   p.opacity*=Math.max(0,Math.min(1,p.x/(w*.105),(w-p.x)/(w*.105)))
  }
  animateDust(performance.now())
 }
 function animateDust(ms){
+ if(warpDirty)paintWarp(innerWidth,innerHeight,Math.min(devicePixelRatio,2),true)
  moving.clearRect(0,0,innerWidth,innerHeight)
  const t=reduced.matches?0:ms/1000
  moving.globalCompositeOperation='lighter'
  if(page===6)hangSilk(ms)
- if(page===4||page===6)luminousSilk(t)
+ if(page===4)luminousSilk(t)
  spreadParticles(t)
  while(wake.length&&ms-wake[0].time>820)wake.shift()
  for(const p of motes){
   if(p.fiber&&(wake.length||Math.abs(p.dx)+Math.abs(p.dy)>.01))stir(p,ms)
   if(p.owner!==undefined&&!p.fiber&&clouds[p.owner].amount>.25)continue
   const drop=page===6&&p.owner!==undefined?clouds[p.owner].drop:0
-  if(page===6&&!p.warp&&(p.owner===undefined?p.x>innerWidth*(.12+.79*pulled)/.91:clouds[p.owner].hidden))continue
+  if(page===6&&p.owner!==undefined&&clouds[p.owner].hidden)continue
   const a=t*p.speed+p.phase
   moving.fillStyle=p.color
   moving.globalAlpha=p.opacity*(page===4&&p.fiber?.46+.09*Math.sin(1.5*a):.6+.35*Math.sin(3*a))
   moving.fillRect(p.x+p.dx+p.spread*Math.cos(a),p.y+drop+p.dy+p.spread*Math.sin(a*1.7),p.size,p.size)
-  if(page===6&&!p.warp&&p.fiber&&p.phase<.21)glimmer(p.x+p.dx,p.y+p.dy+drop,p.phase*620,t,1.26)
+  if(page===6&&p.warp&&p.phase<.14)glimmer(p.x+p.dx,p.y+p.dy,p.phase*620,t,.86)
  }
 
  if(loose){
