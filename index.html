@@ -109,7 +109,9 @@ h1{letter-spacing:.19em;font-size:clamp(26px,2.75vw,54px);line-height:1.45}
 section{top:14%}section>button{margin:1.7vh 1.25vw 0;font-size:.9em;color:#d1c1af}
 .hero{top:35%;left:10.5%}.hero h1{letter-spacing:.23em;line-height:1.35;font-size:clamp(48px,5.7vw,116px)}
 .hero i{display:block;font-size:clamp(17px,1.65vw,34px);color:var(--honey);letter-spacing:.16em;margin-top:1vh}
-.hero button,.manifesto .read-link,footer button:last-child:not(:only-child),form button{padding:8px 0;border-bottom:1px solid #d3ae7859;letter-spacing:.16em}
+.hero button,.manifesto .read-link,footer button:last-child:not(:only-child),form button{padding:8px 0;letter-spacing:.16em}
+.hero button,.manifesto .read-link,form button{border-bottom:1px solid #d3ae7859}
+footer button:is(:hover,:focus-visible){text-decoration:none}
 .hero button{margin-top:8vh;font-size:15px}
 .manifesto{display:block;padding:0;letter-spacing:normal;position:absolute;top:39%;left:48%;width:47%;text-align:left;text-shadow:0 2px 15px #06060b}
 .manifesto .verse{display:block;font-family:var(--display);font-weight:400;text-wrap:balance;font-size:clamp(26px,2.6vw,62px);line-height:1.55;letter-spacing:.08em;margin:1rem 0}
@@ -214,6 +216,8 @@ html:lang(en) .wing strong{font-size:clamp(30px,3vw,54px)}
 #scene,.scene-track,.snapshot{position:fixed;inset:0;overflow:hidden;background:transparent;transform:translateZ(0)}
 .silk-disc{mask-image:linear-gradient(to right,transparent calc(50% - 50vw),black calc(50% - 41vw),black calc(50% + 41vw),transparent calc(50% + 50vw))}
 .scene-track{z-index:5;pointer-events:none}
+/* Keep compositor fringes off moving edges. The continuous warp stays full bleed. */
+.cocoon-layer{clip-path:inset(0 1px 1px)}
 .exchanging .archive-hit,.exchanging .label{pointer-events:none}
 .exchanging section{z-index:2;text-shadow:0 1px 12px #08070e}
 /* A stationary hit area holds the pointer while the silk moves underneath. */
@@ -1174,7 +1178,7 @@ function openSocialTime(oldNodes,oldSprites){
   const ease=u=>u*u*(3-2*u)
   const left=ease(Math.min(1,t*1.45))
   const right=ease(Math.max(0,(t-.36)/.64))
-  moving.clearRect(0,0,width,height)
+  moving.clearRect(0,0,width+1,height+1)
   moving.save()
   moving.globalCompositeOperation='source-over'
   for(const [j,id] of personalIds.entries()){
@@ -1266,7 +1270,7 @@ function overShell(cloud,x,y){
 }
 // One listener survives every chapter, region and language re-render.
 stage.addEventListener('click',e=>{
- if(modal.open||regionRun)return
+ if(page===0||modal.open||regionRun)return
  const button=e.target.closest('[data-read]')
  if(button){
   if(!button.hidden&&!button.disabled)read(button.dataset.read)
@@ -1278,7 +1282,7 @@ stage.addEventListener('click',e=>{
  if(cloud?.button?.dataset.read)read(cloud.button.dataset.read)
 })
 stage.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch'||transition||opening||regionRun||modal.open)return
+ if(page===0||e.pointerType==='touch'||transition||opening||regionRun||modal.open)return
  if(!reduced.matches)disturb(e.clientX,e.clientY,performance.now())
  pointerX=e.clientX
  pointerY=e.clientY
@@ -1519,7 +1523,7 @@ function turn(side,dir){
   hoverIndex=-1
   transition={side,dir,old,oldSprites,start:performance.now(),buttons:stage.querySelectorAll('.bud')}
   stage.classList.add('turning')
-  moving.clearRect(0,0,innerWidth,innerHeight)
+  moving.clearRect(0,0,innerWidth+1,innerHeight+1)
   clearTimeout(lanesTimer)
   lanesTimer=setTimeout(settleMotion,850)
   try{movingLanes(transition.start)}catch(error){recoverMotion(error)}
@@ -1776,7 +1780,7 @@ function locatePair(id,key){
   hoverIndex=-1
   transition={directions,old,oldSprites,start:performance.now(),buttons:stage.querySelectorAll('.bud')}
   stage.classList.add('turning')
-  moving.clearRect(0,0,innerWidth,innerHeight)
+  moving.clearRect(0,0,innerWidth+1,innerHeight+1)
   clearTimeout(lanesTimer)
   lanesTimer=setTimeout(settleMotion,850)
   try{movingLanes(transition.start)}catch(error){recoverMotion(error)}
@@ -2266,14 +2270,14 @@ function go(i,translating=false,unfold=false){
 
  stage.innerHTML=ui(content)
  if(i===6)bindSilk()
- if([0,1,2].includes(i)){
-  const targets={0:['S01','S03','S02'],1:[pair.slice(0,3),pair.slice(4)],2:['H08']}
+ if(i===1||i===2){
+  const targets=i===1?[pair.slice(0,3),pair.slice(4)]:['H08']
   nodes.forEach(([x,y,size],k)=>{
-   const ids=targets[i][k]
+   const ids=targets[k]
    const button=document.createElement('button')
    button.className='archive-hit'
    button.type='button'
-   button.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:min('+size*90+'vh,'+(i===0?43:36)+'vw);height:'+size*104+'%'
+   button.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:min('+size*90+'vh,36vw);height:'+size*104+'%'
    button.setAttribute('aria-label',ids.split(' ').map(id=>ui(archive.find(a=>a.id===id).title)).join(english?', ':'、'))
    button.dataset.read=ids
    stage.append(button)
@@ -2298,6 +2302,7 @@ function go(i,translating=false,unfold=false){
  else if(outgoing)transitionChapter(outgoing,backward,entrance)
 }
 const air=document.createElement('canvas')
+canvas.className=air.className='cocoon-layer'
 canvas.after(air)
 const moving=air.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -2540,7 +2545,7 @@ function paintWarp(w,h,d,refresh=false){
   if(warp.width!==width||warp.height!==height){warp.width=width;warp.height=height}
   const c=warp.getContext('2d')
   c.setTransform(width/w,0,0,height/h,0,0)
-  c.clearRect(0,0,w,h)
+  c.clearRect(0,0,w+1,h+1)
   c.globalCompositeOperation='lighter'
   const old=seed
   seed=8377
@@ -2663,10 +2668,11 @@ function paint(){
   if(layer.width!==width)layer.width=width
   if(layer.height!==height)layer.height=height
   const brush=layer.getContext('2d')
-  brush.setTransform(d,0,0,d,0,0)
+  // Map the entire bitmap, including the last pixel at fractional zoom.
+  brush.setTransform(width/w,0,0,height/h,0,0)
   brush.globalCompositeOperation='source-over'
   brush.globalAlpha=1
-  brush.clearRect(0,0,w,h)
+  brush.clearRect(0,0,w+1,h+1)
  }
  wake.length=0
  const targets=stage.querySelectorAll(".bud,.archive-hit")
@@ -2729,7 +2735,7 @@ function paint(){
 }
 function animateDust(ms){
  if(warpDirty)paintWarp(innerWidth,innerHeight,renderScale(),true)
- moving.clearRect(0,0,innerWidth,innerHeight)
+ moving.clearRect(0,0,innerWidth+1,innerHeight+1)
  const t=reduced.matches?0:ms/1000
  moving.globalCompositeOperation='lighter'
  if(page===6)hangSilk(ms)
