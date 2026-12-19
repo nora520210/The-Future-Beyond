@@ -160,6 +160,18 @@ html:lang(zh-CN) :is(h1,h2,.wing strong,#brand){font-family:"Huiwen-mincho","汇
 .trail.invite:before{content:"";display:block;width:100%;height:1px;margin-bottom:8px;background:linear-gradient(90deg,transparent,#f4ce975e,transparent)}
 @media(max-width:760px){.trail.invite{width:100%;top:80.5%;padding:3px 7px}.trail.invite:before{margin-bottom:3px}.trail.invite button{min-height:30px}.sliding .bud small{margin-top:1px}}
 @media(max-height:600px){.trail.invite{top:77%;padding:0 4px}.trail.invite:before{display:none}}
+
+[hidden]{display:none!important}
+.bud.suggest span{color:#fff1c4;text-shadow:0 0 12px #ffac49,0 1px 5px #000}
+.bud.suggest span:before{content:'✧';margin-right:.25em;color:#ffe2a5}
+.bud.future{cursor:pointer;width:22%}
+.future span{padding-top:1.4vh;line-height:1.45;text-wrap:balance}
+#selvage{position:absolute;inset:72% 0 auto;width:100%;height:15%;touch-action:none;cursor:ew-resize;user-select:none;color:#ffdea4}
+#selvage span{position:absolute;left:var(--edge);top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font:28px Georgia;width:48px;height:48px;border:1px solid #ffe3a6;border-radius:50%;box-shadow:0 0 26px #ffd89570,inset 0 0 12px #fff0c644;background:#19131ec9}
+#selvage:disabled{visibility:hidden}
+#unroll{position:absolute;top:86%;width:100%;pointer-events:none;color:#ffe6c4;letter-spacing:.1em;font-size:14px;text-shadow:0 0 6px #080611,0 0 12px #080611}
+@media(max-width:760px){.bud.future{width:44%}.future span{padding-top:4px;font-size:13px}#unroll{font-size:12px}#selvage span{width:40px;height:40px}}
+@media(max-height:540px){.future span{font-size:11px}#unroll{top:84%;font-size:11px}#selvage span{width:34px;height:34px}}
 </style>
 <canvas></canvas><header><button id="brand" onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button id="contents" onclick="menu()">目录</button><button class="language" onclick="switchLanguage()">EN</button></header><main></main><footer></footer>
 <dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><button class="language" onclick="switchLanguage()">EN</button><div id="reader"></div></dialog>
@@ -633,7 +645,8 @@ const labels={
  K03:'短发声援',K04:'华莎的舞台',K06:'再回惠化站',K05:'诽谤案终审',S10:'联名募捐与报道',K01:'惠化站集会'
 }
 const offset=[0,0]
-const currentIds=()=>lanes.flatMap((ids,i)=>ids.slice(offset[i],offset[i]+3))
+let focusSlots=null,focusTarget=null
+const currentIds=()=>focusSlots||lanes.flatMap((ids,i)=>ids.slice(offset[i],offset[i]+3))
 
 const relations={
  'S01-M01':'本人表达与媒体话术',
@@ -1194,7 +1207,11 @@ stage.addEventListener('pointerleave',()=>{hoverIndex=-1;if(reduced.matches)anim
 function spreadParticles(t){
  moving.save()
  for(const [index,cloud] of clouds.entries()){
-  const active=!reduced.matches&&hoverIndex===index&&!loose&&!modal.open
+  if(cloud.hidden||Math.abs(cloud.drop)>.5){
+   if(!cloud.hidden){moving.globalAlpha=1;moving.globalCompositeOperation='source-over';const s=sprites[index];moving.drawImage(s.image,cloud.x-s.center,cloud.drop,s.width,s.height)}
+   continue
+  }
+  const active=!cloud.button?.classList.contains('suggest')&&!reduced.matches&&hoverIndex===index&&!loose&&!modal.open
   const elapsed=Math.max(0,Math.min(.06,t-(cloud.lastTime??t)))
   cloud.lastTime=t
   cloud.progress=Math.max(0,Math.min(1,(cloud.progress||0)+elapsed*(active?1/2.65:-1/.88)))
@@ -1352,8 +1369,10 @@ function movingLanes(now){
  for(const id of new Set([...old,...ids])){
   const i=old.indexOf(id),j=ids.indexOf(id)
   const first=nodes[i<0?j:i],last=nodes[j<0?i:j]
-  const dx=w*(w<=760?.12:.155)*dir
-  const dy=w<=760?h*.1*dir:0
+  const lane=Math.floor((j<0?i:j)/3)
+  const direction=transition.directions?.[lane]??dir
+  const dx=w*(w<=760?.12:.155)*direction
+  const dy=w<=760?h*.1*direction:0
   const x=w*(first[0]+(last[0]-first[0])*progress)+(i<0?dx*(1-progress):j<0?-dx*progress:0)
   const y=h*(first[1]+(last[1]-first[1])*progress)+(i<0?dy*(1-progress):j<0?-dy*progress:0)
   const alpha=i<0?progress:j<0?1-progress:1
@@ -1379,8 +1398,9 @@ function movingLanes(now){
   const target=j<0?source:sprites[j]
   const radius=source.r+(target.r-source.r)*progress
   ctx.save()
-  if((j<0?i:j)>=side*3&&(j<0?i:j)<side*3+3){
-   ctx.beginPath();ctx.rect(side*w/2,0,w/2,h);ctx.clip()
+  const lane=Math.floor((j<0?i:j)/3)
+  if(transition.directions||lane===side){
+   ctx.beginPath();ctx.rect(lane*w/2,0,w/2,h);ctx.clip()
   }
   ctx.globalAlpha=alpha
   const scale=radius/source.r
@@ -1405,6 +1425,7 @@ function turn(side,dir){
  if(loose||modal.open||page<3||page>4)return
  const next=Math.max(0,Math.min(lanes[side].length-3,offset[side]+dir))
  if(next===offset[side])return
+ focusSlots=null;focusTarget=null
  offset[side]=next
  invitation=null
  if(typeof selected==='string'&&!currentIds().includes(selected))selected=-2
@@ -1450,9 +1471,10 @@ stage.addEventListener('pointerup',e=>{
  swipe=null
 })
 function extras(restore=false){
+ if(page>=6)return
  dialogView='list'
  fromList=true
- const sets=['','H01 H02 H03 H04 H05 H06 H07','H06 H07 H08','M01 M02','','K01 K03 K04 K05 K06','I03 I04','I01 I02 I03 I04']
+ const sets=['','H01 H02 H03 H04 H05 H06 H07','H06 H07 H08','M01 M02','','K01 K03 K04 K05 K06','','']
  const groups=page===4?[
   ['其他女性的行动','K03 K04 K05'],
   ['从惠化站到六年后','K01 K06'],
@@ -1498,19 +1520,56 @@ const woven=new Set()
 const gauze=document.createElement('canvas')
 canvas.before(gauze)
 gauze.setAttribute('aria-hidden','true')
-let clothKey=''
+let clothKey='',discSize=0
+// Silk scintillation, sampled along the same curves as the gauze.
+const glints=[]
+function glimmer(x,y,phase,t,strength){
+ const blink=(.5+.5*Math.sin(phase+t*(1.3+phase%1)))**6
+ const r=(.56+1.2*blink)*strength
+ moving.globalAlpha=.23+.75*blink
+ moving.fillStyle=phase%3>1?'#ffe7b4':'#d0d4ff'
+ moving.fillRect(x-r/2,y-r/2,r,r)
+ if(blink>.66){
+  moving.globalAlpha=.36*blink
+  moving.fillRect(x-r*1.7,y-.34,r*3.4,.68)
+  moving.fillRect(x-.34,y-r*1.7,.68,r*3.4)
+ }
+}
+function luminousSilk(t){
+ moving.save()
+ moving.globalCompositeOperation='lighter'
+ if(page===4){
+  const d=discSize/1000
+  for(const [x,y,phase] of glints){
+   const px=innerWidth*.5+x*d,py=innerHeight+y*d
+   if(px<0||px>innerWidth||py<0||py>innerHeight)continue
+   glimmer(px+Math.cos(t+phase)*1.5,py+Math.sin(t+phase),phase,t,1.18)
+  }
+ }
+ if(page===6&&unfurled<4){
+  const x=innerWidth*(.12+.79*pulled),y=innerHeight*.795
+  for(let i=0;i<74;i++){
+   const f=(i/74+t*.19)%1
+   glimmer(x-85*(1-f),y+Math.sin(i*27+t)*18*(1-f),i*3.27,t,1.5)
+  }
+ }
+ moving.restore()
+}
+
 function updateCloth(){
  gauze.hidden=page!==4
  if(gauze.hidden)return
- const size=Math.min(innerWidth*1.04,innerHeight*.85)
+ const size=discSize=Math.min(innerHeight*1.95,Math.max(innerHeight*1.36,innerWidth*1.23))
  const resolution=Math.min(1800,Math.ceil(size*devicePixelRatio))
  const signature=resolution+':'+[...woven].sort().join(',')
+ gauze.style.width=size+'px';gauze.style.height=size*1.3+'px'
  if(signature===clothKey)return
+ glints.length=0
  const grew=clothKey&&clothKey.split(':')[0]===String(resolution)
  clothKey=signature
  gauze.width=resolution
  gauze.height=Math.ceil(resolution*1.3)
- gauze.style.cssText='width:'+size+'px;height:'+size*1.3+'px;left:50%;top:49%;transform:translate(-50%,-50%);opacity:.86'
+ gauze.style.cssText='width:'+size+'px;height:'+size*1.3+'px;left:50%;top:100%;transform:translate(-50%,-50%);opacity:.86'
  const c=gauze.getContext('2d')
  c.scale(resolution/1000,resolution/1000)
  c.translate(500,650)
@@ -1537,6 +1596,9 @@ function updateCloth(){
    const b=a+.7+rand()*3.9
    const [x,y]=rim(a),[u,v]=rim(b)
    const curl=(rand()-.5)*210
+   const f=(i*.618034+layer*.37)%1,g=1-f
+   glints.push([g**3*x+3*g*g*f*(x*.72+curl)+3*g*f*f*u*.67+f**3*u,
+    g**3*y+3*g*g*f*y*.78+3*g*f*f*(v*.63-curl)+f**3*v,i*4.12+layer])
    c.beginPath()
    c.moveTo(x,y)
    c.bezierCurveTo(x*.72+curl,y*.78,u*.67,v*.63-curl,u,v)
@@ -1553,6 +1615,7 @@ function updateCloth(){
    c.lineWidth=.56;c.globalAlpha=.029;c.stroke()
   }
  }
+ for(let i=0;i<460;i++)glints.push([...rim(Math.PI+i*Math.PI/460,460+7*Math.sin(i*50)),i*2.31])
  veil(0)
  Object.keys(relations).forEach((key,i)=>{if(woven.has(key))veil(i+1)})
  c.restore()
@@ -1577,25 +1640,46 @@ function nextPair(id){
  return options.find(k=>k.split('-').every(x=>currentIds().includes(x)))||options[0]
 }
 function offerThread(id){
+ focusTarget=null
  if(page!==4||personalView())return
  invitation=id
  selected=-1
  bindWeaving()
 }
 function locatePair(id,key){
- const pair=key.split('-')
- lanes.forEach((lane,i)=>{
-  for(const card of pair){
-   const pos=lane.indexOf(card)
-   if(pos>=0)offset[i]=Math.max(0,Math.min(lane.length-3,Math.max(pos-2,Math.min(pos,offset[i]))))
-  }
+ if(transition||opening||!key)return
+ const old=currentIds(),oldSprites=sprites.slice()
+ const other=key.split('-').find(x=>x!==id)
+ const directions=[0,0]
+ // Keep both endpoints accessible, even at a lane boundary or in one lane.
+ const slots=lanes.flatMap((lane,i)=>{
+  const pivot=lane.includes(other)?other:lane.includes(id)?id:null
+  if(!pivot)return old.slice(i*3,i*3+3)
+  const at=lane.indexOf(pivot)
+  const peer=pivot===other?id:other
+  const origin=offset[i]
+  offset[i]=Math.max(0,Math.min(at-1,lane.length-3))
+  if(lane.includes(peer))offset[i]=Math.min(lane.indexOf(peer),Math.max(offset[i],lane.indexOf(peer)-2))
+  directions[i]=Math.sign(offset[i]-origin)||Math.sign(at-origin-1)||1
+  const row=lane.slice(offset[i],offset[i]+3)
+  row.splice(row.indexOf(pivot),1)
+  row.splice(1,0,pivot)
+  return row
  })
+ focusSlots=slots
+ focusTarget=other
  invitation=null
  selected=id
  stage.innerHTML=ui(dual())
  bindWeaving()
+ if(!reduced.matches&&old.some((x,i)=>x!==slots[i])){
+  hoverIndex=-1
+  transition={directions,old,oldSprites,start:performance.now(),buttons:stage.querySelectorAll('.bud')}
+  stage.classList.add('turning')
+  moving.clearRect(0,0,innerWidth,innerHeight)
+  movingLanes(transition.start)
+ }
 }
-
 let loose=null
 function bindWeaving(){
  const ids=currentIds()
@@ -1622,7 +1706,8 @@ function bindWeaving(){
   const available=Object.keys(relations).filter(key=>key.split('-').includes(id))
   const remaining=available.filter(key=>!woven.has(key))
   const candidates=(remaining.length?remaining:available).map(key=>key.split('-')).filter(pair=>pair.includes(id)).map(pair=>pair.find(other=>other!==id))
-  buds.forEach((button,k)=>button.classList.toggle('suggest',candidates.includes(ids[k])))
+  buds.forEach((button,k)=>button.classList.toggle('suggest',candidates.includes(ids[k])&&(!focusTarget||ids[k]===focusTarget)))
+  if(focusTarget&&candidates.includes(focusTarget))return english?'Tap the glowing cocoon · '+ui(labels[focusTarget]):'点选金色光圈中的「'+labels[focusTarget]+'」'
   if(id==='S07')return '生前录制 · 2023 年上映，点击阅读访谈档案'
   if(!candidates.length)return '这枚茧可单独阅读，换一枚试试'
   if(candidates.some(other=>ids.includes(other)))return ['S05','M03'].includes(id)?'牵向光圈并读，或牵回中央 2019 年':(english?'Tap or drag to a glowing cocoon':'点选有光圈的茧，或将丝线牵向它')
@@ -1632,6 +1717,7 @@ function bindWeaving(){
   return '在'+(side?'右':'左')+'侧按 '+(pos<offset[side]?'←':'→')+' 寻找「'+labels[candidates[0]]+'」'
  }
  function reset(){
+  focusTarget=null
   invitation=null
   selected=-1
   loose=null
@@ -1654,6 +1740,7 @@ function bindWeaving(){
   const key=relations[a+'-'+b]?a+'-'+b:b+'-'+a
   if(!relations[key]&&['M03','S05'].includes(a)&&personalIds.includes(b)){openGap();return}
   if(!relations[key]){start(a,'暂无已标注的关联，试试另一枚');return}
+  focusTarget=null
   woven.add(key)
   selected=-1
   show(labels[a]+' · '+relations[key]+' · '+labels[b]+(english?'　Silk ':'　织入 ')+woven.size+' / '+Object.keys(relations).length,[
@@ -1663,7 +1750,7 @@ function bindWeaving(){
  }
  function activate(k){
   if(selected===-1||selected===ids[k])read(ids[k])
-  else if(selected===-2)start(ids[k])
+  else if(selected===-2){const pair=nextPair(ids[k]);if(pair)locatePair(ids[k],pair);else start(ids[k])}
   else join(selected,ids[k])
  }
  buds.forEach((button,k)=>{
@@ -1782,6 +1869,79 @@ function read(ids){
  if(returnLine)returnLine.onclick=openGap
  modal.showModal();modal.scrollTop=0
 }
+const futures=['I01','I02','I03','I04']
+const futureLabels=[
+ ['伊朗 · 服饰自主','阿富汗 · 教育权','美国 · me too.','西班牙 · 女足联署'],
+ ['Iran · Dress autonomy','Afghanistan · Education','US · me too.','Spain · Players unite']
+]
+let pulled=0,unfurled=0
+const arrivals=[],thresholds=[.16,.38,.61,.84]
+function futureScene(){
+ nodes=innerWidth<=760?[[.25,.323,.138],[.75,.352,.155],[.25,.563,.161],[.75,.583,.137]]:
+ [[.15,.426,.246],[.385,.508,.214],[.615,.394,.262],[.85,.49,.218]]
+ const buds=nodes.map(([x,y,h],i)=>'<button hidden class="bud future" style="left:'+x*100+'%;top:'+(y-h/2)*100+'%;height:'+h*100+'%" onclick="read(&quot;'+futures[i]+'&quot;)"><span>'+futureLabels[+english][i]+'</span></button>').join('')
+ return buds+'<button id="selvage"><span aria-hidden="true">→</span></button><div id="unroll" aria-live="polite"></div>'
+}
+function positionSilk(){
+ const edge=.12+.79*pulled
+ canvas.style.clipPath='inset(0 '+100*(1-edge*(1/.91))+'% 0 0)'
+ const handle=stage.querySelector('#selvage')
+ handle.style.setProperty('--edge',edge*100+'%')
+ const complete=unfurled===4
+ const prompt=complete?(english?'Open any cocoon to read':'点击任意一枚茧，阅读她们的行动'):
+  (english?'Pull the silk to the right':'向右拉动丝织品，展开下一枚茧')
+ handle.setAttribute('aria-label',english?'Reveal the next cocoon':'展开下一枚茧')
+ handle.disabled=complete
+ stage.querySelector('#unroll').textContent=prompt+'　'+unfurled+' / 4'
+}
+function pullSilk(value){
+ const before=unfurled
+ pulled=Math.max(pulled,Math.min(1,value))
+ const now=performance.now()
+ while(unfurled<4&&pulled>=thresholds[unfurled]){
+  const k=unfurled++
+  arrivals[k]=reduced.matches?0:Math.max(now,(arrivals[k-1]||0)+245)
+ }
+ if(unfurled===4)pulled=1
+ positionSilk()
+ if(before!==unfurled||reduced.matches)animateDust(now)
+}
+function bindSilk(){
+ const edge=stage.querySelector('#selvage')
+ let base=null,moved=false
+ positionSilk()
+ edge.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  edge.setPointerCapture(e.pointerId)
+  base={x:e.clientX,start:pulled}
+  moved=false
+ }
+ edge.onpointermove=e=>{
+  if(!base)return
+  const dx=e.clientX-base.x
+  if(Math.abs(dx)>4)moved=true
+  if(dx>0)pullSilk(base.start+dx/(innerWidth*.79))
+ }
+ edge.onlostpointercapture=()=>{base=null}
+ edge.onpointerup=()=>{base=null}
+ function advance(){if(unfurled<4)pullSilk(thresholds[unfurled])}
+ edge.onclick=e=>{if(!e.detail||!moved)advance()}
+ edge.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();advance()}}
+}
+function hangSilk(ms){
+ clouds.forEach((cloud,k)=>{
+  const elapsed=ms-arrivals[k]
+  const visible=k<unfurled&&(reduced.matches||elapsed>=0)
+  const t=visible?(reduced.matches?1:Math.min(1,elapsed/1100)):0
+  const ease=(1-t)**3*(1-2.15*t)
+  cloud.hidden=!visible
+  cloud.drop=-(cloud.y+cloud.r*1.6)*ease
+  cloud.button.hidden=!visible
+  cloud.button.style.translate='0 '+cloud.drop+'px'
+  cloud.button.style.opacity=Math.min(1,t*3)
+ })
+}
+
 function go(i,translating=false){
  opening=false
  readingId=null
@@ -1789,12 +1949,13 @@ function go(i,translating=false){
  hoverIndex=-1
  stage.classList.remove('turning')
  if(!translating)modal.close()
- page=i;if(!translating){selected=-1;invitation=null}
+ page=i;if(!translating){selected=-1;invitation=null;focusSlots=null;focusTarget=null}
+ canvas.style.clipPath=''
  stage.classList.toggle('sliding',i===4&&!personalView())
  stage.classList.toggle('personal-view',personalView())
  if(!translating)fromList=false
  document.querySelector('#extra').textContent=ui('选读')
- document.querySelector('#extra').hidden=i===0;dragging=false
+ document.querySelector('#extra').hidden=i===0||i>=6;dragging=false
  const mobile=innerWidth<650
  const pair=['H01 H02','H03 H04','H05 H06 H07'][region]
  nodes=[
@@ -1820,12 +1981,13 @@ function go(i,translating=false){
  if(i===2)content+='<div class="manifesto"><small>'+(english?'Hiratsuka Raichō · Seitō · 1911':'平塚雷鸟　·　《青鞜》　·　1911')+'</small><h2>'+(english?'“In the beginning, woman was indeed the sun.”':'「远古之初，女性确实是太阳。」')+'</h2><button onclick="read(&quot;H08&quot;)">'+(english?'Read the first issue ↗':'读创刊词　↗')+'</button></div>'
  if(i===3||i===4)content=personalView()?personalStage():dual()
  if(i===5)content='<button id="thread" class="center" style="top:49%;left:'+(endpoint*100)+'%;touch-action:none;cursor:grab" aria-label="将丝线牵向左侧">◯</button><small class="center" style="top:36%;left:68%;width:60%">向左牵动丝线</small><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
- if(i===6)content+=action('伊朗 · 服饰自主','I01',.28,.49)+action('阿富汗 · 教育权','I02',.72,.66)
+ if(i===6)content+=futureScene()
  if(i===7)content='<div class="center" style="left:50%;top:40%;width:min(85%,640px)"><h1>'+titles[i]+'</h1><form><input aria-label="观众留言" maxlength="60" required><small>观众留言 · 仅在本次页面保留</small><br><button>织入这幅绢 →</button></form><p id="result"></p></div>'
- if(i===6)nodes=[[.28,.34,.17],[.72,.515,.17]]
+
  stage.innerHTML=ui(content)
- if([0,1,2,6].includes(i)){
-  const targets={0:['S01','S03','S02'],1:[pair.slice(0,3),pair.slice(4)],2:['H08'],6:['I01','I02']}
+ if(i===6)bindSilk()
+ if([0,1,2].includes(i)){
+  const targets={0:['S01','S03','S02'],1:[pair.slice(0,3),pair.slice(4)],2:['H08']}
   nodes.forEach(([x,y,size],k)=>{
    const ids=targets[i][k]
    const button=document.createElement('button')
@@ -1939,7 +2101,7 @@ function shellPath(brush,r){
 }
 function traceGlow(cloud,linked,t){
  const {x,y,tilt,r,amount,color}=cloud
- const opacity=(1-amount)**2*(linked?.78+.18*Math.sin(t*2.4):.7)
+ const opacity=linked?.88+.12*Math.cos(t*3):(1-amount)**2*.7
  if(opacity<.01)return
  moving.save()
  moving.translate(x,y)
@@ -1951,8 +2113,23 @@ function traceGlow(cloud,linked,t){
  moving.lineWidth=6
  moving.stroke()
  moving.globalAlpha=opacity
- moving.lineWidth=linked?1.2:.8
+ moving.lineWidth=linked?2.4:.8
+ if(linked){moving.shadowColor='#ffbd54';moving.shadowBlur=15}
  moving.stroke()
+ if(linked){
+  const outer=r+9+3*Math.sin(t*2.7)
+  shellPath(moving,outer)
+  moving.lineWidth=1.1
+  moving.globalAlpha=.64
+  moving.stroke()
+  moving.fillStyle='#fff6cc'
+  moving.shadowBlur=8
+  for(let k=0;k<36;k++){
+   const [u,v]=surface(k*tau/36+t*.6)
+   const radius=1.1+.8*Math.sin(t*3+k*.7)
+   moving.beginPath();moving.arc(u*outer,v*outer,radius,0,tau);moving.fill()
+  }
+ }
  moving.restore()
 }
 function cocoon(x,y,r,tilt,cool,lit,ctx,particles){
@@ -2102,7 +2279,8 @@ function paint(){
    ctx.fillStyle=shade
    for(let j=0;j<=w;j+=3){
     const u=j/w
-    const y=h*((page===7?.83:.58)+.11*Math.sin(6*u+v*2)+.07*Math.cos(11*u-v)+v*.25)+noise()*1.2
+    const y=h*(page===7?.83+.11*Math.sin(6*u+v*2)+.07*Math.cos(11*u-v)+v*.25:
+      .795+.028*Math.sin(u*8+v*3)+.016*Math.cos(u*18-v*4)+v*.118)+noise()*1.2
     ctx.lineTo(j,y)
     if(random()<.38){
      const size=.4+random()*.88
@@ -2123,15 +2301,20 @@ function animateDust(ms){
  moving.clearRect(0,0,innerWidth,innerHeight)
  const t=reduced.matches?0:ms/1000
  moving.globalCompositeOperation='lighter'
+ if(page===6)hangSilk(ms)
+ if(page===4||page===6)luminousSilk(t)
  spreadParticles(t)
  while(wake.length&&ms-wake[0].time>820)wake.shift()
  for(const p of motes){
   if(p.fiber&&(wake.length||Math.abs(p.dx)+Math.abs(p.dy)>.01))stir(p,ms)
   if(p.owner!==undefined&&!p.fiber&&clouds[p.owner].amount>.25)continue
+  const drop=page===6&&p.owner!==undefined?clouds[p.owner].drop:0
+  if(page===6&&(p.owner===undefined?p.x>innerWidth*(.12+.79*pulled)/.91:clouds[p.owner].hidden))continue
   const a=t*p.speed+p.phase
   moving.fillStyle=p.color
   moving.globalAlpha=p.opacity*(.6+.35*Math.sin(3*a))
-  moving.fillRect(p.x+p.dx+p.spread*Math.cos(a),p.y+p.dy+p.spread*Math.sin(a*1.7),p.size,p.size)
+  moving.fillRect(p.x+p.dx+p.spread*Math.cos(a),p.y+drop+p.dy+p.spread*Math.sin(a*1.7),p.size,p.size)
+  if((page===4||page===6)&&p.fiber&&p.phase<.21)glimmer(p.x+p.dx,p.y+p.dy+drop,p.phase*620,t,1.26)
  }
 
  if(loose){
@@ -2154,5 +2337,5 @@ languageChrome()
 go(0)
 requestAnimationFrame(tick)
 modal.addEventListener('close',()=>{if(!modal.open){fromList=false;finishReading()}})
-onresize=()=>{opening=false;transition=null;stage.classList.remove("turning");if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
+onresize=()=>{opening=false;transition=null;stage.classList.remove("turning");if(page===6)go(6,true);else if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
 </script></html>
