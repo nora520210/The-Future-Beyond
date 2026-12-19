@@ -199,8 +199,16 @@ html:lang(en) .wing strong{font-size:clamp(30px,3vw,54px)}
 .scene-track{z-index:5;pointer-events:none}
 .exchanging .archive-hit,.exchanging .label{pointer-events:none}
 .exchanging section{z-index:2;text-shadow:0 1px 12px #08070e}
-#thread{display:grid;place-items:center;padding:0;width:46px;height:46px;letter-spacing:0;font-size:25px;color:#ffe8bf;text-shadow:0 0 12px #ffb864;background:radial-gradient(#0c0a12 19%,transparent 70%);text-decoration:none}
-#thread[aria-disabled="true"]{cursor:default!important;color:#c8b999}
+/* A stationary hit area holds the pointer while the silk moves underneath. */
+#thread{position:absolute;inset:28% 0 14% 44%;width:56%;height:58%;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;padding:0;text-decoration:none}
+#thread:active{cursor:grabbing}
+#thread:focus-visible{outline:none}
+#thread .eye{position:absolute;left:var(--eye);top:36.2069%;transform:translate(-50%,-50%);width:34px;height:34px;border:1px solid #ffdfad;border-radius:50%;background:#15101aeb;box-shadow:0 0 14px #fdbf7445;display:grid;place-items:center;color:#ffe6bc;font:20px Georgia;letter-spacing:0}
+#thread:is(:hover,:focus-visible) .eye{box-shadow:0 0 18px #ffd79899;border-color:#fff}
+#thread:focus-visible .eye{outline:1px solid #fff;outline-offset:5px}
+#eyeCue{position:absolute;left:43%;top:13.7931%;transform:translate(-50%,-50%);width:99%;text-shadow:0 1px 7px #000}
+#thread[aria-disabled="true"]{cursor:default;pointer-events:none}
+#thread[aria-disabled="true"] .eye{width:18px;height:18px;color:transparent;box-shadow:none;border-color:#c8b999}
 </style>
 <div id="scene"><canvas></canvas><header><button id="brand" onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button id="contents" onclick="menu()">目录</button><button class="language" onclick="switchLanguage()">EN</button></header><main></main><footer></footer></div>
 <dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><button class="language" onclick="switchLanguage()">EN</button><div id="reader"></div></dialog>
@@ -666,7 +674,7 @@ const titles=['身后未来','谁书写了女性？','女性如何回应书写�
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), stage=document.querySelector('main'), modal=document.querySelector('dialog')
 const reader=document.querySelector("#reader")
 const lifeEnd=.43,eyeStart=.83,eyeStop=.53
-let endpoint=eyeStart,dragging=false
+let endpoint=eyeStart
 let page=0,region=0,nodes=[],note='',pointer=0
 
 let selected=-1,fromList=false
@@ -2069,10 +2077,59 @@ function changeRegion(next){
  travel(true)
 }
 
+function bindTimeThread(){
+ const handle=stage.querySelector('#thread'),cue=stage.querySelector('#eyeCue')
+ let drag=null,moved=false
+ function sync(){
+  const held=endpoint===eyeStop
+  handle.style.setProperty('--eye',(endpoint-.44)/.56*100+'%')
+  handle.setAttribute('aria-disabled',String(held))
+  cue.textContent=held?'':ui('向左牵动丝线')
+ }
+ function pull(position){
+  const next=Math.max(eyeStop,Math.min(eyeStart,position))
+  if(!Number.isFinite(next)||endpoint===next)return
+  endpoint=next
+  sync()
+  warpDirty=true
+  if(reduced.matches)animateDust(performance.now())
+ }
+ handle.onpointerdown=e=>{
+  if(e.isPrimary===false||e.button>0||endpoint===eyeStop||drag)return
+  moved=false
+  drag={id:e.pointerId,x:e.clientX,origin:endpoint}
+  handle.setPointerCapture(e.pointerId)
+ }
+ function follow(e){
+  if(!drag||e.pointerId!==drag.id)return
+  const dx=e.clientX-drag.x
+  if(!moved&&Math.abs(dx)<4)return
+  moved=true
+  pull(drag.origin+dx/innerWidth)
+ }
+ handle.onpointermove=follow
+ handle.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  follow(e)
+  drag=null
+  if(endpoint-eyeStop<.012)pull(eyeStop)
+ }
+ handle.onpointercancel=handle.onlostpointercapture=e=>{
+  if(drag&&drag.id===e.pointerId)drag=null
+ }
+ handle.onclick=e=>{
+  if(!e.detail||!moved)pull(eyeStop)
+  moved=false
+ }
+ handle.onkeydown=e=>{
+  if(e.key==='ArrowLeft'){e.preventDefault();pull(endpoint-.04)}
+ }
+ sync()
+}
 function go(i,translating=false,unfold=false){
  stopRegion()
  endPassage()
- if(i===5&&page!==5&&page!==6)endpoint=eyeStart
+ if(i===5&&page!==5)endpoint=eyeStart
  const backward=i<page&&!(page===7&&i===0)
  const entrance=page===0&&i===1&&!modal.open
  const gather=i===4&&!translating&&!reduced.matches&&(page===3||unfold)&&finished.size===4&&nodes.length===4
@@ -2088,7 +2145,7 @@ function go(i,translating=false,unfold=false){
  stage.classList.toggle('personal-view',personalView())
  if(!translating)fromList=false
  document.querySelector('#extra').textContent=ui('选读')
- document.querySelector('#extra').hidden=i===0||i>=6;dragging=false
+ document.querySelector('#extra').hidden=i===0||i>=6
  const mobile=innerWidth<650
  const pair=['H01 H02','H03 H04','H05 H06 H07'][region]
  nodes=[
@@ -2113,7 +2170,7 @@ function go(i,translating=false,unfold=false){
  if(i===1)content+=group(pair.split(' ').slice(0,2).map(id=>archive.find(a=>a.id===id).title),[pair.slice(0,3),pair.slice(4)])+action('并读',pair,.5,.57)
  if(i===2)content+='<div class="manifesto"><small>'+(english?'Hiratsuka Raichō · Seitō · 1911':'平塚雷鸟　·　《青鞜》　·　1911')+'</small><h2>'+(english?'“In the beginning, woman was indeed the sun.”':'「远古之初，女性确实是太阳。」')+'</h2><button onclick="read(&quot;H08&quot;)">'+(english?'Read the first issue ↗':'读创刊词　↗')+'</button></div>'
  if(i===3||i===4)content=personalView()?personalStage():dual()
- if(i===5)content='<button id="thread" class="center" style="top:49%;left:'+(endpoint*100)+'%;touch-action:none;cursor:grab" aria-label="将丝线牵向左侧">◯</button><small class="center" style="top:36%;left:68%;width:60%" id="eyeCue">向左牵动丝线</small><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
+ if(i===5)content='<button id="thread" aria-label="将丝线牵向左侧"><span class="eye" aria-hidden="true">←</span><small id="eyeCue">向左牵动丝线</small></button><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
  if(i===6)content+=futureScene()
  if(i===7)content='<div class="center" style="left:50%;top:40%;width:min(85%,640px)"><h1>'+titles[i]+'</h1><form><input aria-label="观众留言" maxlength="60" required><small>观众留言 · 仅在本次页面保留</small><br><button>织入这幅绢 →</button></form><p id="result"></p></div>'
 
@@ -2131,29 +2188,7 @@ function go(i,translating=false,unfold=false){
    stage.append(button)
   })
  }
- if(i===5){
- const handle=stage.querySelector('#thread')
- const cue=stage.querySelector('#eyeCue')
- function updateEye(){
-  const held=endpoint===eyeStop
-  handle.style.left=endpoint*100+'%'
-  handle.setAttribute('aria-disabled',String(held))
-  cue.textContent=held?'':ui('向左牵动丝线')
- }
- function pull(value){
-  endpoint=Math.max(eyeStop,Math.min(endpoint,value))
-  updateEye()
-  warpDirty=true
-  if(reduced.matches)animateDust(performance.now())
- }
- updateEye()
- handle.onpointerdown=e=>{dragging=true;handle.setPointerCapture(e.pointerId)}
- handle.onpointermove=e=>{if(dragging)pull(e.clientX/innerWidth)}
- handle.onlostpointercapture=()=>dragging=false
- handle.onpointerup=()=>dragging=false
- handle.onclick=e=>{if(!e.detail||endpoint===eyeStart)pull(eyeStop)}
- handle.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();pull(endpoint-.04)}}
- }
+ if(i===5)bindTimeThread()
  if(i===7){
  const form=stage.querySelector('form')
  stage.querySelector("#result").textContent=note
@@ -2628,7 +2663,7 @@ let lastFrame=0
 function tick(time){
  if(opening){requestAnimationFrame(tick);return}
  if(transition)movingLanes(time)
- else if(!reduced.matches&&!modal.open&&time-lastFrame>32){
+ else if(!reduced.matches&&!modal.open&&(warpDirty||time-lastFrame>32)){
   animateDust(time)
   lastFrame=time
  }
