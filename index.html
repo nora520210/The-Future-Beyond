@@ -82,6 +82,14 @@ dialog.fabric article{background:#100d1852;box-shadow:0 0 35px 24px #100d1852}
 .bud.suggest::before{content:"";position:absolute;inset:-5% 12%;border:1px dashed #ffdd9680;border-radius:50%;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.bud.suggest::before{animation:glint 1.4s ease-in-out infinite alternate}}
 @keyframes glint{from{opacity:.4;scale:.92}to{opacity:1;scale:1.06}}
+
+.personal-view .bud{width:22%;cursor:pointer}
+.personal-view .bud small{margin-top:5px}
+.personal-view .done small{color:#efc08c}
+.personal-view .done span:before{content:'✓';color:#efc08c;margin-right:.45em;font-size:.8em}
+.personal-view .trail{top:85%}
+.personal-view section{top:12%}
+@media(max-width:760px){.personal-view .bud{width:40%}.personal-view section{top:11%}}
 </style>
 <canvas></canvas><header><button onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button onclick="menu()">目录</button></header><main></main><footer></footer>
 <dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><div id="reader"></div></dialog>
@@ -340,7 +348,7 @@ let selected=-1,fromList=false
 
 const lanes=[
  ['S01','S04','S02','M01','S03','M02'],
- ['K02','S05','S07','S06','M03','S09','S08','K03','K04','K06','K05','S10','K01']
+ ['K02','S05','S07','S06','M03','S09','S08']
 ]
 const labels={
  S01:'穿着与身体',S04:'卫生用品构想',S02:'面对公众',M01:'照片与争议',S03:'真理商店',M02:'门户评论区',
@@ -351,8 +359,85 @@ const offset=[0,0]
 const currentIds=()=>lanes.flatMap((ids,i)=>ids.slice(offset[i],offset[i]+3))
 const relations={
  'S01-K02':'议题呼应','S04-S05':'直接延续','S02-S07':'后来的重新解释',
- 'M02-S08':'平台改动','S04-S10':'跨语境对读','M02-K01':'跨语境对读',
- 'S01-K03':'议题呼应','M01-K03':'跨语境对读','M01-K04':'跨语境对读','M02-K06':'跨语境对读'
+ 'M02-S08':'平台改动'
+}
+const personalIds=['S01','S03','S04','S02']
+const finished=new Set()
+let readingId=null
+let opening=false
+function personalView(){
+ return page===3 || (page===4 && finished.size<personalIds.length)
+}
+function personalStage(){
+ const title=page===3?'她的声音与选择':'她的时间'
+ const header='<section><small>崔真理 · 雪莉　1994 — 2019</small><h1>'+title+'</h1></section>'
+ const items=nodes.map(([x,y,size],i)=>{
+  const id=personalIds[i]
+  const date=['2016 — 2019','2018 — 2019','2018 — 2019','2019'][i]
+  return '<button class="bud '+(finished.has(id)?'done':'')+'" style="left:'+x*100+'%;top:'+(y-size/2)*100+'%;height:'+size*100+'%" onclick="read(&quot;'+id+'&quot;)"><span>'+labels[id]+'<small>'+date+'</small></span></button>'
+ }).join('')
+ const prompt=finished.size===4?'她的时间停在 2019 年。':'点击蚕茧阅读　'+finished.size+' / 4　·　读完后展开她离开之后的时间'
+ return header+items+'<div class="trail" aria-live="polite">'+prompt+'</div>'
+}
+function finishReading(){
+ if(!readingId||modal.open)return
+ const id=readingId
+ readingId=null
+ if(!personalView()||finished.has(id))return
+ finished.add(id)
+ if(finished.size<4){
+  stage.innerHTML=personalStage()
+  stage.querySelectorAll('.bud')[personalIds.indexOf(id)].focus({preventScroll:true})
+  return
+ }
+ const oldNodes=nodes
+ const oldSprites=sprites.slice()
+ offset.fill(0)
+ go(4)
+ if(reduced.matches)return
+ opening=true
+ const start=performance.now()
+ const buttons=stage.querySelectorAll('.bud')
+ const ids=currentIds()
+ const width=innerWidth,height=innerHeight
+ const duration=1450
+ stage.classList.add('turning')
+ for(const part of stage.querySelectorAll('.wing,.axis,.turn,.trail')){
+  part.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],{duration})
+ }
+ function reveal(now){
+  if(!opening)return
+  const t=Math.min(1,(now-start)/duration)
+  const ease=u=>u*u*(3-2*u)
+  const left=ease(Math.min(1,t*1.45))
+  const right=ease(Math.max(0,(t-.36)/.64))
+  moving.clearRect(0,0,width,height)
+  moving.save()
+  moving.globalCompositeOperation='source-over'
+  const hidden=oldSprites[1]
+  moving.globalAlpha=1-left
+  moving.drawImage(hidden.image,oldNodes[1][0]*width-hidden.center,0,hidden.width,hidden.height)
+  sprites.forEach((sprite,k)=>{
+   const [x,y]=nodes[k]
+   const prev=personalIds.indexOf(ids[k])
+   const dx=prev<0?width*.19*(1-right):(oldNodes[prev][0]-x)*width*(1-left)
+   const dy=prev<0?0:(oldNodes[prev][1]-y)*height*(1-left)
+   const scale=prev<0?1:1+(oldSprites[prev].r/sprite.r-1)*(1-left)
+   const alpha=prev<0?right:1
+   moving.globalAlpha=alpha
+   moving.drawImage(sprite.image,x*width+dx-sprite.center*scale,y*height+dy-sprite.y*scale,sprite.width*scale,sprite.height*scale)
+   buttons[k].style.translate=dx+'px '+(dy+sprite.r*(scale-1))+'px'
+   buttons[k].style.opacity=alpha
+  })
+  moving.restore()
+  if(t<1)requestAnimationFrame(reveal)
+  else{
+   opening=false
+   stage.classList.remove('turning')
+   animateDust(now)
+  }
+ }
+ reveal(start)
 }
 let transition=null
 let hoverIndex=-1
@@ -370,13 +455,17 @@ function spreadParticles(t){
  moving.save()
  for(const [index,cloud] of clouds.entries()){
   const active=!reduced.matches&&hoverIndex===index&&!loose&&!modal.open
-  cloud.amount+=(Number(active)-cloud.amount)*(active?.13:.115)
+  const elapsed=Math.max(0,Math.min(.06,t-(cloud.lastTime??t)))
+  cloud.lastTime=t
+  cloud.progress=Math.max(0,Math.min(1,(cloud.progress||0)+elapsed*(active?1/2.65:-1/.88)))
+  const u=cloud.progress
+  cloud.amount=u*u*(3-2*u)
   if(cloud.amount<.002)cloud.amount=0
   if(cloud.amount>.998)cloud.amount=1
   const {x,y,r,amount,particles}=cloud
   const sprite=sprites[index]
   moving.globalCompositeOperation='source-over'
-  moving.globalAlpha=Math.max(0,1-amount*1.6)
+  moving.globalAlpha=Math.max(0,1-amount*1.13)
   if(moving.globalAlpha>0)moving.drawImage(sprite.image,x-sprite.center,0,sprite.width,sprite.height)
   if(!amount)continue
   moving.globalCompositeOperation='lighter'
@@ -547,7 +636,7 @@ function movingLanes(now){
 }
 
 function turn(side,dir){
- if(transition)return
+ if(transition||opening||personalView())return
  const old=currentIds(),oldSprites=sprites.slice()
  if(loose||modal.open||page<3||page>4)return
  const next=Math.max(0,Math.min(lanes[side].length-3,offset[side]+dir))
@@ -588,14 +677,14 @@ function extras(restore=false){
  fromList=true
  const sets=['','H01 H02 H03 H04 H05 H06 H07','H06 H07 H08','M01 M02 S03 S04','','S06 M03 S07','I03 I04','I01 I02 I03 I04']
  const groups=page===4?[
-  ['她的时间与同期材料','S01 M01 S03 S04 S02 M02'],
-  ['雪莉相关回应','S06 M03 S09 S08 S05 S07 S10'],
-  ['韩国其他女性行动','K02 K03 K04 K06 K05'],
-  ['回看历史背景','K01']
- ]:[['',sets[page]]]
+  ['其他女性的行动','K03 K04 K05'],
+  ['从惠化站到六年后','K01 K06'],
+  ['以雪莉之名','S10'],
+  ['同期媒体材料','M01 M02']
+ ]:page===3?[['同期媒体材料','M01 M02']]:[['',sets[page]]]
  modal.className='list'
  const ids=[]
- reader.innerHTML='<h2>'+(page===4?'全部档案':'选读')+'</h2>'+groups.map(([title,items])=>{
+ reader.innerHTML='<h2>'+('选读')+'</h2>'+groups.map(([title,items])=>{
   const rows=items.split(' ').map(id=>{
    ids.push(id)
    const item=archive.find(a=>a.id===id)
@@ -763,6 +852,7 @@ function menu(){
  modal.showModal()
 }
 function read(ids){
+ readingId=personalView()&&!fromList&&personalIds.includes(ids)?ids:null
  hoverIndex=-1
  if(!modal.style.getPropertyValue('--weave'))weavePaper()
  modal.className='fabric'
@@ -776,13 +866,16 @@ function read(ids){
  modal.showModal();modal.scrollTop=0
 }
 function go(i){
+ opening=false
+ readingId=null
  transition=null
  hoverIndex=-1
  stage.classList.remove('turning')
  modal.close();page=i;selected=-1
- stage.classList.toggle('sliding',i===3||i===4)
+ stage.classList.toggle('sliding',i===4&&!personalView())
+ stage.classList.toggle('personal-view',personalView())
  fromList=false
- document.querySelector('#extra').textContent=i===4?'全部档案 · 19':'选读'
+ document.querySelector('#extra').textContent='选读'
  document.querySelector('#extra').hidden=i===0;dragging=false
  const mobile=innerWidth<650
  const pair=['H01 H02','H03 H04','H05 H06 H07'][region]
@@ -796,6 +889,9 @@ function go(i){
  if(i===3||i===4)nodes=innerWidth<=760?
  [[.25,.326,.10],[.25,.505,.105],[.25,.693,.095],[.75,.326,.10],[.75,.505,.105],[.75,.693,.095]]:
  [[.094,.529,.19],[.251,.42,.24],[.389,.611,.195],[.611,.56,.19],[.757,.411,.227],[.909,.59,.215]]
+ if(personalView())nodes=innerWidth<=760?
+ [[.25,.334,.16],[.75,.334,.16],[.25,.635,.18],[.75,.635,.18]]:
+ [[.135,.505,.315],[.372,.403,.277],[.615,.542,.34],[.856,.414,.298]]
  const action=(label,ids,x,y)=>'<button class="label" style="left:'+100*x+'%;top:'+100*y+'%" onclick="read(\''+ids+'\')">'+label+'</button>'
  const group=(labels,ids)=>nodes.map(([x,y,h],k)=>action(labels[k],ids[k],x,y+h*.52+.048)).join('')
  let content='<section><h1>'+titles[i]+'</h1>'
@@ -804,7 +900,7 @@ function go(i){
  if(i===0)content='<div class="hero"><h1>身后未来</h1><i>The Future After Death</i><button onclick="go(1)">进入时间之间　→</button></div>'
  if(i===1)content+=group(pair.split(' ').slice(0,2).map(id=>archive.find(a=>a.id===id).title),[pair.slice(0,3),pair.slice(4)])+action('并读',pair,.5,.57)
  if(i===2)content+=action('1911 ·《青鞜》<br>平塚雷鸟　↗','H08',.68,.46)
- if(i===3||i===4)content=dual()
+ if(i===3||i===4)content=personalView()?personalStage():dual()
  if(i===5)content='<button id="thread" class="center" style="top:49%;left:'+(endpoint*100)+'%;touch-action:none;cursor:grab" aria-label="将丝线牵向左侧">◯</button><small class="center" style="top:36%;left:68%;width:60%">向左牵动丝线</small><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
  if(i===6)content+=action('伊朗 · 服饰自主','I01',.28,.49)+action('阿富汗 · 教育权','I02',.72,.66)
  if(i===7)content='<div class="center" style="left:50%;top:40%;width:min(85%,640px)"><h1>'+titles[i]+'</h1><form><input aria-label="观众留言" maxlength="60" required><small>观众留言 · 仅在本次页面保留</small><br><button>织入这幅绢 →</button></form><p id="result"></p></div>'
@@ -840,7 +936,12 @@ function go(i){
  form.onsubmit=e=>{e.preventDefault();const value=form.elements[0].value.trim();if(value){note=value;go(7)}}
  }
  document.querySelector('footer').innerHTML=i?'<button onclick="go('+(i-1)+')">← 返回</button><button onclick="go('+((i+1)%8)+')">'+(['','','','查看后来','牵回她的时间','沿社会时间继续','织入一句话','回到入口'][i]||'下一章')+' →</button>':'<small>涉及死亡、网络暴力与性别化伤害，可随时跳过。</small>'
- loose=null;if(i===3||i===4)bindWeaving();else paint()
+ if(personalView()&&finished.size<4){
+  document.querySelector('footer').innerHTML='<button onclick="go('+(i===4?3:2)+')">← 返回</button>'
+ }
+ loose=null
+ if(i===4&&!personalView())bindWeaving()
+ else paint()
 }
 const air=document.createElement('canvas')
 canvas.after(air)
@@ -1007,7 +1108,7 @@ function paint(){
  }
  if(page===1)silk(.24,.76,.51,.18,22)
  if(page===2)silk(.3,1.25,.55,.25,118)
- const split=page===3||page===4
+ const split=page===4&&!personalView()
  if(split){
   const ids=currentIds()
   for(const key of woven){
@@ -1091,6 +1192,7 @@ function animateDust(ms){
 }
 let lastFrame=0
 function tick(time){
+ if(opening){requestAnimationFrame(tick);return}
  if(transition)movingLanes(time)
  else if(!reduced.matches&&!modal.open&&time-lastFrame>32){
   animateDust(time)
@@ -1100,6 +1202,6 @@ function tick(time){
 }
 go(0)
 requestAnimationFrame(tick)
-modal.addEventListener('close',()=>{if(!modal.open)fromList=false})
-onresize=()=>{transition=null;stage.classList.remove("turning");if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
+modal.addEventListener('close',()=>{if(!modal.open){fromList=false;finishReading()}})
+onresize=()=>{opening=false;transition=null;stage.classList.remove("turning");if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
 </script></html>
