@@ -92,9 +92,63 @@ dialog.fabric article{background:#100d1852;box-shadow:0 0 35px 24px #100d1852}
 @media(max-width:760px){.personal-view .bud{width:40%}.personal-view section{top:11%}}
 .pair-links{display:grid;gap:.5em;margin-top:1.4em}
 .pair-links button{font-size:14px;text-align:left;border-top:1px solid #fde8b733;color:#efc7a1}
+/* Silk exhibition */
+:root{--book:"Baskerville","Palatino Linotype","Palatino","Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;--display:"Didot","Bodoni 72",var(--book);--honey:#e8c69c}
+body{background:radial-gradient(ellipse at 74% 50%,#19172580,transparent 63%),radial-gradient(ellipse at 24% 60%,#271a1744,transparent 45%),#07070b;font-family:var(--book);font-weight:400;color:#f5ebdb;text-rendering:optimizeLegibility}
+header,footer{left:4.6%;right:4.6%;font-size:14px}
+header{border:none;top:3.6%;gap:1.5vw}footer{bottom:3.3%}
+#brand{margin-right:auto;letter-spacing:.22em}#extra{margin:0;font-size:.92em}
+.language{font:italic 16px var(--book);letter-spacing:.08em;color:var(--honey)}
+dialog .language{float:right;position:sticky;top:0;z-index:2;line-height:1.8;background:#100f18cc}
+h1,h2,.wing strong,.hero i{font-family:var(--display);font-weight:400;text-wrap:balance}
+h1{letter-spacing:.19em;font-size:clamp(26px,2.75vw,54px);line-height:1.45}
+section{top:14%}section>button{margin:1.7vh 1.25vw 0;font-size:.9em;color:#d1c1af}
+.hero{top:35%;left:10.5%}.hero h1{letter-spacing:.23em;line-height:1.35;font-size:clamp(48px,5.7vw,116px)}
+.hero i{display:block;font-size:clamp(17px,1.65vw,34px);color:var(--honey);letter-spacing:.16em;margin-top:1vh}
+.hero button,.manifesto button,footer button:last-child:not(:only-child),form button{padding:8px 0;border-bottom:1px solid #d3ae7859;letter-spacing:.16em}
+.hero button{margin-top:8vh;font-size:15px}
+.manifesto{position:absolute;top:39%;left:48%;width:47%;text-align:left;text-shadow:0 2px 15px #06060b}
+.manifesto h2{font-size:clamp(26px,2.6vw,62px);line-height:1.55;letter-spacing:.08em;margin:1rem 0}
+.manifesto small,.manifesto button{font-size:14px}
+.manifesto button{margin-top:2vh}
+.trail,footer small{color:#cfbfae;font-size:13px;letter-spacing:.09em}
+.axis{background:#0c0b12;border-radius:50%;font-family:var(--book);font-variant-numeric:oldstyle-nums}
+.wing strong{margin:.25em 0}.wing{font-size:14px}.wing:not(.right) strong,.personal-view .bud{color:#f7daba}
+.bud span{font-size:clamp(14px,1.14vw,22px);letter-spacing:.09em}.bud small{margin-top:5px;letter-spacing:.13em}
+dialog{border:0;scrollbar-color:#93775255 transparent;scrollbar-width:thin}
+dialog.fabric{width:min(920px,94vw);padding:clamp(24px,5vw,76px) clamp(24px,7vw,108px)}
+dialog.fabric article{clear:both;font-size:clamp(16px,1.22vw,20px);letter-spacing:.042em;text-align:justify;line-height:2.08}
+article h2{font-size:clamp(25px,2.25vw,39px);line-height:1.5;letter-spacing:.09em;text-align:left;margin:.45em 0}
+article p:first-of-type,article h4,article h4+p{font-size:.86em;text-align:left;color:#c7bbba;line-height:1.8}
+article h4{font-weight:400;color:var(--honey);border-top:1px solid #f3d5ba30;padding-top:1.5em;margin:2em 0 .3em}
+article blockquote{font-size:1.15em;line-height:1.85;text-align:left;margin:1.75em 0;padding-left:1.25em;border-left:1px solid #e4b87e75;color:#f1cfac}
+form input{margin:4vh 0 1.6vh;border-color:#e6c59d77}form button{margin-top:2vh}#result{overflow-wrap:anywhere}
+:lang(en) body{font-size:18px}
+html:lang(en) :is(button,h1,h2,.wing strong,.bud span,small,.trail,article){letter-spacing:.025em}
+html:lang(en) article{line-height:1.72;text-align:left}
+html:lang(en) .hero h1{max-width:8em;line-height:1.04;font-style:italic}
+html:lang(en) .hero i{margin-top:1.5em;letter-spacing:.45em}
+html:lang(en) .label{white-space:normal;width:27%;line-height:1.3;text-wrap:balance}
+@media(max-width:760px){
+ header,footer{left:3%;right:3%;font-size:12px}header{gap:0;top:2%}footer{bottom:1.6%}
+ header button,#brand{padding:6px;letter-spacing:.05em;font-size:12px}#extra:before{display:none}
+ .hero{top:16%;left:8%}.hero button{margin-top:3vh;font-size:13px}
+ html:lang(en) .hero h1{font-size:clamp(38px,10vw,52px)}html:lang(en) .hero i{margin-top:.5em;font-size:14px}
+ h1{font-size:clamp(21px,5.6vw,32px);letter-spacing:.06em}section{padding:0 3%}
+ .bud span,.trail,footer small{font-size:11px;letter-spacing:.02em}.bud small{margin-top:2px;font-size:10px}
+ .wing{font-size:0}.wing strong{font-size:16px}
+ .manifesto{left:49%;top:35%;width:47%}.manifesto h2{font-size:21px}.manifesto small,.manifesto button{font-size:12px}
+ html:lang(en) .trail{font-size:11px;line-height:1.2;top:83%}
+ html:lang(en) .label{width:32%;padding:4px}
+ dialog.fabric article{font-size:16px;text-align:left}article blockquote{padding-left:.8em;font-size:1.04em}
+}
+@media(max-height:560px){header{top:0}footer{bottom:0}.hero{top:21%}.hero button{margin-top:1vh}.manifesto{top:30%}.trail{top:81%}section{top:10%}h1{font-size:20px}.bud small{display:none}}
+dialog.fabric{isolation:isolate;overflow-x:hidden;background:#100f18}
+dialog.fabric:before{content:"";position:absolute;inset:-4%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 63% at center,#0c0b14fa 10%,#100f18db 63%,#110e1933 100%),var(--weave) center/100% 100% no-repeat;transform-origin:50% 120%;transform:skewX(var(--tilt,0deg)) scaleY(var(--lift,1));transition:transform .55s ease-out}
+dialog.fabric #reader{position:relative}
 </style>
-<canvas></canvas><header><button onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button onclick="menu()">目录</button></header><main></main><footer></footer>
-<dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><div id="reader"></div></dialog>
+<canvas></canvas><header><button id="brand" onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button id="contents" onclick="menu()">目录</button><button class="language" onclick="switchLanguage()">EN</button></header><main></main><footer></footer>
+<dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><button class="language" onclick="switchLanguage()">EN</button><div id="reader"></div></dialog>
 <script>
 const archive=[
   {
@@ -597,6 +651,363 @@ const relationshipNotes={
  'S04-S10':'两份材料可对照女性卫生与支持议题，现有记录未建立项目承接关系。',
  'S05-S10':'卫生用品捐赠决定和联名募捐入口各有来源，现有记录未建立项目承接关系。'
 }
+const englishCards={
+ "H01": {
+  "title": "Lessons for Women",
+  "date": "Eastern Han · c. 1st–2nd century",
+  "actor": "Ban Zhao and her daughters",
+  "archive": "Writing about women · Precepts",
+  "line": "If only boys are taught and girls are left untaught, does that not neglect one side of the pair?",
+  "body": "Historian Ban Zhao wrote seven lessons for the women of her household. At a time when few girls could study, she argued for their education, tying its purpose to marital rites, humility and household order. A woman’s own work became a model for generations of manuals prescribing how women should live.",
+  "source": "Lessons for Women, chapter 3, Husband and Wife."
+ },
+ "H02": {
+  "title": "Afterword to Records of Bronze and Stone",
+  "date": "Southern Song · transmitted text dated 1132",
+  "actor": "Li Qingzhao",
+  "archive": "Women’s own writing",
+  "line": "Whenever we acquired a book, we collated it together and prepared its title slip.",
+  "body": "In a society where women seldom held scholarly positions, Li recorded how she and her husband collated and catalogued inscriptions. She also chronicled the loss of their collection in the upheavals of the Jingkang era. Her first-person account lets us see a scholar at work and a witness to displacement.",
+  "source": "Li Qingzhao, Afterword to Records of Bronze and Stone."
+ },
+ "H03": {
+  "title": "Instructions for Women",
+  "date": "Joseon · 1475",
+  "actor": "Queen Sohye (1437–1504)",
+  "archive": "Writing about women · Precepts compiled by a woman",
+  "line": "",
+  "body": "Queen Sohye drew passages from earlier works to teach conduct, filial duty, marriage and motherhood. A royal woman took on the work of compiling a Confucian textbook. The examples she chose continued to uphold ritual and family hierarchy.",
+  "source": "Kyujanggak, Seoul National University, Naehun, GI40382_00."
+ },
+ "H04": {
+  "title": "Lament for My Children",
+  "date": "Joseon · 1563–1589 · published posthumously",
+  "actor": "Heo Nanseolheon and her brother and editor Heo Gyun",
+  "archive": "Women’s own writing · Posthumous circulation",
+  "line": "Last year I lost my beloved daughter, this year my beloved son. Alas, on the soil of Gwangneung two graves face one another.",
+  "body": "In the tightly regulated world of mid-Joseon, Heo wrote of losing her children. She died young. Her brother gathered her surviving poems and passed them to the Ming scholar Zhu Zhifan. A collection appeared in China and later reached Japan. Through other hands her words continued to travel.",
+  "source": "National Institute of Korean History, Works of Heo Nanseolheon and selected poems."
+ },
+ "H05": {
+  "title": "Greater Learning for Women",
+  "date": "Edo Japan",
+  "actor": "Traditionally attributed to Kaibara Ekken, authorship disputed",
+  "archive": "Writing about women · Precepts",
+  "line": "",
+  "body": "Widely circulated conduct manuals argued that parents should train daughters for life in a husband’s household and service to his parents. They made obedience to a husband part of everyday family ethics. The many editions of Onna Daigaku Takarabako trace the circulation of these rules.",
+  "source": "National Diet Library catalogue and Collaborative Reference Database, edition notes."
+ },
+ "H06": {
+  "title": "The Tale of Genji",
+  "date": "Heian Japan · c. 1008",
+  "actor": "Murasaki Shikibu",
+  "archive": "Women’s own writing",
+  "line": "It is only one side of the story. — Genji on the official chronicles, in “Fireflies”",
+  "body": "Writing in kana at the Heian court, Murasaki explored women’s lives amid power, desire and intimacy. In “Fireflies,” a conversation asks what official histories preserve and what stories can tell. Generations of copyists, translators and readers carried the novel forward.",
+  "source": "The Tale of Genji, “Fireflies.”"
+ },
+ "H07": {
+  "title": "The Pillow Book",
+  "date": "Heian Japan · late 10th to early 11th century",
+  "actor": "Sei Shōnagon",
+  "archive": "Women’s own writing",
+  "line": "As I wrote down what I saw and thought, how could I have imagined anyone would read it?",
+  "body": "In sharp, playful fragments, a court attendant recorded the seasons, daily incidents and lists of likes and dislikes. In the closing pages she says these private notes unexpectedly found readers. A thousand years ago, she had already made room on the page for her own way of seeing.",
+  "source": "Sanseidō, selected pages from the postscript to The Pillow Book."
+ },
+ "H08": {
+  "title": "Hiratsuka Raichō and Seitō",
+  "date": "Japan · first issue, September 1911",
+  "actor": "Hiratsuka Raichō and the women of Seitōsha",
+  "archive": "Women’s own writing · Collective publishing",
+  "line": "In the beginning, woman was indeed the sun. She was a true human being.",
+  "body": "In 1911 Raichō and a group of women launched Seitō. Amid ridicule of the “New Woman,” they brought private writing into public circulation. Raichō invoked the sun as an image of women’s own strength. The magazine gave many women a place to publish.",
+  "source": "Hiratsuka Raichō, In the Beginning, Woman Was the Sun, transcription."
+ },
+ "M01": {
+  "title": "A body labelled controversial",
+  "date": "August 2016 and June 2019",
+  "actor": "Korean entertainment media and Sulli",
+  "archive": "Writing about women · Public scrutiny",
+  "line": "Coverage asked whether she was wearing a bra in a casual photograph. On television she spoke about choosing what to wear.",
+  "body": "In August 2016 an entertainment article cast an everyday photo as a controversy. In 2019 Sulli addressed the choice herself on JTBC. A garment she discussed in terms of comfort had become a matter of public debate.",
+  "source": "Koreaboo, 8 August 2016, and original JTBC footage."
+ },
+ "M02": {
+  "title": "Private life on public trial",
+  "date": "October 2019",
+  "actor": "Kakao, Daum and entertainment news comment sections",
+  "archive": "Writing about women · The media gaze",
+  "line": "Readers could post comments directly below entertainment news on Daum.",
+  "body": "Comment sections on Korean portals offered an immediate space for public judgement. Kakao later cited dignity, reputation and privacy in announcing changes. The notice documents how access changed. Understanding the effects of comments requires further evidence.",
+  "source": "Kakao, service changes and timeline."
+ },
+ "M03": {
+  "title": "Diverging memories after her death",
+  "date": "October 2019 onwards",
+  "actor": "Public mourning and media reassessment",
+  "archive": "Writing about women · Later interpretations",
+  "line": "Some participants spoke of courage Sulli gave women their age. Others recalled paying little attention to her.",
+  "body": "Several memories coexist in one conversation. The appreciation expressed after her death deserves a record. These remarks cannot establish that former critics changed their views.",
+  "source": "SnapTime, People in Their Twenties on the Meaning of Sulli’s Death."
+ },
+ "S01": {
+  "title": "No Bra · Reclaiming the body",
+  "date": "2016–2019 · aired 21 June 2019",
+  "actor": "Sulli (Choi Jin-ri, 1994–2019)",
+  "archive": "Public expression · Her time",
+  "line": "I don’t look strange right now, do I?",
+  "body": "Questioned about her clothing, Sulli explained on television in 2019 how going without a bra felt to her. She asked the other hosts to look at her and say whether she seemed unusual. She brought the discussion back to an everyday choice.",
+  "source": "JTBC Entertainment, The Night of Hate Comments, episode 1, official clip and description."
+ },
+ "S02": {
+  "title": "Facing hostile comments on camera",
+  "date": "June–October 2019 · 16 episodes",
+  "actor": "Sulli and the JTBC2 production team",
+  "archive": "Women’s own words · Her time",
+  "line": "Hosts and guests read abusive comments aloud and responded on camera.",
+  "body": "As a host of The Night of Hate Comments in summer 2019, Sulli read and answered abuse directed at her. The programme gave her a microphone and also recirculated the comments as entertainment. On 21 October the producers announced that episode 16, aired on 11 October, would be the last.",
+  "source": "JTBC, episode 1, and production statement reproduced by iMBC."
+ },
+ "S03": {
+  "title": "Jinri Market · A creator at work",
+  "date": "2018–2019",
+  "actor": "Sulli and the SM C&C production team",
+  "archive": "Women’s own words · Her time",
+  "line": "A pop-up shop reflecting CEO Choi Jin-ri’s own tastes. — Programme description",
+  "body": "On the reality show Jinri Market, Sulli helped shape a pop-up shop around her own aesthetic. Episode 13 begins with clothes and personal taste. It records a young creator seeking her own voice within the pop industry, a side of her rarely seen in controversy coverage.",
+  "source": "JINRI MARKET, SM CCC LAB, episode 13."
+ },
+ "S04": {
+  "title": "An idea for organic menstrual pads",
+  "date": "2018–2019",
+  "actor": "Sulli, Cheongdam Girl and the Jinri Market team",
+  "archive": "Women’s own words · Her time",
+  "line": "She proposed organic pads to a partner brand. The product later appeared at a fan meeting.",
+  "body": "Contemporary reports describe Sulli discussing a gentler menstrual product with the brand. In June 2019 she gave pads to people attending her fan meeting. The idea addressed an everyday experience often left unspoken.",
+  "source": "Sports Chosun, 27 November 2019, and OSEN producer interview, 28 November."
+ },
+ "S05": {
+  "title": "The donation decision",
+  "date": "November 2019",
+  "actor": "SM C&C, the Jinri Market team and Cheongdam Girl",
+  "archive": "Social time · Direct continuation",
+  "line": "The producers announced plans to donate the entire stock of pads she helped develop to people in need.",
+  "body": "After Sulli died, the producers announced that the pads originally intended for sale would be donated. She had helped conceive the product. The people who carried the work forward made the donation decision. The sources establish that decision. Delivery records are still needed to verify where the products went.",
+  "source": "OSEN producer interview and SM C&C statement."
+ },
+ "S06": {
+  "title": "“She gave us courage”",
+  "date": "October 2019",
+  "actor": "Participants in an Edaily SnapTime roundtable",
+  "archive": "Social time · Public response",
+  "line": "I think Sulli gave women our age courage.",
+  "body": "Soon after her death, several Koreans in their twenties discussed what Sulli had left with them. One described feeling encouraged, while others remembered paying little attention to her before. The quotation records one person’s sense of her influence.",
+  "source": "SnapTime, original roundtable transcript."
+ },
+ "S07": {
+  "title": "Dear Jinri · An interview released later",
+  "date": "2023 · Busan International Film Festival premiere",
+  "actor": "Choi Jin-ri, interviewed during her lifetime, and director Jung Yoon-suk",
+  "archive": "Women’s own words · Posthumous editing",
+  "line": "The film centres on Sulli’s last interview.",
+  "body": "The festival presented Dear Jinri under her given name. Years separate the interview from its public screening. What viewers encounter includes both the words she left and the director’s later arrangement of them.",
+  "source": "Busan International Film Festival, Dear Jinri, 2023 programme archive."
+ },
+ "S08": {
+  "title": "Entertainment comment sections close",
+  "date": "October 2019–July 2020",
+  "actor": "Kakao/Daum, Naver and Nate",
+  "archive": "Social time · Institutional change",
+  "line": "Three portals suspended or closed comments on entertainment news in succession.",
+  "body": "Within a year of Sulli’s death, three Korean portals changed their services. Kakao dates Daum’s suspension to 31 October 2019. Naver followed in March 2020. Nate announced closure from 7 July. Whether abusive content moved elsewhere, and how, requires separate evidence.",
+  "source": "Kakao service timeline and Yonhap citing Nate, 30 June 2020."
+ },
+ "S09": {
+  "title": "Debating “Sulli’s Law”",
+  "date": "October 2019",
+  "actor": "Media commentators and campaigners against online abuse",
+  "archive": "Contemporary commentary",
+  "line": "Commentators used “Sulli’s Law” for proposed legislation against abusive comments.",
+  "body": "On 25 October The Korea Times discussed the proposal and noted that its terms remained unclear. The source establishes that the name was in public use at the time. It cannot establish the legislative status of any particular bill in 2025.",
+  "source": "The Korea Times, “Sulli’s Law,” 25 October 2019."
+ },
+ "S10": {
+  "title": "Fundraising in her name and reports of letters",
+  "date": "Reported in September 2026",
+  "actor": "China Social Welfare Foundation, Weibo charity donors and journalists",
+  "archive": "Project page and secondary reporting",
+  "line": "The campaign invites people to donate with “Sulli’s Little Peaches.” A separate article reports letters of thanks.",
+  "body": "The girls’ support project on Weibo Charity documents a joint donation page. Tai Sounds reported letters of thanks addressed to Sulli on 26 September. These two sources cannot establish that the letters came from this project.",
+  "source": "Weibo Charity, girls’ support project page, and Tai Sounds reporting on the letters."
+ },
+ "K01": {
+  "title": "Hyehwa Station protests and police investigations",
+  "date": "May–December 2018",
+  "actor": "Organisers and women protesters",
+  "archive": "Field records and interviews",
+  "line": "Participants protested gender bias in investigations of illicit filming.",
+  "body": "Beginning in May, women rallied across Seoul demanding serious investigations into the filming and sharing of images without consent. The government’s support centre for victims of digital sex crimes had opened in April, before the first rally.",
+  "source": "Human Rights Watch, My Life Is Not Your Porn, centre history and Korea Institute of Public Administration chronology."
+ },
+ "K02": {
+  "title": "A choice on live morning television",
+  "date": "Aired 13 February 2020 · response on 16 February",
+  "actor": "Lim Hyun-ju and MBC",
+  "archive": "Broadcast and personal post",
+  "line": "Of course I knew that going without a bra was a choice.",
+  "body": "MBC’s Series M documented Lim presenting a live morning show without a bra. Discussion continued beyond the programme. In a public post she described wanting to share how the day felt and responded to questions about why she spoke up.",
+  "source": "Seoul Shinmun, full post, and Sports Kyunghyang interview."
+ },
+ "K03": {
+  "title": "Short hair in solidarity with An San",
+  "date": "July 2021",
+  "actor": "An San, organiser Han Ji-young and participants",
+  "archive": "Campaign hashtag and social media research",
+  "line": "Women’s short hair campaign",
+  "body": "During the Tokyo Olympics some online commenters read a political position into archer An San’s haircut. Han proposed sharing photos to support Korean women athletes. As participants posted portraits, scrutiny of one athlete opened a wider discussion of expectations about women’s hair.",
+  "source": "Newsis, original post, 29 July 2021, and empirical research on campaign posts."
+ },
+ "K04": {
+  "title": "Hwasa’s performance and the police decision",
+  "date": "May 2023 performance · decision reported 4 October",
+  "actor": "Hwasa, complainants and Seoul Seongdong Police Station",
+  "archive": "Contemporary reporting",
+  "line": "Police decided against referring the university festival case to prosecutors.",
+  "body": "The complaint concerned Hwasa’s movements on stage. Police interviewed her and heard staff accounts before deciding against referral. The performance, decision and news report have distinct dates.",
+  "source": "Yonhap citing Seongdong Police Station, 4 October 2023."
+ },
+ "K05": {
+  "title": "Final criminal ruling on defamatory videos",
+  "date": "Judgment 29 January 2026 · posted 30 January",
+  "actor": "Jang Won-young and other victims, channel operator and Supreme Court of Korea",
+  "archive": "Criminal judgment",
+  "line": "In case 2025도19827 the court upheld a suspended sentence.",
+  "body": "The channel published defamatory videos about several people. The final ruling concerns the operator’s criminal liability. This case number cannot establish the damages or outcome of separate civil claims by Jang and her agency.",
+  "source": "Supreme Court of Korea, public case page and attached judgment."
+ },
+ "K06": {
+  "title": "Back at Hyehwa Station six years later",
+  "date": "21 September 2024",
+  "actor": "Coalition against misogynistic violence, students and protesters",
+  "archive": "On-site reporting and organisers’ statement",
+  "line": "Organisers recalled earlier rallies and demanded action on sexual exploitation using synthetic images.",
+  "body": "Women’s and student groups gathered near Hyehwa Station again, challenging the creation and circulation of sexual deepfakes without consent. Organisers recalled the 2018 protests and asked why the protections demanded then were still so urgent.",
+  "source": "The Korea Times, reporting and statement excerpts, 22 September 2024."
+ },
+ "I01": {
+  "title": "Iran · Woman, Life, Freedom",
+  "date": "From 16 September 2022 · 2024 report",
+  "actor": "Protesters and the independent UN fact-finding mission",
+  "archive": "Social time · International perspectives",
+  "line": "Woman, Life, Freedom",
+  "body": "Jina Mahsa Amini died in custody in September 2022. Protests spread across Iran. Facing compulsory dress rules and state enforcement, women and girls took to the streets and removed their headscarves in public. They faced severe repression. The mission’s 2024 report preserves evidence of their actions and experiences.",
+  "source": "UN fact-finding mission, A/HRC/55/67 and press conference of 18 March 2024."
+ },
+ "I02": {
+  "title": "Kabul · Returning to school and work",
+  "date": "26–27 March 2023",
+  "actor": "Women protesters, de facto authorities and UNAMA",
+  "archive": "Social time · International perspectives",
+  "line": "",
+  "body": "As opportunities for education and employment narrowed, some 25 women took to Kabul’s streets demanding their rights to study and work. The gathering was quickly dispersed. Four women were arrested and released the next day. The UN report records their presence and demands without quoting their chants.",
+  "source": "UNAMA, Human Rights Update, February–April 2023."
+ },
+ "I03": {
+  "title": "The eleven years before #MeToo went viral",
+  "date": "Founded in 2006 · global attention in 2017",
+  "actor": "Tarana Burke, survivors and the me too. Movement",
+  "archive": "Women’s own words · International perspectives",
+  "line": "Me too is a sustained movement beyond a moment of attention.",
+  "body": "Tarana Burke began community work supporting survivors of sexual violence in 2006. The hashtag spread worldwide in 2017. The organisation records these dates separately. The gap shows how much later the public can begin to listen than women begin to act.",
+  "source": "Official movement history and Tarana Burke’s speech."
+ },
+ "I04": {
+  "title": "Spain’s women footballers set a condition",
+  "date": "Joint statement 25 August 2023 · federation response 20 September",
+  "actor": "Jennifer Hermoso, signatories, FUTPRO and the Spanish football federation",
+  "archive": "Women’s own words · International perspectives",
+  "line": "If the current leadership remains in place.",
+  "body": "After the Women’s World Cup medal ceremony, the players’ union published a joint statement. Signatories would decline national team call-ups while the leadership remained. A month later the federation apologised to the players, especially Hermoso, and outlined principles for reform. The women had answered misconduct by collectively stepping away.",
+  "source": "FUTPRO joint statement, 25 August 2023, and federation statement, 20 September."
+ }
+}
+let english=false, dialogView='', activeCards=''
+try{english=localStorage.getItem('silk-language')==='en'}catch{}
+const enTitles=['The Future After Death','Who Wrote Her?','Women Who Wrote Back','Her Voice, Her Choices','What Continued After Her?','Her Time Stops Here.','Futures Still Being Made','What would you leave for the future?']
+const words={
+ '崔真理 · 雪莉':'Choi Jin-ri · Sulli','她的时间停在 2019 年。':'Her time stops in 2019.','她的时间':'Her time','社会的时间':'Social time','她离开之后':'After her death',
+ '点击蚕茧阅读':'Open each cocoon','读完后展开她离开之后的时间':'Read all four to reveal what followed',
+ '其他女性的行动':'Actions by other women','从惠化站到六年后':'Hyehwa Station, six years apart','同期媒体材料':'Media of the time',
+ '生前录制 · 2023 年上映，点击阅读访谈档案':'Recorded in her lifetime, released in 2023. Open the interview.',
+ '这枚茧可单独阅读，换一枚试试':'This cocoon stands alone. Try another.',
+ '牵向光圈并读，或牵回中央 2019 年':'Drag to a glow or back to 2019',
+ '将丝线牵到有光圈的茧':'Drag the thread to a glowing cocoon',
+ '点击阅读 · 滚动换茧 · 拖向有光圈的茧':'Click to read · Scroll to browse · Drag to a glow',
+ '点选连线':'Link by tapping','请选择第一枚茧':'Choose a first cocoon','未找到关联':'No recorded link','阅读档案':'Read','取消':'Cancel','解开':'Unlink','并读':'Read together',
+ '社会时间':'Social time','上一枚':' · Previous','下一枚':' · Next','生前录制 · 2023 上映':'Recorded earlier · 2023','触碰一枚茧，沿丝线寻找另一侧的档案':'Touch a cocoon to follow a thread',
+ '选读':'Further reading','返回档案':'Back to archive','返回单卡':'Back to single entry','中国':'China','朝鲜王朝':'Joseon','日本':'Japan',
+ '进入时间之间':'Step between timelines','将丝线牵向左侧':'Pull the thread left','向左牵动丝线':'Pull the thread left',
+ '伊朗 · 服饰自主':'Iran · Dress autonomy','阿富汗 · 教育权':'Afghanistan · Education',
+ '观众留言 · 仅在本次页面保留':'Visitor contribution · Only kept on this open page','观众留言':'Visitor contribution','织入这幅绢':'Weave into the silk',
+ '查看后来':'What followed','牵回她的时间':'Return to her time','沿社会时间继续':'Follow social time','织入一句话':'Weave a sentence','回到入口':'Return to the beginning','下一章':'Next chapter','返回':'Back',
+ '涉及死亡、网络暴力与性别化伤害，可随时跳过。':'Themes of death, online abuse and gendered harm. Skip at any time.',
+ '后续参与方 · SM C&C、《真理商店》团队、清潭少女。制作方宣布捐赠，交付情况待核。':'SM C&C, Jinri Market and Cheongdam Girl · Donation announced, delivery unverified.',
+ '受访个体自述受到鼓舞':'One participant’s personal account','生前录制 · 身后剪辑与上映':'Recorded during her lifetime, edited and screened after her death','与 S06 同一场访谈':'Same roundtable as S06','议题参照 · 项目页与二手报道分开阅读':'Thematic comparison · Read the project page and reporting separately.'
+}
+function glossary(items,translations){
+ const values=translations.split('|')
+ if(items.length!==values.length)throw Error('Incomplete translation')
+ items.forEach((key,i)=>words[key]=values[i])
+}
+titles.forEach((title,i)=>words[title]=enTitles[i])
+glossary(Object.values(labels),'Body & dress|Period care|Facing the public|A photograph|Jinri Market|News comments|Lim Hyun-ju|The donation|Dear Jinri|Peer voices|Reassessment|“Sulli’s Law”|Comments close|Short hair|Hwasa on stage|Hyehwa revisited|Final ruling|Fundraising|Hyehwa protests')
+glossary(Object.values(comparisons),'Her words and media framing|Speaking back and comment systems|Creative context|Shared theme · Independent action|Direct continuation|Two sides of one interview|Platform changes and their limits|Platform decisions and proposed laws|Thematic comparison|Thematic comparison|Resonance across time|Different forms of posthumous continuity|Women speaking publicly|Public space and where complaints are directed|Organisers recall the protests six years earlier|Appearance in sport and entertainment|Scrutiny of appearance|Public image and police procedure|Platform moderation and judicial accountability|Legislative debate and judicial accountability|Personal choice, compulsory dress and state enforcement|How later records preserve testimony|The delay between action and public attention|The delay between action and public attention|Speaking out and peer solidarity|Institutional responses and the effects of reform')
+glossary(Object.values(relationshipNotes),'Lim described her own experience. The available material does not attribute her decision to Sulli.|Sulli helped conceive the product. SM C&C, the Jinri Market team and Cheongdam Girl continued the work. The producers announced a donation. Delivery remains unverified.|These accounts come from one roundtable. Personal feelings and interpretations of public opinion need separate readings.|Comment closures have documented dates. “Sulli’s Law” was a name in public debate. The status of any specific bill remains unclear.|Both concern menstrual health and support. No project succession is documented.|The donation decision and the fundraising page have separate sources. No project succession is documented.')
+archive.forEach(a=>words[a.title]=englishCards[a.id].title)
+const keys=Object.keys(words).sort((a,b)=>b.length-a.length)
+function ui(s){
+ if(!english)return s
+ for(const key of keys)if(s.includes(key))s=s.replaceAll(key,words[key])
+ return s
+}
+function languageChrome(){
+ document.documentElement.lang=english?'en':'zh-CN'
+ document.title=english?'The Future After Death · Silk':'身后未来 · 丝'
+ document.querySelector('#brand').textContent=english?'The Future After Death':'身 后 未 来'
+ document.querySelector('#contents').textContent=english?'Index':'目录'
+ document.querySelector('#close').textContent=english?'Close ×':'关闭 ×'
+ for(const b of document.querySelectorAll('.language')){
+  b.textContent=english?'中文':'EN'
+  b.setAttribute('aria-label',english?'切换为中文':'Switch to English')
+ }
+}
+function switchLanguage(){
+ const draft=stage.querySelector('input')?.value
+ const saved=readingId,scroll=modal.scrollTop,back=reader.querySelector('[data-single]')?.dataset.single
+ english=!english
+ try{localStorage.setItem('silk-language',english?'en':'zh')}catch{}
+ languageChrome()
+ go(page,true)
+ if(draft)stage.querySelector('input').value=draft
+ if(modal.open){
+  if(dialogView==='read'){
+   read(activeCards)
+   readingId=saved
+   if(back)reader.querySelector('[data-single]').dataset.single=back
+  }else if(dialogView==='list')extras()
+  else menu()
+  modal.scrollTop=scroll
+ }
+}
+function englishArticle(a,note){
+ const item=englishCards[a.id]
+ const original=a.quote?.text||a.excerpt?.match(/「(.*?)」/)?.[1]
+ const kind=original?(['H06','I03'].includes(a.id)?'Paraphrase':'Translation'):'Source summary'
+ const quote=item.line?'<blockquote>'+(original?'<span>'+original+'</span><br>':'')+'<small>'+kind+'</small> '+item.line+'</blockquote>':''
+ return '<article><small>'+a.id+' · '+item.date+'</small><h2>'+item.title+'</h2><p>People &amp; institutions　'+item.actor+'<br>Archive　'+item.archive+'</p>'+(note?'<p>'+ui(note)+'</p>':'')+quote+'<p>'+item.body+'</p><h4>Sources</h4><p>'+item.source+'</p></article>'
+}
+
 function compareLinks(id){
  return Object.entries(comparisons).flatMap(([key,label])=>{
   const pair=key.split('-')
@@ -635,7 +1046,7 @@ function finishReading(){
  if(!personalView()||finished.has(id))return
  finished.add(id)
  if(finished.size<4){
-  stage.innerHTML=personalStage()
+  stage.innerHTML=ui(personalStage())
   stage.querySelectorAll('.bud')[personalIds.indexOf(id)].focus({preventScroll:true})
   return
  }
@@ -700,8 +1111,10 @@ const wake=[]
 function disturb(x,y,time){
  const prev=wake[wake.length-1]
  if(prev&&time-prev.time<16&&Math.hypot(x-prev.x,y-prev.y)<12)return
- wake.push({x,y,time})
- if(wake.length>16)wake.shift()
+ const delta=prev?x-prev.x:0
+ const force=prev?Math.min(5,Math.hypot(delta,y-prev.y)*.12):0
+ wake.push({x,y,time,force,direction:Math.abs(delta)>1?Math.sign(delta):prev?.direction||1})
+ if(wake.length>6)wake.shift()
 }
 function stir(p,time){
  let dx=0,dy=0
@@ -718,9 +1131,23 @@ function stir(p,time){
   dx+=push*(x-.36*y)/divisor
   dy+=push*(y+.36*x)/divisor
  }
- const limit=Math.max(1,Math.hypot(dx,dy)/10)
- p.dx+=(dx/limit-p.dx)*.32
- p.dy+=(dy/limit-p.dy)*.32
+ // The whole bundle shares tension, strongest at its hanging edge.
+ const last=wake[wake.length-1]
+ const weight=.22+.78*(1-Math.min(1,Math.max(0,p.y/innerHeight)))
+ const limit=Math.max(1,Math.hypot(dx,dy)/7)
+ dx/=limit
+ dy/=limit
+ if(last){
+  const age=Math.max(0,time-last.time)/820
+  const phase=(p.x-last.x)/innerWidth*2.3+p.y/innerHeight*1.4-age*7
+  const tension=(1-age)**2*(4+last.force)
+  dx+=tension*(.83+.35*Math.sin(phase))*last.direction
+  dy+=tension*.55*Math.cos(phase)
+ }
+ dx*=weight
+ dy*=weight
+ p.dx+=(dx-p.dx)*.32
+ p.dy+=(dy-p.dy)*.32
 }
 function overShell(cloud,x,y){
  const dx=x-cloud.x,dy=y-cloud.y
@@ -735,7 +1162,7 @@ function overShell(cloud,x,y){
 }
 stage.addEventListener('pointermove',e=>{
  if(e.pointerType==='touch'||transition||opening||modal.open)return
- if(!reduced.matches&&!loose)disturb(e.clientX,e.clientY,performance.now())
+ if(!reduced.matches)disturb(e.clientX,e.clientY,performance.now())
  pointerX=e.clientX
  pointerY=e.clientY
  hoverIndex=clouds.findIndex(cloud=>overShell(cloud,pointerX,pointerY))
@@ -827,6 +1254,19 @@ function fringe(brush,x,y,r,tilt,tone){
  brush.restore()
  seed=previous
 }
+// Shift the textile more at its top edge. Keep the type stationary.
+modal.addEventListener('pointermove',event=>{
+ if(reduced.matches||event.pointerType==='touch'||!modal.classList.contains('fabric'))return
+ const box=modal.getBoundingClientRect()
+ const x=(event.clientX-box.left)/box.width-.5
+ const y=(event.clientY-box.top)/box.height-.5
+ modal.style.setProperty('--tilt',(-x*1.3)+'deg')
+ modal.style.setProperty('--lift',1+y*.022)
+})
+modal.addEventListener('pointerleave',()=>{
+ modal.style.setProperty('--tilt','0deg')
+ modal.style.setProperty('--lift',1)
+})
 function weavePaper(){
  const textile=document.createElement('canvas')
  textile.width=1500
@@ -945,7 +1385,7 @@ function turn(side,dir){
  if(next===offset[side])return
  offset[side]=next
  if(typeof selected==='string'&&!currentIds().includes(selected))selected=-2
- stage.innerHTML=dual()
+ stage.innerHTML=ui(dual())
  bindWeaving()
  if(!reduced.matches){
   hoverIndex=-1
@@ -976,6 +1416,7 @@ stage.addEventListener('pointerup',e=>{
  swipe=null
 })
 function extras(restore=false){
+ dialogView='list'
  fromList=true
  const sets=['','H01 H02 H03 H04 H05 H06 H07','H06 H07 H08','M01 M02','','K01 K03 K04 K05 K06','I03 I04','I01 I02 I03 I04']
  const groups=page===4?[
@@ -988,11 +1429,12 @@ function extras(restore=false){
  reader.innerHTML='<h2>'+('选读')+'</h2>'+groups.map(([title,items])=>{
   const rows=items.split(' ').map(id=>{
    ids.push(id)
-   const item=archive.find(a=>a.id===id)
+   const item=english?englishCards[id]:archive.find(a=>a.id===id)
    return '<button class="entry" data-card="'+id+'"><span><small>'+id+' · '+item.date+'</small>'+item.title+'</span></button>'
   })
   return (title?'<h3>'+title+'</h3>':'')+rows.join('')
  }).join('')
+ reader.innerHTML=ui(reader.innerHTML)
  addBuds(ids)
  for(const b of reader.querySelectorAll('.entry')){
   b.onclick=()=>{listPosition=modal.scrollTop;read(b.dataset.card)}
@@ -1027,11 +1469,11 @@ function bindWeaving(){
  let drag=null
  function show(message,controls=[]){
   if(typeof selected!=='string')buds.forEach(b=>b.classList.remove('suggest'))
-  hint.textContent=message
+  hint.textContent=ui(message)
   for(const [label,action] of controls){
    const button=document.createElement('button')
    if(label==="并读")button.dataset.linked="true"
-   button.textContent=label
+   button.textContent=ui(label)
    button.onclick=action
    hint.append(button)
   }
@@ -1047,6 +1489,7 @@ function bindWeaving(){
   if(candidates.some(other=>ids.includes(other)))return ['S05','M03'].includes(id)?'牵向光圈并读，或牵回中央 2019 年':'将丝线牵到有光圈的茧'
   const side=lanes[0].includes(candidates[0])?0:1
   const pos=lanes[side].indexOf(candidates[0])
+  if(english)return 'Use '+(pos<offset[side]?'←':'→')+' on the '+(side?'right':'left')+' to find '+ui(labels[candidates[0]])
   return '在'+(side?'右':'左')+'侧按 '+(pos<offset[side]?'←':'→')+' 寻找「'+labels[candidates[0]]+'」'
  }
  function reset(){
@@ -1089,13 +1532,13 @@ function bindWeaving(){
   button.onpointerenter=()=>{
    if(page===4&&!drag&&selected===-1&&!hint.querySelector('[data-linked]')){
     const clue=suggest(ids[k])
-    hint.firstChild.textContent=clue
+    hint.firstChild.textContent=ui(clue)
    }
   }
   button.onpointerleave=()=>{
    if(!drag&&selected===-1&&!hint.querySelector('[data-linked]')){
     buds.forEach(b=>b.classList.remove('suggest'))
-    hint.firstChild.textContent='点击阅读 · 滚动换茧 · 拖向有光圈的茧'
+    hint.firstChild.textContent=ui('点击阅读 · 滚动换茧 · 拖向有光圈的茧')
    }
   }
   button.onpointerdown=e=>{
@@ -1106,7 +1549,7 @@ function bindWeaving(){
   button.onpointermove=e=>{
    if(!drag||drag.id!==e.pointerId)return
    if(!loose&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
-   if(!loose)hint.textContent=suggest(ids[k])
+   if(!loose)hint.textContent=ui(suggest(ids[k]))
    loose=[k,e.clientX,e.clientY]
    animateDust(performance.now())
   }
@@ -1116,7 +1559,7 @@ function bindWeaving(){
    if(!loose){
     if(selected===-1){
      buds.forEach(b=>b.classList.remove('suggest'))
-     if(!hint.querySelector('[data-linked]'))hint.firstChild.textContent='点击阅读 · 滚动换茧 · 拖向有光圈的茧'
+     if(!hint.querySelector('[data-linked]'))hint.firstChild.textContent=ui('点击阅读 · 滚动换茧 · 拖向有光圈的茧')
     }
     activate(k)
     return
@@ -1149,17 +1592,19 @@ function dual(){
  }).join('')+'<div class="trail">触碰一枚茧，沿丝线寻找另一侧的档案</div>'
 }
 function menu(){
+ dialogView='menu'
  fromList=false;modal.className=''
 
- reader.innerHTML=titles.map((t,i)=>'<p><button onclick="go('+i+')">'+t+'</button></p>').join('')
+ reader.innerHTML=(english?enTitles:titles).map((t,i)=>'<p><button onclick="go('+i+')">'+t+'</button></p>').join('')
  modal.showModal()
 }
 function read(ids){
+ dialogView='read';activeCards=ids
  readingId=personalView()&&!fromList&&personalIds.includes(ids)?ids:null
  hoverIndex=-1
  if(!modal.style.getPropertyValue('--weave'))weavePaper()
  modal.className='fabric'
- reader.innerHTML=(fromList?'<button onclick="extras(true)">← 返回档案</button>':'')+ids.split(' ').map(id=>{
+ reader.innerHTML=ui(fromList?'<button onclick="extras(true)">← 返回档案</button>':'')+ids.split(' ').map(id=>{
  const a=archive.find(item=>item.id===id),q=a.quote
  const quote=a.excerpt?'<blockquote>'+a.excerpt+'</blockquote>':q?'<blockquote>'+q.text+'<br>'+q.translationKind+' · '+q.translation+(q.attribution?'<br><small>'+q.attribution+'</small>':'')+'</blockquote>':''
  const sections=id==='S10'?'<p>微公益的“女生扶持计划”页面可核实联名募捐入口。《太报》9月26日报道了写给雪莉的感谢信。两份材料不足以确认信件出自该项目。</p>':a.displaySections?a.displaySections.map(part=>'<h4>'+part.label+'</h4><p>'+part.text+'</p>').join(''):'<p>'+a.body+'</p>'
@@ -1167,16 +1612,17 @@ function read(ids){
   S05:'后续参与方 · SM C&C、《真理商店》团队、清潭少女。制作方宣布捐赠，交付情况待核。',
   S06:'受访个体自述受到鼓舞',S07:'生前录制 · 身后剪辑与上映',M03:'与 S06 同一场访谈',S10:'议题参照 · 项目页与二手报道分开阅读'
  })[id]||''
+ if(english)return englishArticle(a,note)
  return '<article><small>'+a.id+' · '+a.date+'</small><h2>'+a.title+'</h2><p>主体　'+a.actor+'<br>档案归属　'+a.archive+'</p>'+(note?'<p>'+note+'</p>':'')+quote+sections+'<h4>出处</h4><p>'+a.source+'</p></article>'
  }).join('<hr>')
  const key=ids.replace(' ','-')
  if(relations[key]||comparisons[key]){
-  reader.insertAdjacentHTML('afterbegin','<h3>'+comparisons[key]+'</h3><p>'+(relationshipNotes[key]||'')+'</p>')
+  reader.insertAdjacentHTML('afterbegin',ui('<h3>'+comparisons[key]+'</h3><p>'+(relationshipNotes[key]||'')+'</p>'))
  }
  const home=ids.split(' ')[0]
  const links=ids.includes(' ')?'<button data-single="'+home+'">返回 '+home+'</button>':compareLinks(home)
  const gap=['S05','M03'].includes(home)&&!personalView()?'<button data-gap>牵回她的时间 ↗</button>':''
- reader.insertAdjacentHTML('beforeend','<nav class="pair-links">'+links+gap+'</nav>')
+ reader.insertAdjacentHTML('beforeend',ui('<nav class="pair-links">'+links+gap+'</nav>'))
  for(const link of reader.querySelectorAll('[data-pair]')){
   link.onclick=()=>{
    const previous=readingId
@@ -1187,24 +1633,25 @@ function read(ids){
  }
  const back=reader.querySelector('[data-single]')
  if(back){
-  back.textContent='返回单卡'
+  back.textContent=ui('返回单卡')
   back.onclick=()=>read(back.dataset.single)
  }
  const returnLine=reader.querySelector('[data-gap]')
  if(returnLine)returnLine.onclick=openGap
  modal.showModal();modal.scrollTop=0
 }
-function go(i){
+function go(i,translating=false){
  opening=false
  readingId=null
  transition=null
  hoverIndex=-1
  stage.classList.remove('turning')
- modal.close();page=i;selected=-1
+ if(!translating)modal.close()
+ page=i;if(!translating)selected=-1
  stage.classList.toggle('sliding',i===4&&!personalView())
  stage.classList.toggle('personal-view',personalView())
- fromList=false
- document.querySelector('#extra').textContent='选读'
+ if(!translating)fromList=false
+ document.querySelector('#extra').textContent=ui('选读')
  document.querySelector('#extra').hidden=i===0;dragging=false
  const mobile=innerWidth<650
  const pair=['H01 H02','H03 H04','H05 H06 H07'][region]
@@ -1226,15 +1673,15 @@ function go(i){
  let content='<section><h1>'+titles[i]+'</h1>'
  if(i===1)content+=['中国','朝鲜王朝','日本'].map((r,k)=>'<button class="'+(region===k?'active':'')+'" onclick="region='+k+';go(1)">'+r+'</button>').join('')
  content+='</section>'
- if(i===0)content='<div class="hero"><h1>身后未来</h1><i>The Future After Death</i><button onclick="go(1)">进入时间之间　→</button></div>'
+ if(i===0)content='<div class="hero"><h1>身后未来</h1><i>' + (english?'身　后　未　来':'The Future After Death') + '</i><button onclick="go(1)">进入时间之间　→</button></div>'
  if(i===1)content+=group(pair.split(' ').slice(0,2).map(id=>archive.find(a=>a.id===id).title),[pair.slice(0,3),pair.slice(4)])+action('并读',pair,.5,.57)
- if(i===2)content+=action('1911 ·《青鞜》<br>平塚雷鸟　↗','H08',.68,.46)
+ if(i===2)content+='<div class="manifesto"><small>'+(english?'Hiratsuka Raichō · Seitō · 1911':'平塚雷鸟　·　《青鞜》　·　1911')+'</small><h2>'+(english?'“In the beginning, woman was indeed the sun.”':'「远古之初，女性确实是太阳。」')+'</h2><button onclick="read(&quot;H08&quot;)">'+(english?'Read the first issue ↗':'读创刊词　↗')+'</button></div>'
  if(i===3||i===4)content=personalView()?personalStage():dual()
  if(i===5)content='<button id="thread" class="center" style="top:49%;left:'+(endpoint*100)+'%;touch-action:none;cursor:grab" aria-label="将丝线牵向左侧">◯</button><small class="center" style="top:36%;left:68%;width:60%">向左牵动丝线</small><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
  if(i===6)content+=action('伊朗 · 服饰自主','I01',.28,.49)+action('阿富汗 · 教育权','I02',.72,.66)
  if(i===7)content='<div class="center" style="left:50%;top:40%;width:min(85%,640px)"><h1>'+titles[i]+'</h1><form><input aria-label="观众留言" maxlength="60" required><small>观众留言 · 仅在本次页面保留</small><br><button>织入这幅绢 →</button></form><p id="result"></p></div>'
  if(i===6)nodes=[[.28,.34,.17],[.72,.515,.17]]
- stage.innerHTML=content
+ stage.innerHTML=ui(content)
  if([0,1,2,6].includes(i)){
   const targets={0:['S01','S03','S02'],1:[pair.slice(0,3),pair.slice(4)],2:['H08'],6:['I01','I02']}
   nodes.forEach(([x,y,size],k)=>{
@@ -1242,7 +1689,7 @@ function go(i){
    const button=document.createElement('button')
    button.className='archive-hit'
    button.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:min('+size*83+'vh,36vw);height:'+size*100+'%'
-   button.setAttribute('aria-label',ids.split(' ').map(id=>archive.find(a=>a.id===id).title).join('、'))
+   button.setAttribute('aria-label',ids.split(' ').map(id=>ui(archive.find(a=>a.id===id).title)).join(english?', ':'、'))
    button.onclick=()=>read(ids)
    stage.append(button)
   })
@@ -1264,9 +1711,9 @@ function go(i){
  stage.querySelector("#result").textContent=note
  form.onsubmit=e=>{e.preventDefault();const value=form.elements[0].value.trim();if(value){note=value;go(7)}}
  }
- document.querySelector('footer').innerHTML=i?'<button onclick="go('+(i-1)+')">← 返回</button><button onclick="go('+((i+1)%8)+')">'+(['','','','查看后来','牵回她的时间','沿社会时间继续','织入一句话','回到入口'][i]||'下一章')+' →</button>':'<small>涉及死亡、网络暴力与性别化伤害，可随时跳过。</small>'
+ document.querySelector('footer').innerHTML=ui(i?'<button onclick="go('+(i-1)+')">← 返回</button><button onclick="go('+((i+1)%8)+')">'+(['','','','查看后来','牵回她的时间','沿社会时间继续','织入一句话','回到入口'][i]||'下一章')+' →</button>':'<small>涉及死亡、网络暴力与性别化伤害，可随时跳过。</small>')
  if(personalView()&&finished.size<4){
-  document.querySelector('footer').innerHTML='<button onclick="go('+(i===4?3:2)+')">← 返回</button>'
+  document.querySelector('footer').innerHTML=ui('<button onclick="go('+(i===4?3:2)+')">← 返回</button>')
  }
  loose=null
  if(i===4&&!personalView())bindWeaving()
@@ -1297,8 +1744,8 @@ function halo(x,y,rx,ry,color,alpha,ctx){
  ctx.fillRect(-1,-1,2,2)
  ctx.restore()
 }
-function mote(x,y,color,spread=3,fiber=true){
- motes.push({x,y,color,spread,fiber,dx:0,dy:0,phase:random()*tau,speed:.24+random()*.47,size:.45+random()*1.04})
+function mote(x,y,color,spread=3,fiber=true,diameter=0,opacity=1){
+ motes.push({x,y,color,spread,fiber,opacity,dx:0,dy:0,phase:random()*tau,speed:.24+random()*.47,size:diameter||.45+random()*1.04})
 }
 function beam(c,x,y,u,v,bend,width,live=false){
  const length=Math.hypot(u-x,v-y)||1
@@ -1323,8 +1770,13 @@ function beam(c,x,y,u,v,bend,width,live=false){
    if(random()<.48){
     c.globalAlpha=.18+random()*.56
     const size=.35+random()*.94
-    c.fillRect(px+noise()*2,py+noise()*3,size,size)
-    if(!live&&random()<.105)mote(px,py,shade,2.6)
+    if(live){
+     const bead={x:px+noise()*2,y:py+noise()*3,dx:0,dy:0}
+     if(wake.length)stir(bead,performance.now())
+     c.fillRect(bead.x+bead.dx,bead.y+bead.dy,size,size)
+    }
+    else if(j%Math.max(1,Math.ceil(steps*count/15000))===0)
+      mote(px+noise()*2,py+noise()*3,shade,1.5,true,size*1.4,.65)
    }
   }
   c.globalAlpha=live?.28:.12
@@ -1379,8 +1831,8 @@ function cocoon(x,y,r,tilt,cool,lit,ctx,particles){
    if(random()<.2){
     ctx.globalAlpha=random()*.43*t*t
     ctx.fillStyle=blue
-    ctx.fillRect(px+noise()*3,py,.85,.85)
-    if(random()<.17)mote(px,py,blue,2)
+    if(particles)mote(px+noise()*3,py,blue,1.3,true,.9,.15+.6*t*t)
+    else ctx.fillRect(px+noise()*3,py,.85,.85)
    }
   }
   ctx.strokeStyle=i%5?blue:tone
@@ -1512,8 +1964,7 @@ function paint(){
     if(random()<.38){
      const size=.4+random()*.88
      ctx.globalAlpha=.16+random()*.52
-     ctx.fillRect(j+noise()*3,y+noise()*3,size,size)
-     if(random()<.093)mote(j,y,shade,3)
+     if(j%(3*Math.ceil(w/420))===0)mote(j+noise()*3,y+noise()*3,shade,1.6,true,size*1.6,.78)
     }
    }
    ctx.lineWidth=.42
@@ -1533,10 +1984,10 @@ function animateDust(ms){
  while(wake.length&&ms-wake[0].time>820)wake.shift()
  for(const p of motes){
   if(p.fiber&&(wake.length||Math.abs(p.dx)+Math.abs(p.dy)>.01))stir(p,ms)
-  if(p.owner!==undefined&&clouds[p.owner].amount>.25)continue
+  if(p.owner!==undefined&&!p.fiber&&clouds[p.owner].amount>.25)continue
   const a=t*p.speed+p.phase
   moving.fillStyle=p.color
-  moving.globalAlpha=.52+.4*Math.sin(3*a)
+  moving.globalAlpha=p.opacity*(.6+.35*Math.sin(3*a))
   moving.fillRect(p.x+p.dx+p.spread*Math.cos(a),p.y+p.dy+p.spread*Math.sin(a*1.7),p.size,p.size)
  }
 
@@ -1556,6 +2007,7 @@ function tick(time){
  }
  requestAnimationFrame(tick)
 }
+languageChrome()
 go(0)
 requestAnimationFrame(tick)
 modal.addEventListener('close',()=>{if(!modal.open){fromList=false;finishReading()}})
