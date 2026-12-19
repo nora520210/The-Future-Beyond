@@ -1,14 +1,824 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b1018" />
-    <meta name="description" content="身后未来：一段关于迟来对应关系的互动叙事。" />
-    <title>身后未来 · The Future After Death</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>身后未来 · 丝</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% 50%,#19151b,#09090e 65%);color:#f6e9d7;font:16px/1.8 "Songti SC",serif;min-height:100svh}
+button,input{font:inherit;color:inherit;background:none;border:0;letter-spacing:.12em;padding:9px;cursor:pointer}button:hover,button:focus-visible,.active{color:#ffc285;text-decoration:underline;text-underline-offset:8px}
+header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;z-index:2}header{top:3%}footer{bottom:3%}
+canvas,main{position:absolute;inset:0;width:100%;height:100%}canvas{pointer-events:none}main{text-align:center}
+h1{font-size:clamp(22px,3vw,52px);letter-spacing:.14em;font-weight:400;margin:0}small{color:#cbb6a0;letter-spacing:.12em}section{position:absolute;top:13%;width:100%}
+.center,.label{position:absolute;transform:translate(-50%,-50%);text-shadow:0 1px 6px black,0 0 10px black}
+.label{white-space:nowrap}.label:before{content:"";position:absolute;bottom:100%;width:100%;height:20vh;left:0}
+.hero{position:absolute;text-align:left;left:10%;top:32%}.hero h1{font-size:clamp(41px,5.8vw,112px);letter-spacing:.26em}.hero i{letter-spacing:.2em}.hero button{display:block;margin-top:5vh;border-bottom:1px solid #bc946a}
+dialog{background:#100f14f7;color:inherit;width:min(850px,94vw);border:1px solid #665444;padding:3vw 5vw;max-height:86svh}dialog::backdrop{background:#05050aae;backdrop-filter:blur(6px)}article{margin:2em 0}blockquote{font-size:1.25em;color:#ffd5a4;margin:1em 0}h2{font-weight:400}#close{float:right;position:sticky;top:0;background:#100f14}input{width:100%;border-bottom:1px solid #cba67a;cursor:text;text-align:center}
+@media(max-width:650px){button{font-size:13px;letter-spacing:0}small{font-size:11px}.hero{top:18%}.label{white-space:normal;width:30%;line-height:1.5}header,footer{left:2%;right:2%}h1{letter-spacing:.05em}section{top:15%}}
+
+body{overflow:hidden;background:radial-gradient(ellipse at 22% 56%,#251b1e70,transparent 46%),radial-gradient(ellipse at 80% 42%,#26243c66,transparent 48%),#09090e}
+header,footer{font-size:14px;letter-spacing:.15em}
+header{border-bottom:1px solid #e4d1bb25;padding-bottom:5px}
+#extra{margin-left:auto;margin-right:2em;color:#dcc7ab}
+#extra:before{content:"";display:inline-block;width:10px;height:16px;border-radius:60%;border:1px solid;transform:rotate(29deg);box-shadow:inset 2px 0 #cba37e;margin-right:10px;vertical-align:middle}
+dialog.list{position:fixed;inset:0 0 0 auto;margin:0;width:min(445px,100vw);height:100dvh;max-height:none;max-width:none;padding:32px;background:#13131bf7;border:0;border-left:1px solid #dca97655}
+.list h2{margin:0 0 2em}.list #reader button{display:block;text-align:left;font-size:15px;letter-spacing:.06em;width:100%;padding:18px 0;border-top:1px solid #ffffff1c}
+.list small,.wing small,.bud small{display:block;font:italic 13px/1.65 Georgia,serif;letter-spacing:.14em}
+.wing{text-shadow:0 0 6px #09090e,0 0 10px #09090e;position:absolute;top:14%;text-align:left;left:6%;opacity:.65}
+.wing.right{left:auto;right:6%;text-align:right;color:#d1d2f5}
+.wing.current{opacity:1}
+.wing strong{display:block;font-size:clamp(21px,2.2vw,40px);font-weight:400;letter-spacing:.18em}
+.wing.right small,.cool small{color:#b5b7de}
+.axis{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font:italic clamp(16px,1.8vw,34px) Georgia;letter-spacing:.08em;color:#f1d9ba;background:#0c0b11;padding:10px 3px}
+.axis:before,.axis:after{content:"";position:absolute;left:50%;width:1px;height:26vh;background:linear-gradient(transparent,#f6d5bd77);bottom:100%}
+.axis:after{top:100%;transform:rotate(180deg)}
+.bud{position:absolute;transform:translateX(-50%);width:15%;padding:0;display:flex;justify-content:end;flex-direction:column;align-items:center;font-size:clamp(13px,1.2vw,21px);white-space:nowrap;text-shadow:0 0 4px #09090e,0 0 7px #09090e,0 2px 5px #000}
+.bud span{position:absolute;top:100%;padding-top:6px}
+.bud.cool{color:#e1defb}
+.bud.chosen span{border-bottom:1px solid currentColor}
+.trail{position:absolute;top:84%;width:100%;font-size:14px;color:#decaad;letter-spacing:.12em}
+.trail button{border-bottom:1px solid #b79672;margin-left:1em}
+#reader hr{border:0;border-top:1px solid #846f58}
+@media(max-width:760px){.wing{top:12%}.wing strong{font-size:18px}.wing small,.bud small{font-size:11px}.bud{width:38%;font-size:13px}.bud span{padding-top:1px}.trail{font-size:11px;letter-spacing:0;top:84%}.trail button{font-size:12px;padding:4px;margin-left:4px}#extra{margin-right:6px}.axis{font-size:13px}.wing{left:4%}.wing.right{right:4%}footer{bottom:1%}}
+ .bud{touch-action:none;user-select:none;cursor:grab}
+.bud:active{cursor:grabbing}
+.bud:hover,.bud:focus-visible{color:#fff1ce}
+.trail{line-height:1.55}
+.trail button{padding:4px}
+@media(max-width:760px){.trail{top:83%;padding:0 4%;line-height:1.4}}
+
+.label:before{display:none}
+.archive-hit{position:absolute;transform:translate(-50%,-50%);border-radius:48%}
+.archive-hit:hover,.archive-hit:focus-visible{box-shadow:0 0 35px #ffd5aa40}
+.list #reader button.entry{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:10px;padding:10px 0}
+.entry canvas{position:static;width:56px;height:82px}
+.list h3{font-weight:400;letter-spacing:.1em;color:#f6d7ab}
+.list h2{margin-bottom:12px}
+article p{white-space:pre-line}
+article h4{color:#e5c6a2}
+@media(max-width:760px){.trail{top:84%;font-size:11px}.trail button{padding:2px}.bud span{line-height:1.3}}
+
+.turn{position:absolute;top:15%;display:flex;align-items:center;gap:5px;color:#e8d5bd;font:14px Georgia}
+.turn.left{left:29%}.turn.right{right:29%;color:#cecffe}
+.turn button{font-size:20px;padding:8px 12px}
+.turn button:disabled{opacity:.27;cursor:default}
+.bud{white-space:normal;line-height:1.4}
+.bud span{width:100%}
+.bud small{font-size:12px}
+main.sliding{touch-action:none}
+@media(max-width:760px){
+ .turn{top:20%;font-size:11px;gap:0}.turn.left{left:6%}.turn.right{right:6%}
+ .turn button{padding:4px 10px;font-size:16px}
+ .wing{top:10%;font-size:0}.wing strong{font-size:16px}
+ .bud{font-size:12px}.bud small{font-size:10px}
+ .trail{top:84%;line-height:1.3}
+}
+</style>
+<canvas></canvas><header><button onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button onclick="menu()">目录</button></header><main></main><footer></footer>
+<dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><div id="reader"></div></dialog>
+<script>
+const archive=[
+  {
+    id: "H01", title: "班昭《女诫》", chapter: 1, placement: "china-about",
+    date: "东汉（约1—2世纪）", actor: "班昭及其女儿",
+    archive: "关于女性的文字／历史规范",
+    body: "东汉史家班昭为家中女子写下七章家训。她在女子普遍难以受教的时代直言应当教女，却又把教育的目的紧紧系于夫妇礼法、谦卑与家庭秩序。这篇文字既是女性执笔立言的实证，也成了后世女训传统的重要范本。",
+    quote: {"text":"但教男而不教女，不亦蔽于彼此之数乎？","translationKind":"译","translation":"只教男子而不教女子，岂不是偏废了两者吗？","attribution":"班昭"},
+    source: "《女诫·夫妇第三》全文。",
+  },
+  {
+    id: "H02", title: "李清照《金石录后序》", chapter: 1, placement: "china-self",
+    date: "南宋（传本文末署绍兴二年，1132）", actor: "李清照",
+    archive: "女性自己写下的文字",
+    body: "在女性缺少正式学术身份的宋代，李清照用第一人称记下自己与丈夫校勘、编目金石文献的日常，也记下靖康战乱中藏书散失的漂泊。她不只是名著作者的妻子，更是亲手整理知识、为动荡时代留下见证的历史书写者。",
+    quote: {"text":"每获一书，即同共勘校，整集签题。","translationKind":"译","translation":"每得到一部书，便一同校勘、整理题签。","attribution":"李清照"},
+    source: "李清照《金石录后序》全文。",
+  },
+  {
+    id: "H03", title: "昭惠王后《内训》", chapter: 1, placement: "joseon-about",
+    date: "朝鲜成宗六年（1475）", actor: "昭惠王后韩氏（1437—1504）",
+    archive: "关于女性的文字／女性编纂的规范",
+    body: "朝鲜王室女性昭惠王后从既有典籍中摘录教导女性言行的文字，编成涵盖言行、孝亲、夫妇与母仪的德行读本。女性站到了儒教教科书的编纂席上，但她们笔下树立的榜样，依然指向礼法与家族秩序。",
+    source: "首尔大学奎章阁《内训》馆藏 GI40382_00。",
+  },
+  {
+    id: "H04", title: "许兰雪轩《哭子》", chapter: 1, placement: "joseon-self",
+    date: "朝鲜中期（1563—1589，身后刊传）", actor: "许兰雪轩、编选者许筠",
+    archive: "女性自己写下的文字／身后传播",
+    body: "生活于礼教森严的朝鲜中期，许兰雪轩在《哭子》里写尽痛失儿女的哀伤，却早早离世。她走后，弟弟许筠收拾遗稿交给明朝文人朱之蕃，诗集先在中国刊行，后来又东渡日本。生命早已停驻，她的文字却借由生者之手跨越山海。",
+    quote: {"text":"去年丧爱女，今年丧爱子；哀哀广陵土，双坟相向起。","translationKind":"译","translation":"去年失去了心爱的女儿，今年又失去了心爱的儿子；悲哀啊广陵的土上，两座坟墓相对而起。","attribution":"许兰雪轩"},
+    source: "韩国国史编纂委员会《许兰雪轩的作品》与诗文节录。",
+  },
+  {
+    id: "H05", title: "《女大学》", chapter: 1, placement: "japan-about",
+    date: "日本江户时代", actor: "传统归于贝原益轩（作者归属有争议）",
+    archive: "关于女性的文字／历史规范",
+    body: "这类在江户时代广为流传的女子修身书，开篇便以女子婚后进入夫家、侍奉公婆为由，强调父母对女儿的教导，并将顺从丈夫写入日常的家庭伦理。《女大学宝箱》等众多版本，留下了这套规范在民间不断复制与流传的痕迹。",
+    source: "国立国会图书馆《女大学宝箱》书目；日本图书馆协作参考数据库版本说明。",
+  },
+  {
+    id: "H06", title: "紫式部《源氏物语》", chapter: 1, placement: "japan-self",
+    date: "日本平安中期（约1008年前后）", actor: "紫式部",
+    archive: "女性自己写下的文字",
+    body: "身处平安宫廷，紫式部以假名写下长篇物语，直视权力、欲望与亲密关系中的女性处境。《萤》帖借小说人物的对话追问：正史与物语各自究竟留下了什么？经由一代代抄写者、译者与读者的接力，这部女性虚构书写流传至今。",
+    quote: {"text":"ただかたそばぞかし。","translationKind":"意译","translation":"也只是其中一面。——《萤》帖中源氏谈及正史《日本纪》时的台词"},
+    source: "《源氏物语·萤》原文。",
+  },
+  {
+    id: "H07", title: "清少纳言《枕草子》", chapter: 1, placement: "japan-self",
+    date: "日本平安中期（约10世纪末—11世纪初）", actor: "清少纳言",
+    archive: "女性自己写下的文字",
+    body: "宫廷女官清少纳言用犀利、幽默的短章记录四季风物、宫中琐事与个人的好恶清单。她在卷末坦言这些文字原是私密随笔，却意外流传于世。早在千年前，女性便已用敏锐的观察与审美判断，在私人纸页上建立起独立的观看视角。",
+    quote: {"text":"この草子、目に見え心に思ふことを、人やは見むとすると思ひて","translationKind":"译","translation":"写下眼中所见、心中所想时，哪里料到会有人来看呢？","attribution":"清少纳言"},
+    source: "三省堂《枕草子》跋文选页。",
+  },
+  {
+    id: "H08", title: "平塚雷鸟与《青鞜》", chapter: 2, placement: "publication",
+    date: "日本明治44年（1911年9月创刊）", actor: "平塚雷鸟、青鞜社女性作者群",
+    archive: "女性自己写下的文字／集体出版",
+    body: "1911年，平塚雷鸟与一群女性创作者创办杂志《青鞜》。面对社会对“新女性”的嘲讽，她们不再孤立地停留在私密纸页上，而是通过共同出版走入公共视野。平塚雷鸟以太阳比喻女性自身的力量，杂志也为多位女性作者开辟了面向公众发表作品的空间。",
+    quote: {"text":"元始、女性は実に太陽であつた。真正の人であつた。","translationKind":"译","translation":"远古之初，女性确实是太阳，是真正的人。","attribution":"平塚雷鸟"},
+    source: "平塚雷鸟《元始女性は太陽であつた。》原文转录。",
+  },
+  {
+    id: "M01", title: "舆论规训：被写成“争议”的日常照片", chapter: 3, placement: "media",
+    date: "2016年8月、2019年6月", actor: "韩国娱乐媒体、崔雪莉",
+    archive: "关于女性的文字／舆论规训",
+    body: "2016年8月，一篇娱乐报道将雪莉的一张日常照片写成争议，围绕她是否穿了内衣展开连篇累牍的讨论。一件本只关乎个人舒适度的私密衣物，就这样被镜头和标题改写为公共议题；直到近三年后，她才在电视节目里得以正面谈起这项属于自己的选择。",
+    source: "Koreaboo 2016年8月8日原报道；JTBC 节目原片。",
+  },
+  {
+    id: "M02", title: "门户评论区：随时敞开的围观入口", chapter: 3, placement: "media",
+    date: "2019年10月前后", actor: "Kakao／Daum 与门户娱乐新闻评论区",
+    archive: "关于女性的文字／媒介凝视",
+    body: "在当时的韩国门户新闻生态里，娱乐报道紧邻着随时开放的评论区，为公众评价艺人的私生活提供了即时入口。Kakao 后来在调整服务的公告中，将保护人格、名誉与私生活列为关闭评论的考量，侧面映照出这个入口长久以来施加在个体身上的压力。",
+    source: "Kakao 服务变更公告及时间表。",
+  },
+  {
+    id: "M03", title: "身后评价中的分歧", chapter: 4, placement: "responses", sortDate: "2019-10",
+    date: "2019年10月及之后", actor: "离世后的公共悼念与媒体重新评价",
+    archive: "关于女性的文字／后来的重新解释",
+    body: "2019年秋，同一场面向韩国二十多岁年轻人的访谈，留下了截然不同的回忆：有人谈起雪莉带给同龄女性的勇气，也有人平静地提到自己生前很少关注过她。身后的肯定真切存在，却也提醒着人们，迟来的赞美并不能等同于曾经批评她的人悄然改变了立场。",
+    source: "《E每日》SnapTime《설리의 죽음이 남긴 의미, 20대가 말하다》。",
+  },
+  {
+    id: "S01", title: "No Bra：把穿着选择还给自己", chapter: 3, placement: "personal", sortDate: "2016",
+    date: "2016—2019（节目于2019年6月21日播出）", actor: "崔雪莉（崔真理，1994—2019）",
+    archive: "女性自己写下的文字／个人时间线",
+    body: "面对持续数年的质疑，雪莉在2019年的电视节目里从个人感受出发，平静地解释自己不穿胸罩的选择，并请现场主持人看着她，确认这样是否真的显得奇怪。她把外界层层加码的议论，重新拉回了一项日常的穿着决定。",
+    quote: {"text":"제가 지금 이상해 보이지 않으시죠?","translationKind":"译","translation":"我现在看起来并不奇怪吧？","attribution":"崔雪莉"},
+    source: "JTBC Entertainment《恶评之夜》第1期官方片段及简介。",
+  },
+  {
+    id: "S02", title: "《恶评之夜》：在镜头前念出恶意", chapter: 3, placement: "personal", sortDate: "2019-06",
+    date: "2019年6月—10月（共16期）", actor: "崔雪莉、JTBC2 节目组",
+    archive: "女性自己写下的文字／个人时间线",
+    body: "2019年夏，雪莉担任脱口秀《恶评之夜》主持，与嘉宾一同在镜头前读出并回应针对自己的恶意评论。节目给了她直面舆论的麦克风，也将伤人的恶评作为娱乐内容再次展演。10月21日，制作方宣布10月11日播出的第16期成为最后一期。",
+    source: "JTBC 首期片段；iMBC 收录节目组停播说明。",
+  },
+  {
+    id: "S03", title: "《真理商店》：不止于争议的创作者", chapter: 3, placement: "personal", sortDate: "2018",
+    date: "2018—2019", actor: "崔雪莉、SM C&C 制作团队",
+    archive: "女性自己写下的文字／个人时间线",
+    body: "在真人秀《真理商店》里，雪莉以快闪店策划人的身份挑选物件、表达个人审美与趣味。第13期从服饰与日常喜好切入，留下了争议新闻之外的她——一位尝试在流行工业里寻找自主表达的年轻创作者。",
+    quote: {"text":"최진리 CEO의 진짜 취향을 담은 팝업스토어.","translationKind":"译","translation":"融入崔真理这位 CEO 个人喜好的快闪店。——节目简介"},
+    source: "JINRI MARKET（SM CCC LAB）第13期。",
+  },
+  {
+    id: "S04", title: "有机卫生巾构想：谈论被回避的经期", chapter: 3, placement: "personal", sortDate: "2018",
+    date: "2018—2019", actor: "崔雪莉、清潭少女、《真理商店》团队",
+    archive: "女性自己写下的文字／个人时间线",
+    body: "据同期报道，雪莉在合作中提出制作有机卫生巾的想法，希望能做出对身体更友善的经期用品，并于2019年6月在粉丝见面会上亲手把产品送给到场观众。在喧嚣的娱乐话题之外，这项构想触及了女性具体而常被回避的日常处境。",
+    source: "《体育朝鲜》2019年11月27日；OSEN 制作人专访 11月28日。",
+  },
+  {
+    id: "S05", title: "卫生用品捐赠：由生者作出的决定", chapter: 4, placement: "responses", sortDate: "2019-11",
+    date: "2019年11月", actor: "SM C&C、《真理商店》团队、清潭少女",
+    archive: "社会时间线／直接延续",
+    body: "雪莉离世后，《真理商店》制作方与合作品牌没有将这批尚未发售的产品搁置，而是宣布将她生前参与策划的卫生巾全部捐赠给有需要的人。最初的念头由她种下，而在她无法参与的后来作出捐赠决定的，是留下来继续做事的人。",
+    source: "OSEN 制作人专访及 SM C&C 声明。",
+  },
+  {
+    id: "S06", title: "同龄女性的回声：“她给了我们勇气”", chapter: 4, placement: "responses", sortDate: "2019-10",
+    date: "2019年10月", actor: "《E每日》SnapTime 座谈受访者",
+    archive: "社会时间线／公众回应",
+    body: "雪莉离世不久，数位韩国二十多岁的年轻人在座谈中聊起她留下的痕迹。有受访者直言，雪莉为同龄女性带来了勇气；也有人回顾自己此前对她关注并不多。这句真切的回应，记录了一位普通年轻女性对她影响的个人理解。",
+    quote: {"text":"설리가 우리 또래 여성에게 용기를 줬다고 생각하거든.","translationKind":"译","translation":"我觉得雪莉给我们这一代女性带来了勇气。","attribution":"《E每日》SnapTime 座谈受访者"},
+    source: "《E每日》SnapTime 座谈原文。",
+  },
+  {
+    id: "S07", title: "《致真理》：一段身后上映的访谈", chapter: 4, placement: "responses", sortDate: "2023",
+    date: "2023年（釜山国际电影节首映）", actor: "崔真理（生前访谈）、导演郑允锡",
+    archive: "女性自己写下的文字／身后剪辑档案",
+    body: "2023年，釜山国际电影节以雪莉的本名放映了纪录片《致真理》。影片围绕她生前最后一次访谈展开，从录制到公开放映相隔数年。四年后走进影院的观众，听见的既是她当时留下的声音，也隔着导演后来作出的选择与编排。",
+    source: "釜山国际电影节 2023 年影片档案《Dear Jinri》。",
+  },
+  {
+    id: "S08", title: "门户网站关闭娱乐新闻评论区", chapter: 4, placement: "responses", sortDate: "2019-10-31",
+    date: "2019年10月—2020年7月", actor: "Kakao/Daum、Naver、Nate 三大门户",
+    archive: "社会时间线／制度变动",
+    body: "雪莉离世后，韩国三家主要门户网站在一年内相继关上了娱乐新闻评论区的入口：Daum 于2019年10月31日率先暂停，Naver 在2020年3月跟进，Nate 于同年7月7日正式关闭。持续多年的门户娱乐留言板由此落幕。",
+    source: "Kakao 服务时间表；韩联社引述 Nate 公告 2020年6月30日。",
+  },
+  {
+    id: "S09", title: "以“雪莉法”之名出现的公共讨论", chapter: 4, placement: "responses", sortDate: "2019-10-25",
+    date: "2019年10月", actor: "媒体评论者及反恶评倡议者",
+    archive: "社会时间线／制度倡议",
+    body: "2019年10月下旬，围绕网络恶评的立法呼声迅速进入韩国公共视野，媒体评论开始以“雪莉法（Sulli’s Law）”称呼酝酿中的反恶评倡议。但在当时的报道里，这项呼声尚未化作具体的法律条文，如何通过制度回应网络暴力依然悬而未决。",
+    source: "《韩国时报》评论 Sulli’s Law，2019年10月25日。",
+  },
+  {
+    id: "S10", title: "以雪莉之名募捐与感谢信报道", chapter: 4, placement: "responses", sortDate: "2026-09",
+    date: "2026年9月公开报道", actor: "中国社会福利基金会、微公益筹款参与者、媒体",
+    archive: "社会时间线／跨国接力与媒体报道",
+    body: "在微博微公益“女生扶持计划”页面上，可以看到“和崔雪莉的小桃子们一起捐”的联名募捐入口，粉丝群体以她的名义持续参与女生帮扶。\n2026年9月下旬，媒体另报道了一封写给雪莉的感谢信。",
+    displaySections: [
+      {"label":"公开募捐记录","text":"在微博微公益“女生扶持计划”页面上，可以看到“和崔雪莉的小桃子们一起捐”的联名募捐入口，粉丝群体以她的名义持续参与女生帮扶。"},
+      {"label":"媒体报道（二手材料）","text":"2026年9月下旬，媒体另报道了一封写给雪莉的感谢信。"},
+    ],
+    source: "微公益“女生扶持计划”项目页；《太报》2026年9月26日报道。",
+  },
+  {
+    id: "K01", title: "惠化站集会：走上街头的反偷拍抗议", chapter: 4, placement: "background", sortDate: "2018-05",
+    date: "2018年5月—12月", actor: "集会组织者与参与女性",
+    archive: "社会时间线／现场抗争",
+    body: "2018年5月至12月，大批女性接连走上首尔惠化站街头举行系列集会，抗议警方在偷拍案件侦查中的性别差别对待，要求严肃处理未经同意拍摄与传播影像的犯罪。尽管政府的数字性犯罪受害者支援中心已在同年4月启动，持续半年的街头呼声仍照出了制度与现实之间的落差。",
+    source: "人权观察报告《My Life Is Not Your Porn》；韩国行政研究院集会年表。",
+  },
+  {
+    id: "K02", title: "林贤珠：晨间直播里的穿着选择", chapter: 4, placement: "korea", sortDate: "2020-02-13",
+    date: "2020年2月13日播出，16日回应", actor: "林贤珠、MBC",
+    archive: "女性自己写下的文字／社会时间线",
+    body: "2020年2月，主播林贤珠在 MBC 节目《Series M》中尝试不穿胸罩主持晨间直播，随后在公开帖文里分享一天的真实感受。面对节目之外涌来的动机质疑，她坦然回应：自己只是愿意与观众谈论真实的体验。关于身体自主的讨论，在不同女性的生活里继续展开。",
+    quote: {"text":"노브라가 선택이라는 건 당연히 알고 있었지만","translationKind":"译","translation":"我当然知道，不穿胸罩是个人的选择。","attribution":"林贤珠"},
+    source: "《首尔新闻》本人帖文全文；《体育京乡》本人专访。",
+  },
+  {
+    id: "K03", title: "声援射箭选手安山的短发行动", chapter: 4, placement: "korea", sortDate: "2021-07",
+    date: "2021年7月", actor: "安山、发起人韩智英及参与女性",
+    archive: "女性自己写下的文字／社会时间线",
+    body: "东京奥运期间，射箭选手安山的短发遭到部分网民曲解为政治立场。作家韩智英在网上发起倡议，号召女性晒出短发照片声援女运动员，大批参与者随即响应。原本指向一名选手的苛刻外貌审视，就这样被转化为一场围绕女性发型规范的集体回应。",
+    quote: {"text":"#여성_숏컷_캠페인","translationKind":"译","translation":"女性短发行动（社交媒体标签）"},
+    source: "Newsis 收录发起帖 2021年7月29日；行动帖文实证研究。",
+  },
+  {
+    id: "K04", title: "华莎的舞台表演与警方决定", chapter: 4, placement: "korea", sortDate: "2023-05",
+    date: "2023年5月演出，10月4日报道", actor: "华莎、投诉方、首尔城东警察署",
+    archive: "社会时间线／公权力介入",
+    body: "2023年5月，歌手华莎在大学庆典上的一段舞台动作遭到投诉，针对女艺人公开形象的苛刻审视不再止步于网络议论，而是直接进入了警务程序。经过询问当事人并听取工作人员陈述，首尔城东警察署最终作出了不移送检方的决定。",
+    source: "韩联社引述首尔城东警察署说明，2023年10月4日。",
+  },
+  {
+    id: "K05", title: "张员瑛等受害者遭诽谤案刑事终审", chapter: 4, placement: "korea", sortDate: "2026-01-29",
+    date: "2026年1月29日终审，30日公开", actor: "张员瑛等被害人、视频频道运营者、韩国大法院",
+    archive: "社会时间线／司法追责",
+    body: "2026年1月，韩国大法院就一起针对张员瑛等多名艺人的视频频道诽谤案作出刑事终审，维持原审的缓刑判决。",
+    displaySections: [
+      {"label":"刑事终审","text":"2026年1月，韩国大法院就一起针对张员瑛等多名艺人的视频频道诽谤案作出刑事终审，维持原审的缓刑判决。"},
+    ],
+    source: "韩国大法院公开裁判页及判决书（案号 2025도19827）。",
+  },
+  {
+    id: "K06", title: "六年后再回惠化站：反对深伪性剥削", chapter: 4, placement: "korea", sortDate: "2024-09-21",
+    date: "2024年9月21日", actor: "谴责厌女暴力共同行动、学生与集会参与者",
+    archive: "社会时间线／持续抗争",
+    body: "2024年9月，韩国女性与学生团体再次集结在首尔惠化站附近，抗议未经同意制作和传播深度伪造（Deepfake）性影像。组织者在现场主动回望六年前的2018年集会，追问早先提出的保护诉求为何至今仍然迫切——伤害换上了合成技术的新外壳，抗争却不得不一再重来。",
+    source: "《韩国时报》现场报道及组织者声明摘录，2024年9月22日。",
+  },
+  {
+    id: "I01", title: "伊朗：“女性、生命、自由”运动", chapter: 5, placement: "international",
+    date: "2022年9月16日起；2024年调查报告", actor: "抗议者、联合国独立国际事实调查团",
+    archive: "社会时间线／国际参照",
+    body: "2022年9月，吉娜·玛赫萨·阿米尼在被拘期间身亡，伊朗随即爆发席卷全国的抗议。在国家强制着装与执法权的直接压力下，女性与女孩走上街头、公开摘下头巾，也承受了严厉的镇压。2024年联合国调查团发布的报告，为后来者留存了这些行动与遭遇的证据。",
+    quote: {"text":"Woman, Life, Freedom","translationKind":"译","translation":"女性、生命、自由"},
+    context: {"situation":"国家强制着装与执法权的直接压力","actors":"女性与女孩","action":"女性与女孩走上街头、公开摘下头巾，也承受了严厉的镇压。"},
+    source: "联合国调查团报告 A/HRC/55/67 及 2024年3月18日发布会。",
+  },
+  {
+    id: "I02", title: "喀布尔：要求重返课堂与职场的街头身影", chapter: 5, placement: "international",
+    date: "2023年3月26日—27日", actor: "喀布尔女性抗议者、事实当局、联合国阿富汗援助团",
+    archive: "社会时间线／国际参照",
+    body: "2023年3月末，在教育与工作机会接连受限的喀布尔，约二十五名女性走上街头，公开要求恢复受教育与工作的权利。集会很快遭到驱散，四名女性被捕，次日获释。联合国监测报告没有留下她们当时的逐字呐喊，却记录下一个清晰的现实：即使权利遭遇倒退，仍有人在现场为自己的未来发声。",
+    context: {"situation":"教育与工作机会接连受限的喀布尔","actors":"喀布尔女性抗议者","action":"约二十五名女性走上街头，公开要求恢复受教育与工作的权利。"},
+    source: "UNAMA《Human Rights Update: February–April 2023》。",
+  },
+  {
+    id: "I03", title: "美国 “me too.”：走红之前早已开始的十一年", chapter: 5, placement: "international",
+    date: "2006年创立，2017年广泛传播", actor: "Tarana Burke、幸存者与 me too. Movement",
+    archive: "女性自己写下的文字／国际参照",
+    body: "早在“#MeToo”标签于2017年席卷全球社交网络之前，塔拉纳·伯克（Tarana Burke）从2006年起便在社区里支持性暴力幸存者。组织历史将2006年与2017年分别记下，也让人们看见一种熟悉的时差：公众开始倾听的时间，往往远远晚于女性自己开始行动的时间。",
+    quote: {"text":"Me Too is a movement, not a moment.","translationKind":"意译","translation":"“我也是”是一场持续的运动，而非一时热潮","attribution":"Tarana Burke 演讲"},
+    context: {"situation":"公众开始倾听的时间，往往远远晚于女性自己开始行动的时间。","actors":"Tarana Burke、幸存者与 me too. Movement","action":"塔拉纳·伯克（Tarana Burke）从2006年起便在社区里支持性暴力幸存者。"},
+    source: "me too. Movement 官方历史；Tarana Burke 演讲。",
+  },
+  {
+    id: "I04", title: "西班牙女足球员的有条件拒绝征召", chapter: 5, placement: "international",
+    date: "2023年8月25日联署，9月20日足协声明", actor: "Jennifer Hermoso、联署球员、FUTPRO、西班牙足协",
+    archive: "女性自己写下的文字／国际参照",
+    body: "2023年女足世界杯颁奖风波后，西班牙球员工会发表联合声明，联署球员明确表态：如果现任领导层继续留任，她们将不再接受国家队征召。一个月后，西班牙足协发表公开声明向球员、特别是 Hermoso 致歉并提出改革原则。面对越界与失范，女性同行选择以集体退场作为回应。",
+    quote: {"text":"si continúan los actuales dirigentes","translationKind":"译","translation":"如果现任领导层继续留任。","attribution":"FUTPRO 2023年8月25日球员联署原文"},
+    context: {"situation":"2023年女足世界杯颁奖风波后","actors":"Jennifer Hermoso、联署球员、FUTPRO、西班牙足协","action":"如果现任领导层继续留任，她们将不再接受国家队征召。"},
+    source: "FUTPRO 2023年8月25日球员联署原文；西班牙足协9月20日声明。",
+  },
+]
+const titles=['身后未来','谁书写了女性？','女性如何回应书写？','她的声音与选择','她离开之后，什么继续发生？','她的时间停在这里。','未来仍在发生','你想为未来留下什么？']
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), stage=document.querySelector('main'), modal=document.querySelector('dialog')
+const reader=document.querySelector("#reader")
+let endpoint=.83,dragging=false
+let page=0,region=0,nodes=[],note='',pointer=0
+
+let selected=-1,fromList=false
+
+const lanes=[
+ ['S01','S04','S02','M01','S03','M02'],
+ ['K02','S05','S07','S06','M03','S09','S08','K03','K04','K06','K05','S10','K01']
+]
+const labels={
+ S01:'穿着与身体',S04:'卫生用品构想',S02:'面对公众',M01:'照片与争议',S03:'真理商店',M02:'门户评论区',
+ K02:'林贤珠',S05:'卫生用品捐赠',S07:'《致真理》',S06:'同龄女性的回声',M03:'身后评价',S09:'“雪莉法”讨论',S08:'关闭评论区',
+ K03:'短发声援',K04:'华莎的舞台',K06:'再回惠化站',K05:'诽谤案终审',S10:'募捐与感谢信',K01:'惠化站集会'
+}
+const offset=[0,0]
+const currentIds=()=>lanes.flatMap((ids,i)=>ids.slice(offset[i],offset[i]+3))
+const relations={
+ 'S01-K02':'议题呼应','S04-S05':'直接延续','S02-S07':'后来的重新解释',
+ 'M02-S08':'平台改动','S04-S10':'跨语境对读','M02-K01':'跨语境对读',
+ 'S01-K03':'议题呼应','M01-K03':'跨语境对读','M01-K04':'跨语境对读','M02-K06':'跨语境对读'
+}
+function turn(side,dir){
+ if(loose||modal.open||page<3||page>4)return
+ const next=Math.max(0,Math.min(lanes[side].length-3,offset[side]+dir))
+ if(next===offset[side])return
+ offset[side]=next
+ if(typeof selected==='string'&&!currentIds().includes(selected))selected=-2
+ stage.innerHTML=dual()
+ bindWeaving()
+ if(!reduced.matches){
+  for(const b of [...stage.querySelectorAll('.bud')].slice(side*3,side*3+3)){
+   b.animate([{opacity:0,translate:(dir*22)+'px 0'},{opacity:1,translate:'0 0'}],{duration:240})
+  }
+ }
+}
+let lastTurn=0
+stage.addEventListener('wheel',e=>{
+ if(![3,4].includes(page))return
+ e.preventDefault()
+ const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+ if(Math.abs(delta)<3||performance.now()-lastTurn<350)return
+ lastTurn=performance.now()
+ turn(e.clientX<innerWidth/2?0:1,Math.sign(delta))
+},{passive:false})
+let swipe=null
+stage.addEventListener('pointerdown',e=>{
+ swipe=e.target.closest('button')?null:[e.clientX,e.clientY]
+})
+stage.addEventListener('pointerup',e=>{
+ if(!swipe)return
+ const dx=swipe[0]-e.clientX,dy=swipe[1]-e.clientY
+ const distance=Math.abs(dx)>Math.abs(dy)?dx:dy
+ if(Math.abs(distance)>36)turn(swipe[0]<innerWidth/2?0:1,Math.sign(distance))
+ swipe=null
+})
+function extras(restore=false){
+ fromList=true
+ const sets=['','H01 H02 H03 H04 H05 H06 H07','H06 H07 H08','M01 M02 S03 S04','','S06 M03 S07','I03 I04','I01 I02 I03 I04']
+ const groups=page===4?[
+  ['她的时间与同期材料','S01 M01 S03 S04 S02 M02'],
+  ['雪莉相关回应','S06 M03 S09 S08 S05 S07 S10'],
+  ['韩国其他女性行动','K02 K03 K04 K06 K05'],
+  ['回看历史背景','K01']
+ ]:[['',sets[page]]]
+ modal.className='list'
+ const ids=[]
+ reader.innerHTML='<h2>'+(page===4?'全部档案':'选读')+'</h2>'+groups.map(([title,items])=>{
+  const rows=items.split(' ').map(id=>{
+   ids.push(id)
+   const item=archive.find(a=>a.id===id)
+   return '<button class="entry" data-card="'+id+'"><span><small>'+id+' · '+item.date+'</small>'+item.title+'</span></button>'
+  })
+  return (title?'<h3>'+title+'</h3>':'')+rows.join('')
+ }).join('')
+ addBuds(ids)
+ for(const b of reader.querySelectorAll('.entry')){
+  b.onclick=()=>{listPosition=modal.scrollTop;read(b.dataset.card)}
+ }
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=restore?listPosition:0
+}
+let listPosition=0
+function addBuds(ids){
+ const oldSeed=seed,oldCount=motes.length
+ for(const id of ids){
+  const button=reader.querySelector('[data-card="'+id+'"]')
+  const icon=document.createElement('canvas')
+  icon.width=112;icon.height=164
+  icon.setAttribute('aria-hidden','true')
+  const brush=icon.getContext('2d')
+  brush.scale(2,2)
+  seed=Number(id.slice(1))+154
+  cocoon(28,45,28,.22,archive.find(a=>a.id===id).chapter===4,false,brush)
+  button.prepend(icon)
+ }
+ seed=oldSeed
+ motes.length=oldCount
+}
+const woven=new Set()
+let loose=null
+function bindWeaving(){
+ const ids=currentIds()
+ const buds=[...stage.querySelectorAll('.bud')]
+ const hint=stage.querySelector('.trail')
+ hint.setAttribute('aria-live','polite')
+ let drag=null
+ function show(message,controls=[]){
+  hint.textContent=message
+  for(const [label,action] of controls){
+   const button=document.createElement('button')
+   button.textContent=label
+   button.onclick=action
+   hint.append(button)
+  }
+  buds.forEach((b,i)=>b.classList.toggle('chosen',ids[i]===selected))
+  paint()
+ }
+
+ function reset(){
+  selected=-1
+  loose=null
+  show('点击茧阅读 · 滚动换茧 · 拖动连线',[['点选连线',pick]])
+ }
+ function pick(){
+  selected=-2
+  show('请选择第一枚茧',[['取消',reset]])
+ }
+ function start(id,message='请选择另一侧的一枚茧'){
+  selected=id
+  show(message,[['阅读档案',()=>read(id)],['取消',reset]])
+ }
+ function join(a,b){
+  loose=null
+  if(a===b){reset();return}
+  const left=lanes[0].includes(a)
+  if(left===lanes[0].includes(b)){start(b);return}
+  const key=left?a+'-'+b:b+'-'+a
+  if(!relations[key]){start(a,'暂无已标注的关联，试试另一枚');return}
+  woven.add(key)
+  selected=-1
+  show(labels[a]+' · '+relations[key]+' · '+labels[b],[
+   ['并读',()=>read(key.replace('-',' '))],
+   ['解开',()=>{woven.delete(key);reset()}]
+  ])
+ }
+ function activate(k){
+  if(selected===-1)read(ids[k])
+  else if(selected===-2)start(ids[k])
+  else join(selected,ids[k])
+ }
+ buds.forEach((button,k)=>{
+  button.onclick=e=>{
+   if(e.detail!==0)return
+   activate(k)
+  }
+  button.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   button.setPointerCapture(e.pointerId)
+   drag={x:e.clientX,y:e.clientY,id:e.pointerId}
+  }
+  button.onpointermove=e=>{
+   if(!drag||drag.id!==e.pointerId)return
+   if(!loose&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
+   loose=[k,e.clientX,e.clientY]
+   animateDust(performance.now())
+  }
+  button.onpointerup=e=>{
+   if(!drag||drag.id!==e.pointerId)return
+   drag=null
+   if(!loose){activate(k);return}
+   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.bud')
+   loose=null
+   if(target)join(ids[k],ids[buds.indexOf(target)])
+   else start(ids[k])
+  }
+  button.onlostpointercapture=()=>{if(drag){drag=null;reset()}}
+ })
+ if(selected===-1)reset()
+ else if(selected===-2)pick()
+ else start(selected)
+}
+function dual(){
+ const headings='<div class="wing '+(page===3?'current':'')+'"><small>1994 — 2019</small><strong>她的时间</strong>崔真理 · 雪莉</div><div class="wing right '+(page===4?'current':'')+'"><small>2019 — ∞</small><strong>社会的时间</strong>她离开之后</div>'
+ const ids=currentIds()
+ const controls=lanes.map((lane,i)=>{
+  const side=i?'社会时间':'她的时间'
+  const arrow=(dir,label,disabled)=>'<button aria-label="'+side+label+'" onclick="turn('+i+','+dir+')" '+(disabled?'disabled':'')+'>'+(dir>0?'→':'←')+'</button>'
+  return '<div class="turn '+(i?'right':'left')+'">'+arrow(-1,'上一枚',offset[i]===0)+'<span aria-live="polite">'+(offset[i]+1)+'–'+(offset[i]+3)+' / '+lane.length+'</span>'+arrow(1,'下一枚',offset[i]+3===lane.length)+'</div>'
+ }).join('')
+ return headings+controls+'<div class="axis">2019</div>'+nodes.map(([x,y,size],k)=>{
+ const id=ids[k],card=archive.find(a=>a.id===id)
+ const date=id==='K01'?'回看 2018':card.date.match(/\d{4}/)?.[0]||''
+ return '<button class="bud '+(k>=3?'cool':'')+'" style="left:'+x*100+'%;top:'+(y-size/2)*100+'%;height:'+size*100+'%"><span>'+labels[id]+'<small>'+date+'</small></span></button>'
+ }).join('')+'<div class="trail">触碰一枚茧，沿丝线寻找另一侧的档案</div>'
+}
+function menu(){
+ fromList=false;modal.className=''
+
+ reader.innerHTML=titles.map((t,i)=>'<p><button onclick="go('+i+')">'+t+'</button></p>').join('')
+ modal.showModal()
+}
+function read(ids){
+ modal.className=''
+ reader.innerHTML=(fromList?'<button onclick="extras(true)">← 返回档案</button>':'')+ids.split(' ').map(id=>{
+ const a=archive.find(item=>item.id===id),q=a.quote
+ const quote=q?'<blockquote>'+q.text+'<br>'+q.translationKind+' · '+q.translation+(q.attribution?'<br><small>'+q.attribution+'</small>':'')+'</blockquote>':''
+ const sections=a.displaySections?a.displaySections.map(part=>'<h4>'+part.label+'</h4><p>'+part.text+'</p>').join(''):'<p>'+a.body+'</p>'
+ const note=a.id==='S06'?'<p>受访个体自述受到鼓舞</p>':''
+ return '<article><small>'+a.id+' · '+a.date+'</small><h2>'+a.title+'</h2><p>主体　'+a.actor+'<br>档案归属　'+a.archive+'</p>'+note+quote+sections+'<h4>出处</h4><p>'+a.source+'</p></article>'
+ }).join('<hr>')
+ modal.showModal();modal.scrollTop=0
+}
+function go(i){
+ modal.close();page=i;selected=-1
+ stage.classList.toggle('sliding',i===3||i===4)
+ fromList=false
+ document.querySelector('#extra').textContent=i===4?'全部档案 · 19':'选读'
+ document.querySelector('#extra').hidden=i===0;dragging=false
+ const mobile=innerWidth<650
+ const pair=['H01 H02','H03 H04','H05 H06 H07'][region]
+ nodes=[
+ mobile?[[.33,.65,.23],[.69,.58,.29],[.87,.81,.15]]:[[.71,.48,.45],[.88,.235,.225],[.96,.84,.35]],
+ [[.24,.51,.31],[.76,.51,.34]],
+ [[.3,.49,.38]],
+ [[.18,.46,.23],[.5,.57,.32],[.82,.4,.23]],
+ [[.18,.56,.18],[.5,.63,.22],[.82,.55,.18]],[],[],[]
+ ][i]
+ if(i===3||i===4)nodes=innerWidth<=760?
+ [[.25,.326,.10],[.25,.505,.105],[.25,.693,.095],[.75,.326,.10],[.75,.505,.105],[.75,.693,.095]]:
+ [[.094,.529,.19],[.251,.42,.24],[.389,.611,.195],[.611,.56,.19],[.757,.411,.227],[.909,.59,.215]]
+ const action=(label,ids,x,y)=>'<button class="label" style="left:'+100*x+'%;top:'+100*y+'%" onclick="read(\''+ids+'\')">'+label+'</button>'
+ const group=(labels,ids)=>nodes.map(([x,y,h],k)=>action(labels[k],ids[k],x,y+h*.52+.048)).join('')
+ let content='<section><h1>'+titles[i]+'</h1>'
+ if(i===1)content+=['中国','朝鲜王朝','日本'].map((r,k)=>'<button class="'+(region===k?'active':'')+'" onclick="region='+k+';go(1)">'+r+'</button>').join('')
+ content+='</section>'
+ if(i===0)content='<div class="hero"><h1>身后未来</h1><i>The Future After Death</i><button onclick="go(1)">进入时间之间　→</button></div>'
+ if(i===1)content+=group(pair.split(' ').slice(0,2).map(id=>archive.find(a=>a.id===id).title),[pair.slice(0,3),pair.slice(4)])+action('并读',pair,.5,.57)
+ if(i===2)content+=action('1911 ·《青鞜》<br>平塚雷鸟　↗','H08',.68,.46)
+ if(i===3||i===4)content=dual()
+ if(i===5)content='<button id="thread" class="center" style="top:49%;left:'+(endpoint*100)+'%;touch-action:none;cursor:grab" aria-label="将丝线牵向左侧">◯</button><small class="center" style="top:36%;left:68%;width:60%">向左牵动丝线</small><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
+ if(i===6)content+=action('伊朗 · 服饰自主','I01',.28,.49)+action('阿富汗 · 教育权','I02',.72,.66)
+ if(i===7)content='<div class="center" style="left:50%;top:40%;width:min(85%,640px)"><h1>'+titles[i]+'</h1><form><input aria-label="观众留言" maxlength="60" required><small>观众留言 · 仅在本次页面保留</small><br><button>织入这幅绢 →</button></form><p id="result"></p></div>'
+ if(i===6)nodes=[[.28,.34,.17],[.72,.515,.17]]
+ stage.innerHTML=content
+ if([0,1,2,6].includes(i)){
+  const targets={0:['S01','S03','S02'],1:[pair.slice(0,3),pair.slice(4)],2:['H08'],6:['I01','I02']}
+  nodes.forEach(([x,y,size],k)=>{
+   const ids=targets[i][k]
+   const button=document.createElement('button')
+   button.className='archive-hit'
+   button.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:min('+size*83+'vh,36vw);height:'+size*100+'%'
+   button.setAttribute('aria-label',ids.split(' ').map(id=>archive.find(a=>a.id===id).title).join('、'))
+   button.onclick=()=>read(ids)
+   stage.append(button)
+  })
+ }
+ if(i===5){
+ const handle=stage.querySelector('#thread')
+ function pull(value){
+ endpoint=Math.min(.83,Math.max(.53,value))
+ handle.style.left=endpoint*100+'%'
+ paint()
+ }
+ handle.onpointerdown=e=>{dragging=true;handle.setPointerCapture(e.pointerId)}
+ handle.onpointermove=e=>{if(dragging)pull(e.clientX/innerWidth)}
+ handle.onlostpointercapture=()=>dragging=false
+ handle.onclick=e=>{if(!e.detail||endpoint===.83)pull(.53)}
+ }
+ if(i===7){
+ const form=stage.querySelector('form')
+ stage.querySelector("#result").textContent=note
+ form.onsubmit=e=>{e.preventDefault();const value=form.elements[0].value.trim();if(value){note=value;go(7)}}
+ }
+ document.querySelector('footer').innerHTML=i?'<button onclick="go('+(i-1)+')">← 返回</button><button onclick="go('+((i+1)%8)+')">'+(['','','','查看后来','牵回她的时间','沿社会时间继续','织入一句话','回到入口'][i]||'下一章')+' →</button>':'<small>涉及死亡、网络暴力与性别化伤害，可随时跳过。</small>'
+ loose=null;if(i===3||i===4)bindWeaving();else paint()
+}
+const air=document.createElement('canvas')
+canvas.after(air)
+const moving=air.getContext('2d')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const motes=[]
+const tau=Math.PI*2
+const gold='#ffc187',blue='#b1baff'
+let seed=123
+function random(){
+ seed=seed*16807%2147483647
+ return seed/2147483647
+}
+function noise(){return random()+random()+random()-1.5}
+function halo(x,y,rx,ry,color,alpha,ctx){
+ ctx.save()
+ ctx.translate(x,y)
+ ctx.scale(rx,ry)
+ const light=ctx.createRadialGradient(0,0,0,0,0,1)
+ light.addColorStop(0,color)
+ light.addColorStop(1,color+'00')
+ ctx.fillStyle=light
+ ctx.globalAlpha=alpha
+ ctx.fillRect(-1,-1,2,2)
+ ctx.restore()
+}
+function mote(x,y,color,spread=3){
+ motes.push({x,y,color,spread,phase:random()*tau,speed:.24+random()*.47,size:.45+random()*1.04})
+}
+function beam(c,x,y,u,v,bend,width,live=false){
+ const length=Math.hypot(u-x,v-y)||1
+ const count=live?22:Math.min(130,Math.round(width)+25)
+ const steps=Math.ceil(length/(live?6:2))+15
+ c.save()
+ c.globalCompositeOperation='lighter'
+ for(let k=0;k<count;k++){
+  const shade=k%3?gold:blue
+  const offset=noise()*.56
+  const phase=random()*tau
+  c.strokeStyle=shade
+  c.fillStyle=shade
+  c.lineWidth=.42
+  c.beginPath()
+  for(let j=0;j<=steps;j++){
+   const t=j/steps,arc=4*t*(1-t)
+   const wave=width*arc*(offset*(.52+.38*Math.cos(5*t))+.075*Math.sin(t*9+phase))
+   const px=x+(u-x)*t-(v-y)*wave/length
+   const py=y+(v-y)*t+arc*bend+(u-x)*wave/length
+   c.lineTo(px,py)
+   if(random()<.48){
+    c.globalAlpha=.18+random()*.56
+    const size=.35+random()*.94
+    c.fillRect(px+noise()*2,py+noise()*3,size,size)
+    if(!live&&random()<.02)mote(px,py,shade,5)
+   }
+  }
+  c.globalAlpha=live?.28:.12
+  c.stroke()
+ }
+ c.restore()
+}
+function cocoon(x,y,r,tilt,cool,lit,ctx){
+ const tone=cool?'#bac2ff':'#ffb36b'
+ const neck=x+Math.sin(tilt)*r*.86
+ halo(x,y,r*1.65,r*1.8,tone,lit?.26:.115,ctx)
+ ctx.save()
+ ctx.globalCompositeOperation='lighter'
+ for(let i=0;i<65;i++){
+  const width=noise(),phase=random()*tau
+  ctx.beginPath()
+  for(let n=0;n<=85;n++){
+   const t=n/85
+   const px=neck+r*(width*(.048+.53*t**6)+.027*Math.sin(t*7+phase))
+   const py=t*(y-r*.61)
+   ctx.lineTo(px,py)
+   if(random()<.2){
+    ctx.globalAlpha=random()*.43*t*t
+    ctx.fillStyle=blue
+    ctx.fillRect(px+noise()*3,py,.85,.85)
+    if(random()<.05)mote(px,py,blue)
+   }
+  }
+  ctx.strokeStyle=i%5?blue:tone
+  ctx.lineWidth=.39
+  ctx.globalAlpha=.045
+  ctx.stroke()
+ }
+ ctx.translate(x,y)
+ ctx.rotate(tilt)
+ ctx.globalCompositeOperation='source-over'
+ function surface(a){
+  const sy=Math.sin(a)
+  return [.675*Math.cos(a)*(1+.09*sy+.035*Math.sin(3*a)),sy]
+ }
+ ctx.beginPath()
+ for(let n=0;n<=160;n++){
+  const [u,v]=surface(n*tau/160)
+  ctx.lineTo(u*r,v*r)
+ }
+ const shell=ctx.createRadialGradient(-.26*r,-.43*r,.02*r,0,0,r)
+ const palette=cool?['#d8cdcd','#887fa0','#423752','#211d36']:['#ffd79e','#c47b47','#693c30','#352231']
+ palette.forEach((color,i)=>shell.addColorStop(i/3,color))
+ ctx.fillStyle=shell
+ ctx.globalAlpha=.71
+ ctx.fill()
+ halo(.17*r,.16*r,.42*r,.75*r,'#1d1026',.87,ctx)
+ ctx.globalCompositeOperation='lighter'
+ const density=Math.min(105000,Math.round(3.6*r*r))
+ for(let n=0;n<density;n++){
+  const a=random()*tau
+  const [u,v]=surface(a)
+  const radius=n%4===0?1+noise()*.092:Math.sqrt(random())
+  const px=u*radius,py=v*radius
+  const rim=radius>.92
+  const light=Math.max(.04,.58-py*.49-px*.61)
+  const shade=rim&&px<.14?blue:n%4?tone:'#ffead4'
+  const size=.32+random()**3*1.26
+  ctx.fillStyle=shade
+  ctx.globalAlpha=Math.min(.94,(lit?1.36:1)*(.035+random()*.44)*(light+(rim?.32:0)))
+  ctx.fillRect(px*r,py*r,size,size)
+  if(n%67===0){
+   const scale=n%3===0?1+noise()*.28:radius
+   mote(x+r*scale*(u*Math.cos(tilt)-v*Math.sin(tilt)),y+r*scale*(v*Math.cos(tilt)+u*Math.sin(tilt)),shade,3+r*.024)
+  }
+ }
+ for(let i=0;i<174;i++){
+  const start=random()*tau,span=.24+random()*2.7,phase=random()*tau
+  const scale=i<85?1+noise()*.07:.5+random()*.5
+  ctx.beginPath()
+  for(let n=0;n<=55;n++){
+   const a=start+span*n/55
+   const [u,v]=surface(a)
+   const f=scale+.023*Math.sin(a*9+phase)+.008*Math.sin(a*29+phase)
+   ctx.lineTo(r*u*f,r*v*f)
+  }
+  ctx.strokeStyle=i%3?blue:'#ffe3bd'
+  ctx.lineWidth=.42
+  ctx.globalAlpha=.07+random()*.19
+  ctx.stroke()
+ }
+ ctx.restore()
+}
+function paint(){
+ const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2)
+ for(const layer of [canvas,air]){
+  layer.width=w*d
+  layer.height=h*d
+  layer.getContext('2d').scale(d,d)
+ }
+ motes.length=0
+ seed=213
+ function silk(start,end,y,drop,count){
+  beam(ctx,start*w,y*h,end*w,y*h,drop*h*.75,count*h*.002)
+ }
+ if(page===1)silk(.24,.76,.51,.18,22)
+ if(page===2)silk(.3,1.25,.55,.25,118)
+ const split=page===3||page===4
+ if(split){
+  const ids=currentIds()
+  for(const key of woven){
+   const [j,k]=key.split('-').map(id=>ids.indexOf(id))
+   if(j<0||k<0)continue
+   const [x,y]=nodes[j],[u,v]=nodes[k]
+   beam(ctx,x*w,y*h,u*w,v*h,h*(w<=760?.03:[-.09,-.145,.18][j]),h*.065)
+  }
+ }
+ if(page===5){silk(-.1,.43,.46,.03,20);silk(endpoint,1.1,.49,-.03,18)}
+ for(const [index,[x,y,size]] of nodes.entries()){
+  seed=1234+index*373
+  const r=Math.min(h*size*.5,w*(page===0?.25:split?.114:.17))
+  cocoon(w*x,h*y,r,(x-.5)*.88,split?index>=3:page===1&&index===0,split&&(selected===currentIds()[index]||[...woven].some(key=>key.split("-").includes(currentIds()[index]))),ctx)
+ }
+ if(page>=6){
+  ctx.globalCompositeOperation='lighter'
+  for(let i=0;i<235;i++){
+   const v=random()-.5
+   const shade=i%3?blue:gold
+   ctx.beginPath()
+   ctx.fillStyle=shade
+   for(let j=0;j<=w;j+=3){
+    const u=j/w
+    const y=h*((page===7?.83:.58)+.11*Math.sin(6*u+v*2)+.07*Math.cos(11*u-v)+v*.25)+noise()*1.2
+    ctx.lineTo(j,y)
+    if(random()<.38){
+     const size=.4+random()*.88
+     ctx.globalAlpha=.16+random()*.52
+     ctx.fillRect(j+noise()*3,y+noise()*3,size,size)
+     if(random()<.036)mote(j,y,shade,7)
+    }
+   }
+   ctx.lineWidth=.42
+   ctx.globalAlpha=.11
+   ctx.strokeStyle=shade
+   ctx.stroke()
+  }
+  if(page===7&&note)silk(0,1,.76,.09,35)
+ }
+ animateDust(performance.now())
+}
+function animateDust(ms){
+ moving.clearRect(0,0,innerWidth,innerHeight)
+ const t=reduced.matches?0:ms/1000
+ moving.globalCompositeOperation='lighter'
+ for(const p of motes){
+  const a=t*p.speed+p.phase
+  moving.fillStyle=p.color
+  moving.globalAlpha=.52+.4*Math.sin(3*a)
+  moving.fillRect(p.x+p.spread*Math.cos(a),p.y+p.spread*Math.sin(a*1.7),p.size,p.size)
+ }
+ if(loose){
+  const [k,u,v]=loose,[x,y]=nodes[k]
+  seed=1009
+  beam(moving,x*innerWidth,y*innerHeight,u,v,innerHeight*.048,innerHeight*.055,true)
+ }
+}
+let lastFrame=0
+function tick(time){
+ if(!reduced.matches&&!modal.open&&time-lastFrame>32){
+  animateDust(time)
+  lastFrame=time
+ }
+ requestAnimationFrame(tick)
+}
+go(0)
+requestAnimationFrame(tick)
+modal.addEventListener('close',()=>{if(!modal.open)fromList=false})
+onresize=()=>{if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
+</script></html>
