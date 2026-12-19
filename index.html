@@ -193,7 +193,9 @@ html:lang(en) .wing strong{font-size:clamp(30px,3vw,54px)}
  html:lang(en) section h1,html:lang(en) .center h1{font-size:30px}
  html:lang(en) .wing strong{font-size:23px}
 }
-#scene,.scene-track,.snapshot{position:fixed;inset:0;overflow:hidden;background:var(--night);transform:translateZ(0)}
+/* The two sliding scenes share one stationary wash of colour. */
+#scene,.scene-track,.snapshot{position:fixed;inset:0;overflow:hidden;background:transparent;transform:translateZ(0)}
+.silk-disc{mask-image:linear-gradient(to right,transparent calc(50% - 50vw),black calc(50% - 41vw),black calc(50% + 41vw),transparent calc(50% + 50vw))}
 .scene-track{z-index:5;pointer-events:none}
 .exchanging .archive-hit,.exchanging .label{pointer-events:none}
 .exchanging section{z-index:2;text-shadow:0 1px 12px #08070e}
@@ -663,7 +665,7 @@ const archive=[
 const titles=['身后未来','谁书写了女性？','女性如何回应书写？','她的声音与选择','她离开之后，什么继续发生？','她的时间停在这里。','未来仍在发生','你想为未来留下什么？']
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), stage=document.querySelector('main'), modal=document.querySelector('dialog')
 const reader=document.querySelector("#reader")
-const eyeStart=.665,eyeStop=.5
+const lifeEnd=.43,eyeStart=.83,eyeStop=.53
 let endpoint=eyeStart,dragging=false
 let page=0,region=0,nodes=[],note='',pointer=0
 
@@ -1557,6 +1559,7 @@ const woven=new Set()
 const gauze=document.createElement('canvas')
 canvas.before(gauze)
 gauze.setAttribute('aria-hidden','true')
+gauze.className='silk-disc'
 let clothKey='',discSize=0
 // Silk scintillation, sampled along the same curves as the gauze.
 const glints=[]
@@ -2106,7 +2109,7 @@ function go(i,translating=false,unfold=false){
  if(i===1)content+=group(pair.split(' ').slice(0,2).map(id=>archive.find(a=>a.id===id).title),[pair.slice(0,3),pair.slice(4)])+action('并读',pair,.5,.57)
  if(i===2)content+='<div class="manifesto"><small>'+(english?'Hiratsuka Raichō · Seitō · 1911':'平塚雷鸟　·　《青鞜》　·　1911')+'</small><h2>'+(english?'“In the beginning, woman was indeed the sun.”':'「远古之初，女性确实是太阳。」')+'</h2><button onclick="read(&quot;H08&quot;)">'+(english?'Read the first issue ↗':'读创刊词　↗')+'</button></div>'
  if(i===3||i===4)content=personalView()?personalStage():dual()
- if(i===5)content='<button id="thread" class="center" style="top:49%;left:'+(endpoint*100)+'%;touch-action:none;cursor:grab" aria-label="将丝线牵向左侧">◯</button><small class="center" style="top:36%;left:50%;width:80%" id="eyeCue">向左牵动丝线</small><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
+ if(i===5)content='<button id="thread" class="center" style="top:49%;left:'+(endpoint*100)+'%;touch-action:none;cursor:grab" aria-label="将丝线牵向左侧">◯</button><small class="center" style="top:36%;left:68%;width:60%" id="eyeCue">向左牵动丝线</small><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
  if(i===6)content+=futureScene()
  if(i===7)content='<div class="center" style="left:50%;top:40%;width:min(85%,640px)"><h1>'+titles[i]+'</h1><form><input aria-label="观众留言" maxlength="60" required><small>观众留言 · 仅在本次页面保留</small><br><button>织入这幅绢 →</button></form><p id="result"></p></div>'
 
@@ -2375,11 +2378,11 @@ function fibreHeight(scene,u,v,phase){
   const local=.736+.073*Math.sin(s+2.8+1.6*v)+.043*Math.sin(2*s+phase+v*3)+.145*v
   return join+fold*(local-join)
  }
- // Both sides slide through one eye. The point stops at 2019.
+ // The life strand stays fixed. The social strand can approach but never reach it.
  if(scene===5){
-  const distance=u-endpoint
-  const t=distance<0?u/endpoint:(1-u)/(1-endpoint)
-  const thread=.49+.018*Math.sin(phase+v*5)*Math.sin(Math.PI*t)+.15*v*(1-t)
+  const left=u<=lifeEnd
+  const t=left?u/lifeEnd:(1-u)/(1-endpoint)
+  const thread=(left?.46:.49)+.018*Math.sin(phase+v*5)*Math.sin(Math.PI*t)+.15*v*(1-t)
   return join+(thread-join)*easeFibre(t)
  }
  if(scene===6){
@@ -2420,9 +2423,15 @@ function paintWarp(w,h,d,refresh=false){
    c.lineWidth=weight
    c.globalAlpha=(weight>.9?.176:.085)*(page===7&&note?1.22:1)
    c.beginPath()
+   const splitAt=Math.floor(steps/2)
    for(let j=0;j<=steps;j++){
-    const u=startX+(endX-startX)*j/steps,x=w*u,y=h*fibreHeight(page,u,v,phase)
-    c.lineTo(x,y)
+    let u=startX+(endX-startX)*j/steps
+    if(page===5){
+     u=j<=splitAt?lifeEnd*(j/splitAt):endpoint+(1-endpoint)*((j-splitAt-1)/(steps-splitAt-1))
+    }
+    const x=w*u,y=h*fibreHeight(page,u,v,phase)
+    if(page===5&&j===splitAt+1)c.moveTo(x,y)
+    else c.lineTo(x,y)
     if(j>1&&j<steps-1&&random()<.075){
      mote(x,y,shade,.95,true,.48+random()*.88,.48*Math.sqrt(endX-startX))
      motes[motes.length-1].warp=true
@@ -2583,6 +2592,14 @@ function animateDust(ms){
  if(page===6)hangSilk(ms)
  if(page===4)luminousSilk(t)
  spreadParticles(t)
+ if(page===5){
+  // Keep even the disturbed particles out of the unanswered interval.
+  moving.save()
+  moving.beginPath()
+  moving.rect(0,0,innerWidth*lifeEnd,innerHeight)
+  moving.rect(innerWidth*endpoint,0,innerWidth*(1-endpoint),innerHeight)
+  moving.clip()
+ }
  while(wake.length&&ms-wake[0].time>820)wake.shift()
  for(const p of motes){
   if(p.fiber&&(wake.length||Math.abs(p.dx)+Math.abs(p.dy)>.01))stir(p,ms)
@@ -2596,6 +2613,7 @@ function animateDust(ms){
   if(page===6&&p.warp&&p.phase<.14)glimmer(p.x+p.dx,p.y+p.dy,p.phase*620,t,.86)
  }
 
+ if(page===5)moving.restore()
  if(loose){
   const [k,u,v]=loose,[x,y]=nodes[k]
   seed=1009
