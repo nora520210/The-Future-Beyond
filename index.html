@@ -193,13 +193,12 @@ html:lang(en) .wing strong{font-size:clamp(30px,3vw,54px)}
  html:lang(en) section h1,html:lang(en) .center h1{font-size:30px}
  html:lang(en) .wing strong{font-size:23px}
 }
-.passage-wrap,.passage,.filament{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.passage-wrap{z-index:1;isolation:isolate}
-.passage{background:var(--night)}
-.filament svg{width:100%;height:100%}
-.filament path{vector-effect:non-scaling-stroke;stroke-width:.7px}
+#scene,.scene-track,.snapshot{position:fixed;inset:0;overflow:hidden;background:var(--night);transform:translateZ(0)}
+.scene-track{z-index:5;pointer-events:none}
+.exchanging .archive-hit,.exchanging .label{pointer-events:none}
+.exchanging section{z-index:2;text-shadow:0 1px 12px #08070e}
 </style>
-<canvas></canvas><header><button id="brand" onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button id="contents" onclick="menu()">目录</button><button class="language" onclick="switchLanguage()">EN</button></header><main></main><footer></footer>
+<div id="scene"><canvas></canvas><header><button id="brand" onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button id="contents" onclick="menu()">目录</button><button class="language" onclick="switchLanguage()">EN</button></header><main></main><footer></footer></div>
 <dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><button class="language" onclick="switchLanguage()">EN</button><div id="reader"></div></dialog>
 <script>
 const archive=[
@@ -328,27 +327,25 @@ const archive=[
   },
   {
     "id": "M01",
-    "title": "舆论规训：被贴上“争议”标签的身体",
+    "title": "舆论规训：被写成“争议”的日常照片",
     "chapter": 3,
     "placement": "media",
     "date": "2016年8月、2019年6月",
     "actor": "韩国娱乐媒体、崔雪莉",
-    "archive": "关于女性的文字（舆论规训）",
-    "body": "2016年8月，一篇娱乐报道将雪莉的日常照片写成争议，讨论她是否穿了内衣。2019年，她在 JTBC 节目中亲自谈到这一穿着选择。一件本来关系到个人舒适度的衣物，就这样进入了报道与公众讨论。",
-    "source": "Koreaboo，2016年8月8日原报道；JTBC 节目原片。",
-    "excerpt": "材料提要：报道讨论一张日常照片里她是否穿了内衣；节目里，她从自己的穿着选择谈起。"
+    "archive": "关于女性的文字／舆论规训",
+    "body": "2016年8月，一篇娱乐报道将雪莉的一张日常照片写成争议，围绕她是否穿了内衣展开连篇累牍的讨论。一件本只关乎个人舒适度的私密衣物，就这样被镜头和标题改写为公共议题；直到近三年后，她才在电视节目里得以正面谈起这项属于自己的选择。",
+    "source": "Koreaboo 2016年8月8日原报道；JTBC 节目原片。"
   },
   {
     "id": "M02",
-    "title": "流量循环：把私生活做成公共审判",
+    "title": "门户评论区：随时敞开的围观入口",
     "chapter": 3,
     "placement": "media",
-    "date": "2019年10月",
+    "date": "2019年10月前后",
     "actor": "Kakao／Daum 与门户娱乐新闻评论区",
-    "archive": "关于女性的文字（媒介凝视）",
-    "body": "在当时的韩国门户新闻生态里，娱乐报道旁的评论区为公众评价提供了即时入口。Kakao 在后来的公告中把保护人格、名誉和私生活列为调整服务的考虑。公告能说明入口如何变化，评论区的具体影响仍需结合其他材料判断。",
-    "source": "Kakao 服务变更及时间表。",
-    "excerpt": "材料提要：用户原本可在 Daum 娱乐新闻下发表评论。"
+    "archive": "关于女性的文字／媒介凝视",
+    "body": "在当时的韩国门户新闻生态里，娱乐报道紧邻着随时开放的评论区，为公众评价艺人的私生活提供了即时入口。Kakao 后来在调整服务的公告中，将保护人格、名誉与私生活列为关闭评论的考量，侧面映照出这个入口长久以来施加在个体身上的压力。",
+    "source": "Kakao 服务变更公告及时间表。"
   },
   {
     "id": "M03",
@@ -358,36 +355,38 @@ const archive=[
     "sortDate": "2019-10",
     "date": "2019年10月及之后",
     "actor": "离世后的公共悼念与媒体重新评价",
-    "archive": "关于女性的文字（后来的重新解释）",
-    "body": "同一场访谈保留了几种不同的回忆。身后的肯定值得记录，但这些发言不能证明先前批评她的人后来改变了看法。",
-    "source": "SnapTime《설리의 죽음이 남긴 의미, 20대가 말하다》。",
-    "excerpt": "材料提要：有受访者谈到雪莉给同龄女性的勇气，也有人谈到自己此前对她关注很少。"
+    "archive": "关于女性的文字／后来的重新解释",
+    "body": "2019年秋，同一场面向韩国二十多岁年轻人的访谈，留下了截然不同的回忆：有人谈起雪莉带给同龄女性的勇气，也有人平静地提到自己生前很少关注过她。身后的肯定真切存在，却也提醒着人们，迟来的赞美并不能等同于曾经批评她的人悄然改变了立场。",
+    "source": "《E每日》SnapTime《설리의 죽음이 남긴 의미, 20대가 말하다》。"
   },
   {
     "id": "S01",
-    "title": "No Bra：把身体还给自己",
+    "title": "No Bra：把穿着选择还给自己",
     "chapter": 3,
     "placement": "personal",
     "sortDate": "2016",
     "date": "2016—2019（节目于2019年6月21日播出）",
     "actor": "崔雪莉（崔真理，1994—2019）",
-    "archive": "女性公开表达／个人时间线",
-    "body": "面对围绕穿着的质疑，雪莉在2019年的节目中从自己的感受解释不穿胸罩的选择，并请现场主持人看看她当时是否显得奇怪。她把讨论拉回了一项日常穿着决定。",
+    "archive": "女性自己写下的文字／个人时间线",
+    "body": "面对持续数年的质疑，雪莉在2019年的电视节目里从个人感受出发，平静地解释自己不穿胸罩的选择，并请现场主持人看着她，确认这样是否真的显得奇怪。她把外界层层加码的议论，重新拉回了一项日常的穿着决定。",
     "source": "JTBC Entertainment《恶评之夜》第1期官方片段及简介。",
-    "excerpt": "「제가 지금 이상해 보이지 않으시죠?」（译：我现在看起来并不奇怪吧？）"
+    "quote": {
+      "text": "제가 지금 이상해 보이지 않으시죠?",
+      "translationKind": "译",
+      "translation": "我现在看起来并不奇怪吧？"
+    }
   },
   {
     "id": "S02",
-    "title": "《恶评之夜》：直面镜头里的恶意",
+    "title": "《恶评之夜》：在镜头前念出恶意",
     "chapter": 3,
     "placement": "personal",
     "sortDate": "2019-06",
     "date": "2019年6月—10月（共16期）",
     "actor": "崔雪莉、JTBC2 节目组",
     "archive": "女性自己写下的文字／个人时间线",
-    "body": "2019年夏，雪莉担任脱口秀《恶评之夜》主持，在镜头前亲自念出并回应针对自己的恶意评论。节目给了她直面舆论的麦克风，也将评论作为节目内容再次展示。10月21日，制作方宣布10月11日播出的第16期为最后一期。",
-    "source": "JTBC 首期片段；iMBC 收录节目组停播说明。",
-    "excerpt": "材料提要：主持人和嘉宾在节目中读出网上的恶评，并在镜头前回应。"
+    "body": "2019年夏，雪莉担任脱口秀《恶评之夜》主持，与嘉宾一同在镜头前读出并回应针对自己的恶意评论。节目给了她直面舆论的麦克风，也将伤人的恶评作为娱乐内容再次展演。10月21日，制作方宣布10月11日播出的第16期成为最后一期。",
+    "source": "JTBC 首期片段；iMBC 收录节目组停播说明。"
   },
   {
     "id": "S03",
@@ -398,22 +397,25 @@ const archive=[
     "date": "2018—2019",
     "actor": "崔雪莉、SM C&C 制作团队",
     "archive": "女性自己写下的文字／个人时间线",
-    "body": "在真人秀《真理商店》里，雪莉以快闪店策划人的身份参与表达自己的审美。第13期从衣服和个人趣味切入，留下了争议新闻之外的她：一位尝试在流行工业里寻找自主表达的年轻创作者。",
+    "body": "在真人秀《真理商店》里，雪莉以快闪店策划人的身份挑选物件、表达个人审美与趣味。第13期从服饰与日常喜好切入，留下了争议新闻之外的她——一位尝试在流行工业里寻找自主表达的年轻创作者。",
     "source": "JINRI MARKET（SM CCC LAB）第13期。",
-    "excerpt": "「최진리 CEO의 진짜 취향을 담은 팝업스토어.」（译：融入崔真理这位 CEO 个人喜好的快闪店。节目简介）"
+    "quote": {
+      "text": "최진리 CEO의 진짜 취향을 담은 팝업스토어.",
+      "translationKind": "译",
+      "translation": "融入崔真理这位 CEO 个人喜好的快闪店。——节目简介"
+    }
   },
   {
     "id": "S04",
-    "title": "有机卫生巾构想：谈论被遮蔽的经期",
+    "title": "有机卫生巾构想：谈论被回避的经期",
     "chapter": 3,
     "placement": "personal",
     "sortDate": "2018",
     "date": "2018—2019",
     "actor": "崔雪莉、清潭少女、《真理商店》团队",
     "archive": "女性自己写下的文字／个人时间线",
-    "body": "据同期报道，雪莉与合作品牌讨论有机卫生巾企划，希望做出对身体更友善的经期用品，并于2019年6月在粉丝见面会上把产品送给到场观众。这项构想触及了女性具体而常被回避的日常处境。",
-    "source": "《体育朝鲜》，2019年11月27日；OSEN 制作人专访，11月28日。",
-    "excerpt": "材料提要：她向合作方提出制作有机卫生巾的想法，产品随后出现在粉丝见面会上。"
+    "body": "据同期报道，雪莉在合作中提出制作有机卫生巾的想法，希望能做出对身体更友善的经期用品，并于2019年6月在粉丝见面会上亲手把产品送给到场观众。在喧嚣的娱乐话题之外，这项构想触及了女性具体而常被回避的日常处境。",
+    "source": "《体育朝鲜》2019年11月27日；OSEN 制作人专访 11月28日。"
   },
   {
     "id": "S05",
@@ -424,9 +426,8 @@ const archive=[
     "date": "2019年11月",
     "actor": "SM C&C、《真理商店》团队、清潭少女",
     "archive": "社会时间线／直接延续",
-    "body": "雪莉离世后，《真理商店》制作方宣布，将她参与策划的这批原拟发售的卫生巾全数捐出。她参与了产品构想，宣布捐赠的是留下来继续做事的人。当前来源可核实捐赠决定，产品的最终去向仍需交付记录。",
-    "source": "OSEN 制作人专访及 SM C&C 声明。",
-    "excerpt": "材料提要：制作方宣布把雪莉参与策划的该款卫生巾产品全部捐赠给有需要的人。"
+    "body": "雪莉离世后，《真理商店》制作方与合作品牌没有将这批尚未发售的产品搁置，而是宣布将她生前参与策划的卫生巾全部捐赠给有需要的人。最初的念头由她种下，而在她无法参与的后来作出捐赠决定的，是留下来继续做事的人。",
+    "source": "OSEN 制作人专访及 SM C&C 声明。"
   },
   {
     "id": "S06",
@@ -437,9 +438,13 @@ const archive=[
     "date": "2019年10月",
     "actor": "《E每日》SnapTime 座谈受访者",
     "archive": "社会时间线／公众回应",
-    "body": "雪莉离世不久，数位韩国二十多岁的年轻人在访谈中谈起她留下的痕迹。有受访者说雪莉给了同龄女性勇气，也有人回顾自己此前对她关注不多。卡片中的引文是一位受访者对雪莉影响的理解。",
-    "source": "SnapTime 座谈原文。",
-    "excerpt": "「설리가 우리 또래 여성에게 용기를 줬다고 생각하거든.」（译：我觉得雪莉给我们这一代女性带来了勇气。）"
+    "body": "雪莉离世不久，数位韩国二十多岁的年轻人在座谈中聊起她留下的痕迹。有受访者直言，雪莉为同龄女性带来了勇气；也有人回顾自己此前对她关注并不多。这句真切的回应，记录了一位普通年轻女性对她影响的个人理解。",
+    "source": "《E每日》SnapTime 座谈原文。",
+    "quote": {
+      "text": "설리가 우리 또래 여성에게 용기를 줬다고 생각하거든.",
+      "translationKind": "译",
+      "translation": "我觉得雪莉给我们这一代女性带来了勇气。"
+    }
   },
   {
     "id": "S07",
@@ -450,9 +455,8 @@ const archive=[
     "date": "2023年（釜山国际电影节首映）",
     "actor": "崔真理（生前访谈）、导演郑允锡",
     "archive": "女性自己写下的文字／身后剪辑档案",
-    "body": "电影节以她的本名介绍影片《致真理》。访谈录制与作品公开放映之间相隔数年。身后的观众看到的既有她当时留下的表达，也有导演后来作出的编排。",
-    "source": "釜山国际电影节 2023 年影片档案《Dear Jinri》。",
-    "excerpt": "材料提要：影片以雪莉生前最后一次访谈为核心。"
+    "body": "2023年，釜山国际电影节以雪莉的本名放映了纪录片《致真理》。影片围绕她生前最后一次访谈展开，从录制到公开放映相隔数年。四年后走进影院的观众，听见的既是她当时留下的声音，也隔着导演后来作出的选择与编排。",
+    "source": "釜山国际电影节 2023 年影片档案《Dear Jinri》。"
   },
   {
     "id": "S08",
@@ -463,9 +467,8 @@ const archive=[
     "date": "2019年10月—2020年7月",
     "actor": "Kakao/Daum、Naver、Nate 三大门户",
     "archive": "社会时间线／制度变动",
-    "body": "雪莉离世后，韩国三家门户网站 Daum、Naver、Nate 在一年内相继暂停或关闭娱乐新闻评论区。Kakao 将 Daum 的暂停日期列为2019年10月31日，Naver 于2020年3月跟进，Nate 宣布于同年7月7日起关闭该入口。恶意内容是否以及如何迁移，仍需另有材料支持。",
-    "source": "Kakao 服务时间表；韩联社引述 Nate 公告，2020年6月30日。",
-    "excerpt": "材料提要：三家门户先后暂停或关闭娱乐新闻下的评论功能。"
+    "body": "雪莉离世后，韩国三家主要门户网站在一年内相继关上了娱乐新闻评论区的入口：Daum 于2019年10月31日率先暂停，Naver 在2020年3月跟进，Nate 于同年7月7日正式关闭。持续多年的门户娱乐留言板由此落幕。",
+    "source": "Kakao 服务时间表；韩联社引述 Nate 公告 2020年6月30日。"
   },
   {
     "id": "S09",
@@ -475,62 +478,67 @@ const archive=[
     "sortDate": "2019-10-25",
     "date": "2019年10月",
     "actor": "媒体评论者及反恶评倡议者",
-    "archive": "同期评论",
-    "body": "10月25日，《韩国时报》刊文讨论相关倡议，并指出具体法律内容仍未明朗。现有出处能证明这个称呼当时已进入公共讨论，尚不足以确定一项具体议案到2025年的审议状态。",
-    "source": "《韩国时报》评论 Sulli’s Law，2019年10月25日。",
-    "excerpt": "材料提要：同期评论使用“Sulli’s Law”指称当时酝酿中的反恶评立法倡议。"
+    "archive": "社会时间线／制度倡议",
+    "body": "2019年10月下旬，围绕网络恶评的立法呼声迅速进入韩国公共视野，媒体评论开始以“雪莉法（Sulli’s Law）”称呼酝酿中的反恶评倡议。但在当时的报道里，这项呼声尚未化作具体的法律条文，如何通过制度回应网络暴力依然悬而未决。",
+    "source": "《韩国时报》评论 Sulli’s Law，2019年10月25日。"
   },
   {
     "id": "S10",
-    "title": "以雪莉之名募捐与感谢信的报道",
+    "title": "以雪莉之名募捐与感谢信报道",
     "chapter": 4,
     "placement": "responses",
     "sortDate": "2026-09",
-    "date": "2026年9月有公开报道",
+    "date": "2026年9月公开报道",
     "actor": "中国社会福利基金会、微公益筹款参与者、媒体",
-    "archive": "项目页与二手报道",
-    "body": "微公益的“女生扶持计划”页面可核实联名募捐入口。《太报》9月26日报道了写给雪莉的感谢信。目前两份材料不足以确认信件出自该项目，也无法独立核实写信者当时是否知道雪莉已离世。",
-    "source": "微公益“女生扶持计划”项目页；《太报》感谢信报道。",
-    "excerpt": "材料提要：项目页显示“和 崔雪莉的小桃子们 一起捐”；感谢信来自另一份媒体材料。"
+    "archive": "社会时间线／跨国接力与媒体报道",
+    "body": "在微博微公益“女生扶持计划”页面上，可以看到“和崔雪莉的小桃子们一起捐”的联名募捐入口，粉丝群体以她的名义持续参与女生帮扶。2026年9月下旬，媒体另报道了一封写给雪莉的感谢信。现有材料无法确认这封信与该项目有关。",
+    "source": "微公益“女生扶持计划”项目页；《太报》2026年9月26日报道。"
   },
   {
     "id": "K01",
-    "title": "惠化站集会与偷拍案件的侦查",
+    "title": "惠化站集会：走上街头的反偷拍抗议",
     "chapter": 4,
     "placement": "background",
     "sortDate": "2018-05",
-    "date": "2018年5月至12月",
+    "date": "2018年5月—12月",
     "actor": "集会组织者与参与女性",
-    "archive": "现场记录、受访者研究",
-    "body": "2018年5月起，女性在首尔举行一系列集会，要求警方认真处理未经同意拍摄、传播影像的问题。政府的数字性犯罪受害者支援中心已于同年4月启动，时间早于首场集会。",
-    "source": "人权观察实地访谈报告《My Life Is Not Your Porn》及支援中心沿革；韩国行政研究院集会年表。",
-    "excerpt": "材料提要：参与者抗议偷拍案件侦查中的性别差别待遇。"
+    "archive": "社会时间线／现场抗争",
+    "body": "2018年5月至12月，大批女性接连走上首尔惠化站街头举行系列集会，抗议警方在偷拍案件侦查中的性别差别对待，要求严肃处理未经同意拍摄与传播影像的犯罪。尽管政府的数字性犯罪受害者支援中心已在同年4月启动，持续半年的街头呼声仍照出了制度与现实之间的落差。",
+    "source": "人权观察报告《My Life Is Not Your Porn》；韩国行政研究院集会年表。"
   },
   {
     "id": "K02",
-    "title": "林贤珠在晨间直播中的穿着选择",
+    "title": "林贤珠：晨间直播里的穿着选择",
     "chapter": 4,
     "placement": "korea",
     "sortDate": "2020-02-13",
     "date": "2020年2月13日播出，16日回应",
     "actor": "林贤珠、MBC",
-    "archive": "节目及本人公开帖",
-    "body": "MBC《Series M》记录林贤珠不穿胸罩主持晨间直播的体验。讨论延续到节目之外，她在公开帖中解释，自己愿意与观众谈论一天的真实感受，也回应了对她发声动机的质疑。",
-    "source": "《首尔新闻》收录本人帖文全文；《体育京乡》本人专访。",
-    "excerpt": "「노브라가 선택이라는 건 당연히 알고 있었지만」（译：我当然知道，不穿胸罩是个人的选择。）"
+    "archive": "女性自己写下的文字／社会时间线",
+    "body": "2020年2月，主播林贤珠在 MBC 节目《Series M》中尝试不穿胸罩主持晨间直播，随后在公开帖文里分享一天的真实感受。面对节目之外涌来的动机质疑，她坦然回应：自己只是愿意与观众谈论真实的体验。关于身体自主的讨论，在不同女性的生活里继续展开。",
+    "source": "《首尔新闻》本人帖文全文；《体育京乡》本人专访。",
+    "quote": {
+      "text": "노브라가 선택이라는 건 당연히 알고 있었지만",
+      "translationKind": "译",
+      "translation": "我当然知道，不穿胸罩是个人的选择。"
+    }
   },
   {
     "id": "K03",
-    "title": "声援射箭选手安山的短发照片",
+    "title": "声援射箭选手安山的短发行动",
     "chapter": 4,
     "placement": "korea",
     "sortDate": "2021-07",
     "date": "2021年7月",
-    "actor": "安山、发起人韩智英及参与者",
-    "archive": "行动标签、社交媒体材料研究",
-    "body": "东京奥运期间，安山的短发被部分网民解读为政治立场。韩智英在网上提议以短发照片声援韩国女运动员。随后参与者上传自己的照片，让原先针对一名选手的外貌评价成为对女性发型规范的公开讨论。",
-    "source": "Newsis 收录发起帖，2021年7月29日；行动帖文的实证研究。",
-    "excerpt": "原文标签「#여성_숏컷_캠페인」（译：女性短发行动。）"
+    "actor": "安山、发起人韩智英及参与女性",
+    "archive": "女性自己写下的文字／社会时间线",
+    "body": "东京奥运期间，射箭选手安山的短发遭到部分网民曲解为政治立场。作家韩智英在网上发起倡议，号召女性晒出短发照片声援女运动员，大批参与者随即响应。原本指向一名选手的苛刻外貌审视，就这样被转化为一场围绕女性发型规范的集体回应。",
+    "source": "Newsis 收录发起帖 2021年7月29日；行动帖文实证研究。",
+    "quote": {
+      "text": "#여성_숏컷_캠페인",
+      "translationKind": "译",
+      "translation": "女性短发行动（社交媒体标签）"
+    }
   },
   {
     "id": "K04",
@@ -538,38 +546,35 @@ const archive=[
     "chapter": 4,
     "placement": "korea",
     "sortDate": "2023-05",
-    "date": "2023年5月演出，10月4日报道警方决定",
+    "date": "2023年5月演出，10月4日报道",
     "actor": "华莎、投诉方、首尔城东警察署",
-    "archive": "警方说明的同期报道",
-    "body": "投诉针对华莎在大学庆典上的舞台动作。警方询问华莎，听取工作人员陈述后，作出不移送决定。报道日期、演出日期和警方决定的时间各有区别。",
-    "source": "韩联社引述城东警察署，2023年10月4日。",
-    "excerpt": "材料提要：警方决定不把有关大学庆典表演的案件移送检方。"
+    "archive": "社会时间线／公权力介入",
+    "body": "2023年5月，歌手华莎在大学庆典上的一段舞台动作遭到投诉，针对女艺人公开形象的苛刻审视不再止步于网络议论，而是直接进入了警务程序。经过询问当事人并听取工作人员陈述，首尔城东警察署最终作出了不移送检方的决定。",
+    "source": "韩联社引述首尔城东警察署说明，2023年10月4日。"
   },
   {
     "id": "K05",
-    "title": "张员瑛等人遭诽谤案的刑事终审",
+    "title": "张员瑛等受害者遭诽谤案刑事终审",
     "chapter": 4,
     "placement": "korea",
     "sortDate": "2026-01-29",
-    "date": "2026年1月29日裁判，30日法院网页发布",
+    "date": "2026年1月29日终审，30日公开",
     "actor": "张员瑛等被害人、视频频道运营者、韩国大法院",
-    "archive": "刑事裁判",
-    "body": "涉案频道发布针对多人的诽谤视频。大法院的终审处理的是频道运营者的刑事责任。这一案号不能同时用来证明张员瑛及经纪公司另案民事求偿的金额或结果。",
-    "source": "韩国大法院裁判公开页及判决书附件。",
-    "excerpt": "文献提要：法院公开裁判案号为 2025도19827，维持原审缓刑判决。"
+    "archive": "社会时间线／司法追责",
+    "body": "2026年1月，韩国大法院就一起针对张员瑛等多名艺人的视频频道诽谤案作出刑事终审，维持原审的缓刑判决。在门户网站关闭娱乐评论多年之后，视频平台上仍可见针对女艺人的恶意；具体个案里的追责，依然要走过漫长的司法程序。",
+    "source": "韩国大法院公开裁判页及判决书（案号 2025도19827）。"
   },
   {
     "id": "K06",
-    "title": "六年后再到惠化站：反对深伪性剥削",
+    "title": "六年后再回惠化站：反对深伪性剥削",
     "chapter": 4,
     "placement": "korea",
     "sortDate": "2024-09-21",
     "date": "2024年9月21日",
     "actor": "谴责厌女暴力共同行动、学生与集会参与者",
-    "archive": "现场报道与组织者声明摘录",
-    "body": "女性与学生团体在惠化站附近再次集会。这次诉求针对未经同意制作、传播深伪性影像。组织者主动提及2018年的抗议，追问早先提出的保护要求为何仍然迫切。",
-    "source": "《韩国时报》现场报道及声明摘录，2024年9月22日。",
-    "excerpt": "材料提要：组织者回顾六年前的集会，要求政府回应以合成影像实施的性剥削。"
+    "archive": "社会时间线／持续抗争",
+    "body": "2024年9月，韩国女性与学生团体再次集结在首尔惠化站附近，抗议未经同意制作和传播深度伪造（Deepfake）性影像。组织者在现场主动回望六年前的2018年集会，追问早先提出的保护诉求为何至今仍然迫切——伤害换上了合成技术的新外壳，抗争却不得不一再重来。",
+    "source": "《韩国时报》现场报道及组织者声明摘录，2024年9月22日。"
   },
   {
     "id": "I01",
@@ -677,24 +682,25 @@ const currentIds=()=>focusSlots||lanes.flatMap((ids,i)=>ids.slice(offset[i],offs
 const relations={
  'S01-M01':'本人表达与媒体话术',
  'S02-M02':'主动回应与评论机制',
- 'S03-S04':'创作背景',
  'S01-K02':'议题呼应 · 独立行动',
- 'S04-S05':'直接延续',
+ 'S04-S05':'直接延续（执行者：制作方与品牌）',
  'S06-M03':'同一场访谈的两面',
  'M02-S08':'平台改动及其边界',
  'S08-S09':'平台决定与立法倡议',
- 'S04-S10':'议题参照',
- 'S05-S10':'议题参照'
+ 'S04-S10':'跨国延续参照',
+ 'S05-S10':'跨国延续参照'
 }
 const comparisons={
  ...relations,
  'H01-S01':'跨时空呼应','H04-S05':'身后延续的不同方式','H08-S01':'女性公共表达',
- 'M02-K01':'申诉对象与公共空间','K01-K06':'组织者回望六年前的集会',
- 'S01-K03':'体育与娱乐领域的外貌审视','M01-K03':'外貌审视','M01-K04':'公开形象评价与警务程序',
+ 'M02-K01':'门户评论与街头抗争','K01-K06':'组织者回望六年前的集会',
+ 'S01-K03':'议题呼应 · 外貌审视与集体声援','M01-K03':'外貌审视','M01-K04':'公开形象评价与警务程序',
  'S08-K05':'平台治理与司法追责','S09-K05':'立法讨论与司法追责',
  'S01-I01':'个人选择与国家强制着装及执法权','S07-I01':'事后记录如何保存证言',
  'M03-I03':'公众关注与行动的时间差','S06-I03':'公众关注与行动的时间差',
- 'S02-I04':'当事人发声与同行声援','S08-I04':'机构回应与改革成效'
+ 'S02-I04':'当事人发声与同行声援','S08-I04':'机构回应',
+ 'M02-K06':'不同技术形态下的性别化伤害','S03-S04':'创作背景','H01-H02':'双档案对读',
+ 'H01-H03':'东亚女训对照','H01-H05':'东亚女训对照','H03-H05':'东亚女训对照'
 }
 const relationshipNotes={
  'S01-K02':'林贤珠讲述了自己的穿着体验。现有材料没有记载她将这次行动归因于雪莉。',
@@ -778,48 +784,48 @@ const englishCards={
   "source": "Hiratsuka Raichō, In the Beginning, Woman Was the Sun, transcription."
  },
  "M01": {
-  "title": "A body labelled controversial",
+  "title": "A snapshot made controversial",
   "date": "August 2016 and June 2019",
   "actor": "Korean entertainment media and Sulli",
   "archive": "Writing about women · Public scrutiny",
-  "line": "Coverage asked whether she was wearing a bra in a casual photograph. On television she spoke about choosing what to wear.",
-  "body": "In August 2016 an entertainment article cast an everyday photo as a controversy. In 2019 Sulli addressed the choice herself on JTBC. A garment she discussed in terms of comfort had become a matter of public debate.",
+  "line": "",
+  "body": "In August 2016 an entertainment report turned an everyday photograph of Sulli into a controversy. Coverage dwelt on whether she wore a bra. A private question of comfort became a public issue through images and headlines. Nearly three years later she spoke about the choice herself on television.",
   "source": "Koreaboo, 8 August 2016, and original JTBC footage."
  },
  "M02": {
-  "title": "Private life on public trial",
-  "date": "October 2019",
+  "title": "An open door to scrutiny",
+  "date": "Around October 2019",
   "actor": "Kakao, Daum and entertainment news comment sections",
   "archive": "Writing about women · The media gaze",
-  "line": "Readers could post comments directly below entertainment news on Daum.",
-  "body": "Comment sections on Korean portals offered an immediate space for public judgement. Kakao later cited dignity, reputation and privacy in announcing changes. The notice documents how access changed. Understanding the effects of comments requires further evidence.",
-  "source": "Kakao, service changes and timeline."
+  "line": "",
+  "body": "On Korean news portals, comment sections beside entertainment stories offered an immediate way to judge artists’ private lives. Kakao later cited dignity, reputation and privacy when announcing the closure. Those concerns hint at the pressure people had faced.",
+  "source": "Kakao service change announcement and timeline."
  },
  "M03": {
   "title": "Diverging memories after her death",
   "date": "October 2019 onwards",
   "actor": "Public mourning and media reassessment",
   "archive": "Writing about women · Later interpretations",
-  "line": "Some participants spoke of courage Sulli gave women their age. Others recalled paying little attention to her.",
-  "body": "Several memories coexist in one conversation. The appreciation expressed after her death deserves a record. These remarks cannot establish that former critics changed their views.",
+  "line": "",
+  "body": "One conversation with young Koreans in autumn 2019 preserved very different memories. Some recalled the courage Sulli gave women her age. Others said they had rarely followed her while she was alive. The appreciation expressed after her death does not show that former critics changed their minds.",
   "source": "SnapTime, People in Their Twenties on the Meaning of Sulli’s Death."
  },
  "S01": {
-  "title": "No Bra · Reclaiming the body",
+  "title": "No Bra · Choosing what to wear",
   "date": "2016–2019 · aired 21 June 2019",
   "actor": "Sulli (Choi Jin-ri, 1994–2019)",
-  "archive": "Public expression · Her time",
+  "archive": "Women’s own words · Her time",
   "line": "I don’t look strange right now, do I?",
-  "body": "Questioned about her clothing, Sulli explained on television in 2019 how going without a bra felt to her. She asked the other hosts to look at her and say whether she seemed unusual. She brought the discussion back to an everyday choice.",
+  "body": "After years of scrutiny, Sulli calmly explained on television in 2019 how going without a bra felt to her. She asked the other hosts to look at her and say whether she seemed unusual. She brought the mounting speculation back to an everyday decision about clothing.",
   "source": "JTBC Entertainment, The Night of Hate Comments, episode 1, official clip and description."
  },
  "S02": {
-  "title": "Facing hostile comments on camera",
+  "title": "Reading hostility aloud on camera",
   "date": "June–October 2019 · 16 episodes",
   "actor": "Sulli and the JTBC2 production team",
   "archive": "Women’s own words · Her time",
-  "line": "Hosts and guests read abusive comments aloud and responded on camera.",
-  "body": "As a host of The Night of Hate Comments in summer 2019, Sulli read and answered abuse directed at her. The programme gave her a microphone and also recirculated the comments as entertainment. On 21 October the producers announced that episode 16, aired on 11 October, would be the last.",
+  "line": "",
+  "body": "In summer 2019 Sulli hosted The Night of Hate Comments. She and her guests read and answered abusive comments about themselves on camera. The programme gave her a microphone and also replayed the abuse as entertainment. On 21 October the producers announced that episode 16, broadcast on 11 October, was the last.",
   "source": "JTBC, episode 1, and production statement reproduced by iMBC."
  },
  "S03": {
@@ -828,16 +834,16 @@ const englishCards={
   "actor": "Sulli and the SM C&C production team",
   "archive": "Women’s own words · Her time",
   "line": "A pop-up shop reflecting CEO Choi Jin-ri’s own tastes. — Programme description",
-  "body": "On the reality show Jinri Market, Sulli helped shape a pop-up shop around her own aesthetic. Episode 13 begins with clothes and personal taste. It records a young creator seeking her own voice within the pop industry, a side of her rarely seen in controversy coverage.",
+  "body": "On Jinri Market, Sulli planned a pop-up shop, choosing objects that expressed her taste. Episode 13 begins with clothes and everyday preferences. It records another side of her, a young creator seeking her own voice within the pop industry.",
   "source": "JINRI MARKET, SM CCC LAB, episode 13."
  },
  "S04": {
-  "title": "An idea for organic menstrual pads",
+  "title": "Organic pads · Talking about periods",
   "date": "2018–2019",
   "actor": "Sulli, Cheongdam Girl and the Jinri Market team",
   "archive": "Women’s own words · Her time",
-  "line": "She proposed organic pads to a partner brand. The product later appeared at a fan meeting.",
-  "body": "Contemporary reports describe Sulli discussing a gentler menstrual product with the brand. In June 2019 she gave pads to people attending her fan meeting. The idea addressed an everyday experience often left unspoken.",
+  "line": "",
+  "body": "Contemporary accounts describe Sulli proposing organic pads to her collaborators. She wanted menstrual products that were gentler on the body. In June 2019 she handed them to people attending her fan meeting. Her idea addressed an everyday experience often left unspoken.",
   "source": "Sports Chosun, 27 November 2019, and OSEN producer interview, 28 November."
  },
  "S05": {
@@ -845,8 +851,8 @@ const englishCards={
   "date": "November 2019",
   "actor": "SM C&C, the Jinri Market team and Cheongdam Girl",
   "archive": "Social time · Direct continuation",
-  "line": "The producers announced plans to donate the entire stock of pads she helped develop to people in need.",
-  "body": "After Sulli died, the producers announced that the pads originally intended for sale would be donated. She had helped conceive the product. The people who carried the work forward made the donation decision. The sources establish that decision. Delivery records are still needed to verify where the products went.",
+  "line": "",
+  "body": "After Sulli died, the producers of Jinri Market and the partner brand announced plans to donate the entire unreleased stock of pads to people in need. Sulli contributed the original idea. The people who continued the work made the donation decision.",
   "source": "OSEN producer interview and SM C&C statement."
  },
  "S06": {
@@ -855,7 +861,7 @@ const englishCards={
   "actor": "Participants in an Edaily SnapTime roundtable",
   "archive": "Social time · Public response",
   "line": "I think Sulli gave women our age courage.",
-  "body": "Soon after her death, several Koreans in their twenties discussed what Sulli had left with them. One described feeling encouraged, while others remembered paying little attention to her before. The quotation records one person’s sense of her influence.",
+  "body": "Soon after her death, several Koreans in their twenties discussed what Sulli had left with them. One described the courage she gave women their age. Others recalled paying little attention to her before. The quotation records one young woman’s understanding of Sulli’s influence.",
   "source": "SnapTime, original roundtable transcript."
  },
  "S07": {
@@ -863,8 +869,8 @@ const englishCards={
   "date": "2023 · Busan International Film Festival premiere",
   "actor": "Choi Jin-ri, interviewed during her lifetime, and director Jung Yoon-suk",
   "archive": "Women’s own words · Posthumous editing",
-  "line": "The film centres on Sulli’s last interview.",
-  "body": "The festival presented Dear Jinri under her given name. Years separate the interview from its public screening. What viewers encounter includes both the words she left and the director’s later arrangement of them.",
+  "line": "",
+  "body": "In 2023 the Busan International Film Festival screened Dear Jinri, a documentary named for Sulli’s given name. It centres on her last interview. Four years after her death, viewers encountered both her recorded voice and the director’s subsequent choices in editing the material.",
   "source": "Busan International Film Festival, Dear Jinri, 2023 programme archive."
  },
  "S08": {
@@ -872,80 +878,80 @@ const englishCards={
   "date": "October 2019–July 2020",
   "actor": "Kakao/Daum, Naver and Nate",
   "archive": "Social time · Institutional change",
-  "line": "Three portals suspended or closed comments on entertainment news in succession.",
-  "body": "Within a year of Sulli’s death, three Korean portals changed their services. Kakao dates Daum’s suspension to 31 October 2019. Naver followed in March 2020. Nate announced closure from 7 July. Whether abusive content moved elsewhere, and how, requires separate evidence.",
+  "line": "",
+  "body": "Within a year of Sulli’s death, three major Korean portals closed or suspended comments on entertainment news. Daum suspended them on 31 October 2019. Naver followed in March 2020 and Nate closed its section on 7 July 2020. A long-running forum for entertainment news comments came to an end.",
   "source": "Kakao service timeline and Yonhap citing Nate, 30 June 2020."
  },
  "S09": {
   "title": "Debating “Sulli’s Law”",
   "date": "October 2019",
   "actor": "Media commentators and campaigners against online abuse",
-  "archive": "Contemporary commentary",
-  "line": "Commentators used “Sulli’s Law” for proposed legislation against abusive comments.",
-  "body": "On 25 October The Korea Times discussed the proposal and noted that its terms remained unclear. The source establishes that the name was in public use at the time. It cannot establish the legislative status of any particular bill in 2025.",
+  "archive": "Social time · Legislative advocacy",
+  "line": "",
+  "body": "In late October 2019, calls for legislation against online abuse entered public debate in South Korea. Commentators used the name “Sulli’s Law” for the emerging proposal. Reports at the time did not specify the legal provisions. The institutional response remained an open question.",
   "source": "The Korea Times, “Sulli’s Law,” 25 October 2019."
  },
  "S10": {
-  "title": "Fundraising in her name and reports of letters",
+  "title": "Fundraising in her name and a reported letter",
   "date": "Reported in September 2026",
   "actor": "China Social Welfare Foundation, Weibo charity donors and journalists",
-  "archive": "Project page and secondary reporting",
-  "line": "The campaign invites people to donate with “Sulli’s Little Peaches.” A separate article reports letters of thanks.",
-  "body": "The girls’ support project on Weibo Charity documents a joint donation page. Tai Sounds reported letters of thanks addressed to Sulli on 26 September. These two sources cannot establish that the letters came from this project.",
-  "source": "Weibo Charity, girls’ support project page, and Tai Sounds reporting on the letters."
+  "archive": "Social time · Cross-border support and reporting",
+  "line": "",
+  "body": "The girls’ support project on Weibo Charity invites people to donate with “Sulli’s Little Peaches.” Fans support girls in her name. In late September 2026 a separate report described a letter of thanks addressed to Sulli. Its connection to this project has not been established.",
+  "source": "Weibo Charity, girls’ support project page, and Tai Sounds, 26 September 2026."
  },
  "K01": {
-  "title": "Hyehwa Station protests and police investigations",
+  "title": "Hyehwa Station · Protesting illicit filming",
   "date": "May–December 2018",
   "actor": "Organisers and women protesters",
-  "archive": "Field records and interviews",
-  "line": "Participants protested gender bias in investigations of illicit filming.",
-  "body": "Beginning in May, women rallied across Seoul demanding serious investigations into the filming and sharing of images without consent. The government’s support centre for victims of digital sex crimes had opened in April, before the first rally.",
-  "source": "Human Rights Watch, My Life Is Not Your Porn, centre history and Korea Institute of Public Administration chronology."
+  "archive": "Social time · Street protests",
+  "line": "",
+  "body": "From May to December 2018, women rallied near Hyehwa Station in Seoul against gender bias in police investigations of illicit filming. They demanded serious investigations of the filming and sharing of images without consent. A government support centre had already opened in April. Months of protests revealed how far institutions still fell short.",
+  "source": "Human Rights Watch, My Life Is Not Your Porn, and Korea Institute of Public Administration chronology."
  },
  "K02": {
-  "title": "A choice on live morning television",
+  "title": "Lim Hyun-ju · A choice on live morning television",
   "date": "Aired 13 February 2020 · response on 16 February",
   "actor": "Lim Hyun-ju and MBC",
-  "archive": "Broadcast and personal post",
+  "archive": "Women’s own words · Social time",
   "line": "Of course I knew that going without a bra was a choice.",
-  "body": "MBC’s Series M documented Lim presenting a live morning show without a bra. Discussion continued beyond the programme. In a public post she described wanting to share how the day felt and responded to questions about why she spoke up.",
+  "body": "In February 2020, MBC’s Series M documented Lim presenting a live morning show without a bra. She shared how the day felt in a public post. When people questioned her motives, she explained that she wanted to discuss her experience with viewers. Other women continued to speak about bodily autonomy on their own terms.",
   "source": "Seoul Shinmun, full post, and Sports Kyunghyang interview."
  },
  "K03": {
   "title": "Short hair in solidarity with An San",
   "date": "July 2021",
-  "actor": "An San, organiser Han Ji-young and participants",
-  "archive": "Campaign hashtag and social media research",
-  "line": "Women’s short hair campaign",
-  "body": "During the Tokyo Olympics some online commenters read a political position into archer An San’s haircut. Han proposed sharing photos to support Korean women athletes. As participants posted portraits, scrutiny of one athlete opened a wider discussion of expectations about women’s hair.",
+  "actor": "An San, organiser Han Ji-young and women participants",
+  "archive": "Women’s own words · Social time",
+  "line": "Women’s short hair campaign (social media hashtag)",
+  "body": "During the Tokyo Olympics, some online commenters read a political position into archer An San’s short hair. Writer Han Ji-young invited women to post photos of their own short hair in support of women athletes. Many joined, turning scrutiny of one athlete into a collective response to expectations about women’s hair.",
   "source": "Newsis, original post, 29 July 2021, and empirical research on campaign posts."
  },
  "K04": {
   "title": "Hwasa’s performance and the police decision",
   "date": "May 2023 performance · decision reported 4 October",
   "actor": "Hwasa, complainants and Seoul Seongdong Police Station",
-  "archive": "Contemporary reporting",
-  "line": "Police decided against referring the university festival case to prosecutors.",
-  "body": "The complaint concerned Hwasa’s movements on stage. Police interviewed her and heard staff accounts before deciding against referral. The performance, decision and news report have distinct dates.",
+  "archive": "Social time · Police intervention",
+  "line": "",
+  "body": "In May 2023, a complaint about singer Hwasa’s movements at a university festival brought public scrutiny of a woman performer into police proceedings. After interviewing Hwasa and hearing staff accounts, Seoul Seongdong Police Station decided against referring the case to prosecutors.",
   "source": "Yonhap citing Seongdong Police Station, 4 October 2023."
  },
  "K05": {
-  "title": "Final criminal ruling on defamatory videos",
+  "title": "The final ruling on defamatory videos about Jang Won-young and others",
   "date": "Judgment 29 January 2026 · posted 30 January",
   "actor": "Jang Won-young and other victims, channel operator and Supreme Court of Korea",
-  "archive": "Criminal judgment",
-  "line": "In case 2025도19827 the court upheld a suspended sentence.",
-  "body": "The channel published defamatory videos about several people. The final ruling concerns the operator’s criminal liability. This case number cannot establish the damages or outcome of separate civil claims by Jang and her agency.",
-  "source": "Supreme Court of Korea, public case page and attached judgment."
+  "archive": "Social time · Judicial accountability",
+  "line": "",
+  "body": "In January 2026, the Supreme Court of Korea upheld a suspended sentence in a criminal defamation case involving videos about Jang Won-young and other artists. Years after news portals closed entertainment comments, abuse of women artists was also visible on video platforms. Accountability in an individual case could still take years.",
+  "source": "Supreme Court of Korea, public case page and judgment, 2025도19827."
  },
  "K06": {
-  "title": "Back at Hyehwa Station six years later",
+  "title": "Hyehwa Station six years later · Protesting sexual deepfakes",
   "date": "21 September 2024",
   "actor": "Coalition against misogynistic violence, students and protesters",
-  "archive": "On-site reporting and organisers’ statement",
-  "line": "Organisers recalled earlier rallies and demanded action on sexual exploitation using synthetic images.",
-  "body": "Women’s and student groups gathered near Hyehwa Station again, challenging the creation and circulation of sexual deepfakes without consent. Organisers recalled the 2018 protests and asked why the protections demanded then were still so urgent.",
+  "archive": "Social time · Continuing protests",
+  "line": "",
+  "body": "In September 2024 women’s and student groups gathered again near Hyehwa Station in Seoul to protest the creation and circulation of sexual deepfakes without consent. Organisers recalled the 2018 protests and asked why the protections demanded then remained so urgent. The technology had changed, yet the struggle continued.",
   "source": "The Korea Times, reporting and statement excerpts, 22 September 2024."
  },
  "I01": {
@@ -1015,7 +1021,7 @@ function glossary(items,translations){
 }
 titles.forEach((title,i)=>words[title]=enTitles[i])
 glossary(Object.values(labels),'Body & dress|Period care|Facing the public|A photograph|Jinri Market|News comments|Lim Hyun-ju|The donation|Dear Jinri|Peer voices|Reassessment|“Sulli’s Law”|Comments close|Short hair|Hwasa on stage|Hyehwa revisited|Final ruling|Fundraising|Hyehwa protests')
-glossary(Object.values(comparisons),'Her words and media framing|Speaking back and comment systems|Creative context|Shared theme · Independent action|Direct continuation|Two sides of one interview|Platform changes and their limits|Platform decisions and proposed laws|Thematic comparison|Thematic comparison|Resonance across time|Different forms of posthumous continuity|Women speaking publicly|Public space and where complaints are directed|Organisers recall the protests six years earlier|Appearance in sport and entertainment|Scrutiny of appearance|Public image and police procedure|Platform moderation and judicial accountability|Legislative debate and judicial accountability|Personal choice, compulsory dress and state enforcement|How later records preserve testimony|The delay between action and public attention|The delay between action and public attention|Speaking out and peer solidarity|Institutional responses and the effects of reform')
+glossary(Object.values(comparisons),'Her words and media framing|Speaking back and comment systems|Shared theme · Independent action|Direct continuation (producers and brand)|Two sides of one interview|Platform changes and their limits|Platform decisions and proposed laws|Cross-border comparison|Cross-border comparison|Resonance across time|Different forms of posthumous continuity|Women speaking publicly|News comments and street protests|Organisers recall the protests six years earlier|Shared theme · Appearance and collective solidarity|Scrutiny of appearance|Public image and police procedure|Platform moderation and judicial accountability|Legislative debate and judicial accountability|Personal choice, compulsory dress and state enforcement|How later records preserve testimony|The delay between action and public attention|The delay between action and public attention|Speaking out and peer solidarity|Institutional responses|Gendered harm across technologies|Creative context|Reading the two archives together|Conduct manuals across East Asia|Conduct manuals across East Asia|Conduct manuals across East Asia')
 glossary(Object.values(relationshipNotes),'Lim described her own experience. The available material does not attribute her decision to Sulli.|Sulli helped conceive the product. SM C&C, the Jinri Market team and Cheongdam Girl continued the work. The producers announced a donation. Delivery remains unverified.|These accounts come from one roundtable. Personal feelings and interpretations of public opinion need separate readings.|Comment closures have documented dates. “Sulli’s Law” was a name in public debate. The status of any specific bill remains unclear.|Both concern menstrual health and support. No project succession is documented.|The donation decision and the fundraising page have separate sources. No project succession is documented.')
 archive.forEach(a=>words[a.title]=englishCards[a.id].title)
 const keys=Object.keys(words).sort((a,b)=>b.length-a.length)
@@ -1173,7 +1179,7 @@ function overShell(cloud,x,y){
  return u>=left&&u<=right
 }
 stage.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch'||transition||opening||modal.open)return
+ if(e.pointerType==='touch'||transition||opening||regionRun||modal.open)return
  if(!reduced.matches)disturb(e.clientX,e.clientY,performance.now())
  pointerX=e.clientX
  pointerY=e.clientY
@@ -1782,6 +1788,7 @@ function bindWeaving(){
   const id=invitation,key=nextPair(id)
   const title=ui(labels[id])
   const message=key?(english?'Draw a thread from “'+title+'”':'从「'+title+'」牵出一根丝线'):
+   id==='S03'?(english?'Jinri Market · Creative background for S04':'《真理商店》可与 S04 对读，了解创作背景'):
    id==='S07'?(english?'Dear Jinri · Read independently':'《致真理》单独阅读，未标注连线'):
    (english?'All links woven for “'+title+'”':'「'+title+'」的关联已织入绢面')
   const controls=key?[[english?'Start linking':'开始连线',()=>locatePair(id,key)]]:[]
@@ -1821,8 +1828,9 @@ function read(ids){
  reader.innerHTML=ui(fromList?'<button onclick="extras(true)">← 返回档案</button>':'')+ids.split(' ').map(id=>{
  const a=archive.find(item=>item.id===id),q=a.quote
  const quote=a.excerpt?'<blockquote>'+a.excerpt+'</blockquote>':q?'<blockquote>'+q.text+'<br>'+q.translationKind+' · '+q.translation+(q.attribution?'<br><small>'+q.attribution+'</small>':'')+'</blockquote>':''
- const sections=id==='S10'?'<p>微公益的“女生扶持计划”页面可核实联名募捐入口。《太报》9月26日报道了写给雪莉的感谢信。两份材料不足以确认信件出自该项目。</p>':a.displaySections?a.displaySections.map(part=>'<h4>'+part.label+'</h4><p>'+part.text+'</p>').join(''):'<p>'+a.body+'</p>'
+ const sections='<p>'+a.body+'</p>'
  const note=({
+  I02:english?'Her personal timeline has stopped. In Kabul, women continue to speak for their own futures.':'她的个人时间停下了。在喀布尔，女性仍在亲自争取尚未实现的未来。',
   S05:'后续参与方 · SM C&C、《真理商店》团队、清潭少女。制作方宣布捐赠，交付情况待核。',
   S06:'受访个体自述受到鼓舞',S07:'生前录制 · 身后剪辑与上映',M03:'与 S06 同一场访谈',S10:'议题参照 · 项目页与二手报道分开阅读'
  })[id]||''
@@ -1835,7 +1843,7 @@ function read(ids){
  }
  const home=ids.split(' ')[0]
  const links=ids.includes(' ')?'<button data-single="'+home+'">返回 '+home+'</button>':compareLinks(home)
- const gap=['S05','M03'].includes(home)&&!personalView()?'<button data-gap>牵回她的时间 ↗</button>':''
+ const gap=page===4&&['S05','M03'].includes(home)&&!personalView()?'<button data-gap>牵回她的时间 ↗</button>':''
  reader.insertAdjacentHTML('beforeend',ui('<nav class="pair-links">'+links+gap+'</nav>'))
  for(const link of reader.querySelectorAll('[data-pair]')){
   link.onclick=()=>{
@@ -1927,69 +1935,76 @@ function hangSilk(ms){
  })
 }
 
-// Freeze the outgoing scene only. The next scene stays live below the advancing edge.
-let curtain=null
+// Move two viewport-sized scenes along the same track. No wipe or opacity mask.
+let curtain=null,regionRun=null
+const scene=document.querySelector('#scene')
 function endPassage(){
  if(curtain)curtain.remove()
  curtain=null
  opening=false
 }
 function captureScene(){
- const layer=document.createElement('div')
- layer.className='passage'
- layer.inert=true
- layer.setAttribute('aria-hidden','true')
- const still=document.createElement('canvas')
- still.width=canvas.width;still.height=canvas.height
- const c=still.getContext('2d')
- const w=still.width,h=still.height
- if(!gauze.hidden){
-  const size=discSize*w/innerWidth
-  c.drawImage(gauze,(w-size)/2,h-.65*size,size,size*1.3)
- }
- c.save()
- if(page===6){
-  c.beginPath();c.rect(0,0,w*(.12+.79*pulled)/.91,h);c.clip()
- }
- c.drawImage(canvas,0,0)
- c.restore()
- c.drawImage(air,0,0)
- const previous=stage.cloneNode(true)
- layer.append(still,previous)
- const ribbon=document.createElement('div')
- ribbon.className='filament'
- // Fine fibres run in the direction of travel, with their tips just ahead of the reveal.
- const lines=Array.from({length:32},(_,k)=>{
-  const d=Math.sin(k*23.3),e=Math.cos(k*13.1)
-  return '<path d="M -10 '+(55+d*16)+' C 22 '+(38+e*15)+' 66 '+(70+d*17)+' 106 '+(48+e*10)+'" stroke="'+(k%3?'#f5c68c':'#c9c4fb')+'" stroke-opacity="'+(.13+.09*d)+'" />'
+ const outgoing=scene.cloneNode(true)
+ outgoing.removeAttribute('id')
+ outgoing.className='snapshot'
+ outgoing.inert=true
+ outgoing.setAttribute('aria-hidden','true')
+ const originals=scene.querySelectorAll('canvas')
+ outgoing.querySelectorAll('canvas').forEach((copy,i)=>{
+  const source=originals[i]
+  if(!source.hidden&&source.width&&source.height)copy.getContext('2d').drawImage(source,0,0)
  })
- ribbon.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">'+lines.join('')+'</svg>'
- const cover=document.createElement('div')
- cover.className='passage-wrap'
- cover.inert=true
- cover.append(layer,ribbon)
- return {cover,layer,ribbon}
+ return outgoing
 }
-function extendRight({cover,layer,ribbon}){
+function slideLeft(outgoing){
  opening=true
- curtain=cover
- document.body.append(cover)
- const duration=1000,easing='cubic-bezier(.48,.04,.23,1)'
- const motion={duration,easing,fill:'both'}
- layer.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}],motion)
- ribbon.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],motion)
- ribbon.animate([{opacity:0},{opacity:.85,offset:.32},{opacity:.64,offset:.6},{opacity:0}],{duration})
- document.querySelector('footer').animate([{opacity:0,transform:'translateX(-16px)'},{opacity:1,transform:'translateX(0)'}],{duration:560,delay:340,fill:'backwards'})
- function reveal(now){
-  if(curtain!==cover)return
-  if(now-start<duration)requestAnimationFrame(reveal)
-  else endPassage()
+ const strip=document.createElement('div')
+ strip.className='scene-track'
+ strip.append(outgoing)
+ document.body.append(strip)
+ const timing={duration:1080,easing:'cubic-bezier(.56,.05,.18,1)',fill:'both'}
+ const moves=[strip.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(-100%,0,0)'}],timing),
+  scene.animate([{transform:'translate3d(100%,0,0)'},{transform:'translate3d(0,0,0)'}],timing)]
+ const trip=curtain={remove(){strip.remove();for(const move of moves)move.cancel()}}
+ moves[1].onfinish=()=>{if(curtain===trip)endPassage()}
+}
+function stopRegion(){
+ if(!regionRun)return
+ const run=regionRun
+ regionRun=null
+ for(const a of run.animations)a.cancel()
+ stage.classList.remove('exchanging')
+}
+function changeRegion(next){
+ if(page!==1||opening)return
+ stopRegion()
+ if(next===region)return
+ if(reduced.matches){region=next;go(1);return}
+ hoverIndex=-1
+ function travel(up){
+  stage.classList.add('exchanging')
+  const parts=[canvas,air,...stage.querySelectorAll('.label')]
+  const high={translate:'0 -88vh'},rest={translate:'0 0'}
+  const frames=up?[rest,{translate:'0 1.3vh',offset:.15},high]:[high,{translate:'0 1.7vh',offset:.8},rest]
+  const run=regionRun={animations:parts.map(part=>part.animate(frames,{
+    duration:up?465:700,easing:up?'cubic-bezier(.5,.02,.9,.5)':'cubic-bezier(.2,.68,.25,1)',fill:'both'
+  }))}
+  run.animations[0].onfinish=()=>{
+   if(run!==regionRun)return
+   stopRegion()
+   if(up){
+    region=next
+    go(1)
+    travel(false)
+    stage.querySelector('section .active').focus({preventScroll:true})
+   }
+  }
  }
- const start=performance.now()
- requestAnimationFrame(reveal)
+ travel(true)
 }
 
 function go(i,translating=false,unfold=false){
+ stopRegion()
  endPassage()
  const outgoing=!translating&&!reduced.matches&&(i!==page||unfold)?captureScene():null
  readingId=null
@@ -2022,7 +2037,7 @@ function go(i,translating=false,unfold=false){
  const action=(label,ids,x,y)=>'<button class="label" style="left:'+100*x+'%;top:'+100*y+'%" onclick="read(\''+ids+'\')">'+label+'</button>'
  const group=(labels,ids)=>nodes.map(([x,y,h],k)=>action(labels[k],ids[k],x,y+h*.52+.048)).join('')
  let content='<section><h1>'+titles[i]+'</h1>'
- if(i===1)content+=['中国','朝鲜王朝','日本'].map((r,k)=>'<button class="'+(region===k?'active':'')+'" onclick="region='+k+';go(1)">'+r+'</button>').join('')
+ if(i===1)content+=['中国','朝鲜王朝','日本'].map((r,k)=>'<button class="'+(region===k?'active':'')+'" onclick="changeRegion('+k+')">'+r+'</button>').join('')
  content+='</section>'
  if(i===0)content='<div class="hero"><h1>身后未来</h1><i>' + (english?'身　后　未　来':'The Future After Death') + '</i><button onclick="go(1)">进入时间之间　→</button></div>'
  if(i===1)content+=group(pair.split(' ').slice(0,2).map(id=>archive.find(a=>a.id===id).title),[pair.slice(0,3),pair.slice(4)])+action('并读',pair,.5,.57)
@@ -2070,7 +2085,7 @@ function go(i,translating=false,unfold=false){
  loose=null
  if(i===4&&!personalView())bindWeaving()
  else paint()
- if(outgoing)extendRight(outgoing)
+ if(outgoing)slideLeft(outgoing)
 }
 const air=document.createElement('canvas')
 canvas.after(air)
@@ -2263,6 +2278,58 @@ function cocoon(x,y,r,tilt,cool,lit,ctx,particles){
  }
  ctx.restore()
 }
+// Warped, irregular cells form a continuous openwork veil around the hanging cocoons.
+function coverSilk(c,w,h){
+ const mobile=w<=700
+ const previous=seed
+ seed=7216
+ c.save()
+ const left=w*(mobile?.025:.414),top=mobile?h*.38:-h*.09
+ const width=w-left,height=h-top
+ c.translate(left,top)
+ const tint=c.createLinearGradient(0,0,width,0)
+ tint.addColorStop(0,'#dbd0ec00')
+ tint.addColorStop(.18,'#c5bacc83')
+ tint.addColorStop(.65,'#eaded7')
+ tint.addColorStop(1,'#bdc5eaab')
+ c.strokeStyle=tint
+ c.globalCompositeOperation='lighter'
+ const rows=7,cols=5
+ const points=Array.from({length:rows+1},(_,j)=>Array.from({length:cols+1},(_,i)=>{
+  const u=(i-.45+random()*.47)/4.28,v=(j-.65+random()*.48)/5.94
+  return [width*(u+.075*Math.sin(v*8+u*4)),height*(v+.063*Math.cos(u*7-v*6))]
+ }))
+ const mix=(a,b,s)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s]
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+  const corners=[points[j][i],points[j][i+1],points[j+1][i+1],points[j+1][i]]
+  const centre=mix(mix(corners[0],corners[2],.5),mix(corners[1],corners[3],.5),.5)
+  const open=.43+random()*.48
+  const edge=Array.from({length:24},(_,n)=>{
+   const k=Math.floor(n/6)
+   const a=mix(corners[k],corners[(k+1)%4],n%6/6)
+   return mix(a,centre,.21*(1-Math.sin(Math.PI*(n%6)/6)))
+  })
+  let last=edge
+  for(let l=0;l<18;l++){
+   const layer=edge.map((p,n)=>{
+    const s=open+(1-open)*(1-l/17)+noise()*.13
+    return mix(centre,mix(p,edge[(n+1)%24],noise()*.93),s)
+   })
+   c.beginPath()
+   for(let n=0;n<24;n++){
+    c.moveTo(...layer[n]);c.lineTo(...layer[(n+1)%24])
+    if(random()<.5)c.lineTo(...last[n])
+   }
+   c.globalAlpha=.055+random()*.14
+   c.lineWidth=.32+random()*.43
+   c.stroke()
+   last=layer
+  }
+ }
+ c.restore()
+ seed=previous
+}
+
 function paint(){
  updateCloth()
  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2)
@@ -2280,6 +2347,7 @@ function paint(){
  function silk(start,end,y,drop,count){
   beam(ctx,start*w,y*h,end*w,y*h,drop*h*.75,count*h*.002)
  }
+ if(page===0)coverSilk(ctx,w,h)
  if(page===1)silk(.24,.76,.51,.18,22)
  if(page===2)silk(.3,1.25,.55,.25,118)
  const split=page===4&&!personalView()
@@ -2294,7 +2362,7 @@ function paint(){
  }
  if(page===5){silk(-.1,.43,.46,.03,20);silk(endpoint,1.1,.49,-.03,18)}
  for(const [index,[x,y,size]] of nodes.entries()){
-  seed=1234+(split?lanes.flat().indexOf(currentIds()[index]):index)*373
+  seed=1234+(page===1?region*1129:0)+(split?lanes.flat().indexOf(currentIds()[index]):index)*373
   const r=Math.min(h*size*.5,w*(page===0?.25:split?.114:.17))
   const tilt=(x-.5)*.88
   const cool=split?index>=3:page===1&&index===0
@@ -2386,5 +2454,5 @@ languageChrome()
 go(0)
 requestAnimationFrame(tick)
 modal.addEventListener('close',()=>{if(!modal.open){fromList=false;finishReading()}})
-onresize=()=>{endPassage();transition=null;stage.classList.remove("turning");if(page===6)go(6,true);else if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
+onresize=()=>{stopRegion();endPassage();transition=null;stage.classList.remove("turning");if(page===6)go(6,true);else if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
 </script></html>
