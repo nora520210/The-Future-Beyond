@@ -2,7 +2,7 @@
 
 五章 React + Vite + TypeScript 单页网页原型。从关于女性的历史书写出发，进入崔雪莉留下的个人表达，并通过社会时间线与当代行动档案回看后来的回应。
 
-**在线体验** [在 GitHub Pages 打开《身后未来》](https://nora520210.github.io/The-Future-Beyond/)
+**在线体验** [在 GitHub Pages 打开《身后未来》](https://nora520210.github.io/The-Future-Beyond/?v=8d7e33e)
 
 ## 使用方法
 
