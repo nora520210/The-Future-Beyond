@@ -1159,6 +1159,7 @@ function openSocialTime(oldNodes,oldSprites){
  const ids=currentIds()
  const width=innerWidth,height=innerHeight
  const duration=1450
+ revealTimer=setTimeout(()=>{if(opening&&token===revealGeneration)settleMotion()},duration+300)
  gauze.animate([{opacity:0},{opacity:.86}],{duration})
  stage.classList.add('turning')
  for(const part of stage.querySelectorAll('.wing,.axis,.turn,.trail')){
@@ -1166,6 +1167,9 @@ function openSocialTime(oldNodes,oldSprites){
  }
  function reveal(now){
   if(!opening||token!==revealGeneration)return
+  try{drawReveal(now)}catch(error){recoverMotion(error)}
+ }
+ function drawReveal(now){
   const t=Math.min(1,(now-start)/duration)
   const ease=u=>u*u*(3-2*u)
   const left=ease(Math.min(1,t*1.45))
@@ -1194,6 +1198,7 @@ function openSocialTime(oldNodes,oldSprites){
   moving.restore()
   if(t<1)requestAnimationFrame(reveal)
   else{
+   clearTimeout(revealTimer)
    opening=false
    stage.classList.remove('turning')
    animateDust(now)
@@ -1435,6 +1440,7 @@ function weavePaper(){
  }
  seed=previous
  modal.style.setProperty('--weave','url('+textile.toDataURL()+')')
+ textile.width=0
 }
 function movingLanes(now){
  const {side,dir,old,start,oldSprites}=transition
@@ -1490,6 +1496,7 @@ function movingLanes(now){
   }
  }
  if(t===1){
+  clearTimeout(lanesTimer)
   transition=null
   stage.classList.remove('turning')
   paint()
@@ -1513,7 +1520,9 @@ function turn(side,dir){
   transition={side,dir,old,oldSprites,start:performance.now(),buttons:stage.querySelectorAll('.bud')}
   stage.classList.add('turning')
   moving.clearRect(0,0,innerWidth,innerHeight)
-  movingLanes(transition.start)
+  clearTimeout(lanesTimer)
+  lanesTimer=setTimeout(settleMotion,850)
+  try{movingLanes(transition.start)}catch(error){recoverMotion(error)}
  }
 }
 let lastTurn=0
@@ -1541,6 +1550,7 @@ stage.addEventListener('pointerdown',e=>{
  }
  swipe=[e.clientX,e.clientY]
 })
+stage.addEventListener('pointercancel',()=>{swipe=null})
 stage.addEventListener('pointerup',e=>{
  if(!swipe)return
  const dx=swipe[0]-e.clientX,dy=swipe[1]-e.clientY
@@ -1767,7 +1777,9 @@ function locatePair(id,key){
   transition={directions,old,oldSprites,start:performance.now(),buttons:stage.querySelectorAll('.bud')}
   stage.classList.add('turning')
   moving.clearRect(0,0,innerWidth,innerHeight)
-  movingLanes(transition.start)
+  clearTimeout(lanesTimer)
+  lanesTimer=setTimeout(settleMotion,850)
+  try{movingLanes(transition.start)}catch(error){recoverMotion(error)}
  }
 }
 let loose=null
@@ -1859,7 +1871,7 @@ function bindWeaving(){
    if(!loose&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
    if(!loose){invitation=null;hint.classList.remove('invite');hint.textContent=ui(suggest(ids[k]))}
    loose=[k,e.clientX,e.clientY]
-   animateDust(performance.now())
+   if(reduced.matches)animateDust(performance.now())
   }
   button.onpointerup=e=>{
    if(!drag||drag.id!==e.pointerId)return
@@ -1881,7 +1893,7 @@ function bindWeaving(){
    if(target)join(ids[k],ids[buds.indexOf(target)])
    else start(ids[k])
   }
-  button.onlostpointercapture=()=>{if(drag){drag=null;reset()}}
+  button.onpointercancel=button.onlostpointercapture=()=>{if(drag){drag=null;reset()}}
  })
  if(invitation){
   const id=invitation,key=nextPair(id)
@@ -2022,7 +2034,7 @@ function bindSilk(){
   if(Math.abs(dx)>4)moved=true
   if(dx>0)pullSilk(base.start+dx/(innerWidth*.79))
  }
- edge.onlostpointercapture=()=>{base=null}
+ edge.onpointercancel=edge.onlostpointercapture=()=>{base=null}
  edge.onpointerup=()=>{base=null}
  function advance(){if(unfurled<4)pullSilk(thresholds[unfurled])}
  edge.onclick=e=>{if(!e.detail||!moved)advance()}
@@ -2043,16 +2055,20 @@ function hangSilk(ms){
 }
 
 // Share the outgoing snapshot and cleanup across entrance and chapter transitions.
-let curtain=null,regionRun=null
+let curtain=null,regionRun=null,revealTimer,lanesTimer
 const scene=document.querySelector('#scene')
 function endPassage(){
  revealGeneration++
- if(curtain)curtain.remove()
+ clearTimeout(revealTimer)
+ const previous=curtain
  curtain=null
  opening=false
+ previous?.remove()
 }
 function captureScene(){
- const outgoing=scene.cloneNode(true)
+ let outgoing
+ try{
+ outgoing=scene.cloneNode(true)
  outgoing.removeAttribute('id')
  outgoing.className='snapshot'
  outgoing.inert=true
@@ -2060,9 +2076,27 @@ function captureScene(){
  const originals=scene.querySelectorAll('canvas')
  outgoing.querySelectorAll('canvas').forEach((copy,i)=>{
   const source=originals[i]
-  if(!source.hidden&&source.width&&source.height)copy.getContext('2d').drawImage(source,0,0)
+  if(source.hidden||!source.width||!source.height){copy.width=0;return}
+  copy.getContext('2d').drawImage(source,0,0)
  })
  return outgoing
+ }catch(error){
+  releaseSnapshot(outgoing)
+  console.warn('Skipping unavailable scene snapshot',error)
+  return null
+ }
+}
+function releaseSnapshot(copy){
+ if(!copy)return
+ copy.remove()
+ copy.querySelectorAll('canvas').forEach(layer=>{layer.width=0})
+}
+function cancelMoves(run){
+ clearTimeout(run.timer)
+ for(const a of run.animations){
+  a.onfinish=a.oncancel=null
+  a.cancel()
+ }
 }
 function transitionChapter(outgoing,backward,entrance){
  opening=true
@@ -2073,19 +2107,27 @@ function transitionChapter(outgoing,backward,entrance){
  const timing={duration:1080,easing:'cubic-bezier(.56,.05,.18,1)',fill:'both'}
  const shift=backward?100:-100
  const pose=x=>({transform:'translate3d('+x+'%,0,0)'})
- const moves=entrance?[
-  strip.animate([{opacity:1},{opacity:0}],{duration:620,easing:'ease-in-out',fill:'both'}),
-  scene.animate([{opacity:0},{opacity:1}],{delay:520,duration:780,easing:'ease-in-out',fill:'both'})
- ]:[strip.animate([pose(0),pose(shift)],timing),
-  scene.animate([pose(-shift),pose(0)],timing)]
- const trip=curtain={remove(){strip.remove();for(const move of moves)move.cancel()}}
- moves[1].onfinish=()=>{if(curtain===trip)endPassage()}
+ const trip=curtain={animations:[],remove(){
+  strip.remove()
+  cancelMoves(trip)
+  releaseSnapshot(outgoing)
+ }}
+ const finish=()=>{if(curtain===trip)endPassage()}
+ trip.timer=setTimeout(finish,entrance?1550:1330)
+ try{
+  trip.animations.push(strip.animate(entrance?[{opacity:1},{opacity:0}]:[pose(0),pose(shift)],
+   entrance?{duration:620,easing:'ease-in-out',fill:'both'}:timing))
+  trip.animations.push(scene.animate(entrance?[{opacity:0},{opacity:1}]:[pose(-shift),pose(0)],
+   entrance?{delay:520,duration:780,easing:'ease-in-out',fill:'both'}:timing))
+  for(const a of trip.animations)a.oncancel=finish
+  trip.animations[1].onfinish=finish
+ }catch(error){finish();console.warn('Skipping chapter animation',error)}
 }
 function stopRegion(){
  if(!regionRun)return
  const run=regionRun
  regionRun=null
- for(const a of run.animations)a.cancel()
+ cancelMoves(run)
  stage.classList.remove('exchanging')
 }
 function changeRegion(next){
@@ -2099,19 +2141,27 @@ function changeRegion(next){
   const parts=[canvas,air,...stage.querySelectorAll('.label')]
   const high={translate:'0 -88vh'},rest={translate:'0 0'}
   const frames=up?[rest,{translate:'0 1.3vh',offset:.15},high]:[high,{translate:'0 1.7vh',offset:.8},rest]
-  const run=regionRun={animations:parts.map(part=>part.animate(frames,{
-    duration:up?465:700,easing:up?'cubic-bezier(.5,.02,.9,.5)':'cubic-bezier(.2,.68,.25,1)',fill:'both'
-  }))}
-  run.animations[0].onfinish=()=>{
+  const run=regionRun={animations:[]}
+  const finish=()=>{
    if(run!==regionRun)return
    stopRegion()
    if(up){
     region=next
     go(1)
     travel(false)
-    stage.querySelector('section .active').focus({preventScroll:true})
+    stage.querySelector('section .active')?.focus({preventScroll:true})
    }
   }
+  const duration=up?465:700
+  run.timer=setTimeout(finish,duration+250)
+  try{
+   for(const part of parts){
+    const a=part.animate(frames,{duration,easing:up?'cubic-bezier(.5,.02,.9,.5)':'cubic-bezier(.2,.68,.25,1)',fill:'both'})
+    run.animations.push(a)
+    a.oncancel=finish
+   }
+   run.animations[0].onfinish=finish
+  }catch(error){finish();console.warn('Skipping region animation',error)}
  }
  travel(true)
 }
@@ -2175,6 +2225,7 @@ function go(i,translating=false,unfold=false){
  const oldNodes=gather?nodes:null,oldSprites=gather?sprites.slice():null
  const outgoing=!gather&&!translating&&!reduced.matches&&i!==page?captureScene():null
  readingId=null
+ clearTimeout(lanesTimer)
  transition=null
  hoverIndex=-1
  stage.classList.remove('turning')
@@ -2241,7 +2292,9 @@ function go(i,translating=false,unfold=false){
  loose=null
  if(i===4&&!personalView())bindWeaving()
  else paint()
- if(gather)openSocialTime(oldNodes,oldSprites)
+ if(gather){
+  try{openSocialTime(oldNodes,oldSprites)}catch(error){recoverMotion(error)}
+ }
  else if(outgoing)transitionChapter(outgoing,backward,entrance)
 }
 const air=document.createElement('canvas')
@@ -2596,13 +2649,24 @@ function coverSilk(c,w,h){
  c.restore()
  seed=previous
 }
+// Budget for multiple live canvas layers plus the outgoing scene.
+function renderScale(){
+ return Math.min(devicePixelRatio,2,Math.sqrt(2800000/Math.max(1,innerWidth*innerHeight)))
+}
+let pausedDust=false
 function paint(){
+ pausedDust=false
  updateCloth()
- const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2)
+ const w=innerWidth,h=innerHeight,d=renderScale()
  for(const layer of [canvas,air]){
-  layer.width=w*d
-  layer.height=h*d
-  layer.getContext('2d').scale(d,d)
+  const width=Math.ceil(w*d),height=Math.ceil(h*d)
+  if(layer.width!==width)layer.width=width
+  if(layer.height!==height)layer.height=height
+  const brush=layer.getContext('2d')
+  brush.setTransform(d,0,0,d,0,0)
+  brush.globalCompositeOperation='source-over'
+  brush.globalAlpha=1
+  brush.clearRect(0,0,w,h)
  }
  wake.length=0
  const targets=stage.querySelectorAll(".bud,.archive-hit")
@@ -2664,7 +2728,7 @@ function paint(){
  animateDust(performance.now())
 }
 function animateDust(ms){
- if(warpDirty)paintWarp(innerWidth,innerHeight,Math.min(devicePixelRatio,2),true)
+ if(warpDirty)paintWarp(innerWidth,innerHeight,renderScale(),true)
  moving.clearRect(0,0,innerWidth,innerHeight)
  const t=reduced.matches?0:ms/1000
  moving.globalCompositeOperation='lighter'
@@ -2699,19 +2763,64 @@ function animateDust(ms){
   beam(moving,x*innerWidth,y*innerHeight,u,v,innerHeight*.048,innerHeight*.055,true)
  }
 }
+// Leave the destination interactive even if an animation frame was lost.
+function settleMotion(){
+ clearTimeout(revealTimer)
+ clearTimeout(lanesTimer)
+ opening=false
+ transition=null
+ stage.classList.remove('turning')
+ for(const button of stage.querySelectorAll('.bud')){
+  button.style.translate=''
+  button.style.opacity=''
+ }
+ paint()
+}
+function recoverMotion(error){
+ console.warn('Interrupted animation',error)
+ if(opening||transition){
+  try{settleMotion();return}catch(failure){console.warn('Canvas redraw failed',failure)}
+ }
+ pausedDust=true
+}
 let lastFrame=0
 function tick(time){
- if(opening){requestAnimationFrame(tick);return}
- if(transition)movingLanes(time)
- else if(!reduced.matches&&!modal.open&&(warpDirty||time-lastFrame>32)){
-  animateDust(time)
-  lastFrame=time
- }
  requestAnimationFrame(tick)
+ if(opening||document.hidden)return
+ try{
+  if(transition)movingLanes(time)
+  else if(!pausedDust&&!reduced.matches&&!modal.open&&(warpDirty||time-lastFrame>32)){
+   animateDust(time)
+   lastFrame=time
+  }
+ }catch(error){recoverMotion(error)}
 }
+document.addEventListener?.('visibilitychange',()=>{
+ if(!document.hidden)return
+ swipe=loose=null
+ stopRegion()
+ if(curtain)endPassage()
+ else if(opening||transition)settleMotion()
+})
 languageChrome()
 go(0)
 requestAnimationFrame(tick)
 modal.addEventListener('close',()=>{if(!modal.open){fromList=false;finishReading()}})
-onresize=()=>{stopRegion();endPassage();transition=null;stage.classList.remove("turning");if(page===6)go(6,true);else if(page===3||page===4){if(!modal.open)go(page);else paint()}else paint()}
+let resizing=false
+onresize=()=>{
+ if(resizing)return
+ resizing=true
+ requestAnimationFrame(()=>{
+  resizing=false
+  if(!innerWidth||!innerHeight)return
+  stopRegion()
+  endPassage()
+  clearTimeout(lanesTimer)
+  transition=null
+  stage.classList.remove('turning')
+  if(page===6)go(6,true)
+  else if((page===3||page===4)&&!modal.open)go(page)
+  else paint()
+ })
+}
 </script></html>
