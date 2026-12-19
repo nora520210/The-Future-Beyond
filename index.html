@@ -69,11 +69,19 @@ main.sliding{touch-action:none}
  .trail{top:84%;line-height:1.3}
 }
 
-dialog.fabric{background:#100f18 var(--weave) center/100% 100% no-repeat;border:0;box-shadow:0 0 70px #0009;padding:clamp(25px,6vw,88px);text-shadow:0 1px 4px #06050b}
+dialog.fabric{border:0;box-shadow:0 0 70px #0009;padding:clamp(25px,6vw,88px);text-shadow:0 1px 4px #06050b}
 dialog.fabric article{margin:1.5em 0;line-height:2}
 dialog.fabric #close{background:#100f18cc;z-index:1}
 dialog.fabric small{color:#e0c9a9}
 .turning .bud{pointer-events:none}
+
+dialog.fabric{background:radial-gradient(ellipse 70% 63% at center,#0c0b14fa 10%,#100f18db 63%,#110e1933 100%),var(--weave) center/100% 100% no-repeat,#100f18}
+dialog.fabric article{background:#100d1852;box-shadow:0 0 35px 24px #100d1852}
+.bud span{text-shadow:0 0 4px #070710,0 0 9px #070710,0 1px 4px #070710}
+.bud.suggest span{color:#ffdfae;text-decoration:underline;text-underline-offset:5px}
+.bud.suggest::before{content:"";position:absolute;inset:-5% 12%;border:1px dashed #ffdd9680;border-radius:50%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.bud.suggest::before{animation:glint 1.4s ease-in-out infinite alternate}}
+@keyframes glint{from{opacity:.4;scale:.92}to{opacity:1;scale:1.06}}
 </style>
 <canvas></canvas><header><button onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button onclick="menu()">目录</button></header><main></main><footer></footer>
 <dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><div id="reader"></div></dialog>
@@ -358,54 +366,124 @@ stage.addEventListener('pointermove',e=>{
  hoverIndex=[...stage.querySelectorAll('.bud,.archive-hit')].indexOf(e.target.closest('.bud,.archive-hit'))
 })
 stage.addEventListener('pointerleave',()=>hoverIndex=-1)
-function spreadParticles(){
+function spreadParticles(t){
+ moving.save()
  for(const [index,cloud] of clouds.entries()){
-  const active=hoverIndex===index&&!loose&&!modal.open
-  cloud.amount+=(Number(active)-cloud.amount)*(active?.17:.105)
-  if(cloud.amount<.003)continue
-  const {x,y,r,amount}=cloud
-  const cx=x*.65+pointerX*.35,cy=y*.65+pointerY*.35
-  moving.save()
+  const active=!reduced.matches&&hoverIndex===index&&!loose&&!modal.open
+  cloud.amount+=(Number(active)-cloud.amount)*(active?.13:.115)
+  if(cloud.amount<.002)cloud.amount=0
+  if(cloud.amount>.998)cloud.amount=1
+  const {x,y,r,amount,particles}=cloud
+  const sprite=sprites[index]
   moving.globalCompositeOperation='source-over'
-  const shadow=moving.createRadialGradient(cx,cy,0,cx,cy,r)
-  shadow.addColorStop(0,'#09090ede')
-  shadow.addColorStop(1,'#09090e00')
-  moving.globalAlpha=amount
-  moving.fillStyle=shadow
-  moving.fillRect(cx-r,cy-r,r*2,r*2)
+  moving.globalAlpha=Math.max(0,1-amount*1.6)
+  if(moving.globalAlpha>0)moving.drawImage(sprite.image,x-sprite.center,0,sprite.width,sprite.height)
+  if(!amount)continue
   moving.globalCompositeOperation='lighter'
-  for(const p of cloud.points){
-   const dx=p.x-cx,dy=p.y-cy
-   const distance=Math.max(1,Math.hypot(dx,dy))
-   const push=amount*r*(.12+p.phase*.19)*Math.max(.08,1-distance/(1.65*r))
-   moving.fillStyle=p.color
-   moving.globalAlpha=amount*(.32+p.phase*.09)
-   moving.fillRect(p.x+push*dx/distance,p.y+push*dy/distance,p.size,p.size)
+  const wind=Math.max(-.3,Math.min(.3,(x-pointerX)/r))
+  const lift=Math.max(-.25,Math.min(.25,(y-pointerY)/r))
+  const shimmer=Math.sin(t*1.5)
+  for(let strand=0;strand<36;strand++){
+   const a=strand*tau/36
+   const length=r*(1.15+.68*Math.sin(13*a)**2+.1*Math.sin(t+a))
+   const dx=length*(Math.cos(a)+wind)
+   const dy=length*(Math.sin(a)*.75+lift)
+   const bend=.29*Math.sin(5*a+t*.65)
+   moving.beginPath()
+   moving.moveTo(x+r*.18*Math.cos(a),y+r*.26*Math.sin(a))
+   moving.bezierCurveTo(x+dx*.28-dy*bend,y+dy*.28+dx*bend,x+dx*.65+dy*bend,y+dy*.65-dx*bend,x+dx*amount,y+dy*amount)
+   moving.strokeStyle=strand%3?cloud.color:blue
+   moving.globalAlpha=amount*(.22+.17*Math.sin(3*a+t))
+   moving.lineWidth=.55
+   moving.stroke()
   }
-  moving.restore()
+  const distance=amount*r
+  for(const group of particles){
+   moving.fillStyle=group.color
+   moving.globalAlpha=amount*group.alpha
+   const data=group.data
+   for(let i=0;i<data.length;i+=5){
+    const dx=data[i+2],dy=data[i+3]
+    const curl=.24*shimmer*data[i+4]
+    const px=x+data[i]+distance*(dx-dy*curl+wind)
+    const py=y+data[i+1]+distance*(dy+dx*curl+lift)
+    moving.fillRect(px,py,data[i+4],data[i+4])
+   }
+  }
  }
+ moving.restore()
+}
+function fringe(brush,x,y,r,tilt,tone){
+ const previous=seed
+ const root=x-Math.sin(tilt)*r*.88
+ brush.save()
+ brush.globalCompositeOperation='lighter'
+ for(let i=0;i<46;i++){
+  const shift=noise()*r*.55,end=y+r*(1.28+random()*1.42)
+  const fade=brush.createLinearGradient(0,y+r*.72,0,end)
+  const shade=i%3?tone:blue
+  fade.addColorStop(0,shade+'00')
+  fade.addColorStop(.14,shade+'aa')
+  fade.addColorStop(1,shade+'00')
+  brush.strokeStyle=fade
+  brush.lineWidth=.35+random()*.5
+  brush.globalAlpha=.2+random()*.45
+  brush.beginPath()
+  brush.moveTo(root+shift*.5,y+r*.74)
+  brush.bezierCurveTo(root-shift*.22,y+r*1.26,root+shift*.34,end-r*.48,root+shift,end)
+  brush.stroke()
+ }
+ brush.restore()
+ seed=previous
 }
 function weavePaper(){
  const textile=document.createElement('canvas')
- textile.width=1400
+ textile.width=1500
  textile.height=1100
  const c=textile.getContext('2d')
  const previous=seed
  seed=703
  c.globalCompositeOperation='lighter'
- for(let row=0;row<490;row++){
-  const v=row/490
-  c.fillStyle=row%3?'#acbaff':'#ffb97e'
-  for(let col=0;col<650;col++){
-   const u=col/650
-   const wave=Math.sin(8*u+3*v)
-   const x=u*1440-20+16*Math.cos(10*v+u*4)
-   const y=v*1460-180+105*wave+54*Math.sin(13*u-6*v)
-   const edge=Math.max(Math.abs(x/700-1),Math.abs(y/550-1))
-   const opacity=.05+.89*Math.pow(Math.min(1,edge),6)
-   c.globalAlpha=opacity*(.25+random()*.7)
-   const size=.6+random()*1.25
-   c.fillRect(x+noise()*.55,y+noise()*.55,size,size)
+ function silkPoint(u,v){
+  return [u*1660-80+56*Math.sin(v*9+u*3),
+          v*1520-210+127*Math.sin(u*7+v*4)+52*Math.cos(u*14-v*6)]
+ }
+ function threads(count,steps,cross){
+  for(let i=0;i<count;i++){
+   const fraction=(i+noise()*.3)/count
+   const color=cross?'#b1bafa':'#ffc289'
+   c.strokeStyle=color
+   c.fillStyle=color
+   c.lineWidth=.4+random()*.9
+   c.beginPath()
+   for(let j=0;j<=steps;j++){
+    const [x,y]=cross?silkPoint(fraction,j/steps):silkPoint(j/steps,fraction)
+    c.lineTo(x,y)
+    if(random()<.45){
+     c.globalAlpha=.22+random()*.62
+     c.fillRect(x+noise()*2,y+noise()*2,1.4,1.4)
+    }
+   }
+   c.globalAlpha=.15+random()*.43
+   c.stroke()
+  }
+ }
+ threads(480,260,false)
+ threads(415,210,true)
+ // Fold the loose selvages inward along the top and bottom of the reading surface.
+ for(const edge of [0,1]){
+  for(let i=0;i<125;i++){
+   const f=i/125
+   c.beginPath()
+   for(let j=0;j<=240;j++){
+    const u=j/240
+    const fold=28+62*f+45*Math.sin(u*8+f*1.9)+22*Math.cos(15*u+f)
+    c.lineTo(1500*u,edge?1100-fold:fold)
+   }
+   c.strokeStyle=i%3?'#f0b583':'#b5b9ff'
+   c.globalAlpha=.13+random()*.32
+   c.lineWidth=.4+random()*.8
+   c.stroke()
   }
  }
  seed=previous
@@ -558,9 +636,11 @@ function bindWeaving(){
  hint.setAttribute('aria-live','polite')
  let drag=null
  function show(message,controls=[]){
+  if(typeof selected!=='string')buds.forEach(b=>b.classList.remove('suggest'))
   hint.textContent=message
   for(const [label,action] of controls){
    const button=document.createElement('button')
+   if(label==="并读")button.dataset.linked="true"
    button.textContent=label
    button.onclick=action
    hint.append(button)
@@ -569,18 +649,28 @@ function bindWeaving(){
   paint()
  }
 
+ function suggest(id){
+  const candidates=Object.keys(relations).map(key=>key.split('-')).filter(pair=>pair.includes(id)).map(pair=>pair.find(other=>other!==id))
+  buds.forEach((button,k)=>button.classList.toggle('suggest',candidates.includes(ids[k])))
+  if(!candidates.length)return '这枚茧可单独阅读，换一枚试试'
+  if(candidates.some(other=>ids.includes(other)))return '将丝线牵到另一侧有光圈的茧'
+  const side=lanes[0].includes(id)?1:0
+  const pos=lanes[side].indexOf(candidates[0])
+  return '在'+(side?'右':'左')+'侧按 '+(pos<offset[side]?'←':'→')+' 寻找「'+labels[candidates[0]]+'」'
+ }
  function reset(){
   selected=-1
   loose=null
-  show('点击茧阅读 · 滚动换茧 · 拖动连线',[['点选连线',pick]])
+  show('点击阅读 · 滚动换茧 · 拖向另一侧的光圈',[['点选连线',pick]])
  }
  function pick(){
   selected=-2
   show('请选择第一枚茧',[['取消',reset]])
  }
- function start(id,message='请选择另一侧的一枚茧'){
+ function start(id,message=''){
   selected=id
-  show(message,[['阅读档案',()=>read(id)],['取消',reset]])
+  const clue=suggest(id)
+  show(message?('未找到关联 · '+clue):clue,[['阅读档案',()=>read(id)],['取消',reset]])
  }
  function join(a,b){
   loose=null
@@ -606,6 +696,18 @@ function bindWeaving(){
    if(e.detail!==0)return
    activate(k)
   }
+  button.onpointerenter=()=>{
+   if(page===4&&!drag&&selected===-1&&!hint.querySelector('[data-linked]')){
+    const clue=suggest(ids[k])
+    hint.firstChild.textContent=clue
+   }
+  }
+  button.onpointerleave=()=>{
+   if(!drag&&selected===-1&&!hint.querySelector('[data-linked]')){
+    buds.forEach(b=>b.classList.remove('suggest'))
+    hint.firstChild.textContent='点击阅读 · 滚动换茧 · 拖向另一侧的光圈'
+   }
+  }
   button.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0)return
    button.setPointerCapture(e.pointerId)
@@ -614,13 +716,21 @@ function bindWeaving(){
   button.onpointermove=e=>{
    if(!drag||drag.id!==e.pointerId)return
    if(!loose&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
+   if(!loose)hint.textContent=suggest(ids[k])
    loose=[k,e.clientX,e.clientY]
    animateDust(performance.now())
   }
   button.onpointerup=e=>{
    if(!drag||drag.id!==e.pointerId)return
    drag=null
-   if(!loose){activate(k);return}
+   if(!loose){
+    if(selected===-1){
+     buds.forEach(b=>b.classList.remove('suggest'))
+     if(!hint.querySelector('[data-linked]'))hint.firstChild.textContent='点击阅读 · 滚动换茧 · 拖向另一侧的光圈'
+    }
+    activate(k)
+    return
+   }
    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.bud')
    loose=null
    if(target)join(ids[k],ids[buds.indexOf(target)])
@@ -792,8 +902,9 @@ function beam(c,x,y,u,v,bend,width,live=false){
  }
  c.restore()
 }
-function cocoon(x,y,r,tilt,cool,lit,ctx){
+function cocoon(x,y,r,tilt,cool,lit,ctx,particles){
  const tone=cool?'#bac2ff':'#ffb36b'
+ if(particles&&(page===3||page===4))fringe(ctx,x,y,r,tilt,tone)
  const neck=x+Math.sin(tilt)*r*.86
  halo(x,y,r*1.65,r*1.8,tone,lit?.26:.115,ctx)
  ctx.save()
@@ -851,6 +962,13 @@ function cocoon(x,y,r,tilt,cool,lit,ctx){
   ctx.fillStyle=shade
   ctx.globalAlpha=Math.min(.94,(lit?1.36:1)*(.035+random()*.44)*(light+(rim?.32:0)))
   ctx.fillRect(px*r,py*r,size,size)
+  if(particles){
+   const theta=a+tilt
+   const direction=theta+.42*Math.sin(theta*6)+.27*Math.sin(n*12.34)
+   const speed=.28+1.06*Math.sin(n*7.13)**2
+   const band=(shade===blue?0:shade===tone?2:4)+(ctx.globalAlpha>.24?1:0)
+   particles[band].data.push(r*(px*Math.cos(tilt)-py*Math.sin(tilt)),r*(px*Math.sin(tilt)+py*Math.cos(tilt)),Math.cos(direction)*speed,Math.sin(direction)*speed*.82,size)
+  }
   if(n%15===0){
    const scale=n%3===0?1+noise()*.28:radius
    mote(x+r*scale*(u*Math.cos(tilt)-v*Math.sin(tilt)),y+r*scale*(v*Math.cos(tilt)+u*Math.sin(tilt)),shade,3+r*.024)
@@ -906,20 +1024,24 @@ function paint(){
   const cool=split?index>=3:page===1&&index===0
   const lit=split&&(selected===currentIds()[index]||[...woven].some(key=>key.split('-').includes(currentIds()[index])))
   const start=motes.length
-  if(split){
+  const tone=cool?'#bac2ff':'#ffb36b'
+  const particles=[blue,tone,'#ffead4'].flatMap(color=>[.14,.48].map(alpha=>({color,alpha,data:[]})))
+  {
    const image=document.createElement('canvas')
-   const center=Math.ceil(r*1.8),width=center*2,height=Math.ceil(y*h+2*r)
+   const center=Math.ceil(r*1.8),width=center*2,height=Math.ceil(y*h+(split?2.75:2)*r)
    image.width=width*d
    image.height=height*d
    const brush=image.getContext('2d')
    brush.scale(d,d)
-   cocoon(center,h*y,r,(x-.5)*.88,cool,lit,brush)
+   cocoon(center,h*y,r,(x-.5)*.88,cool,lit,brush,particles)
    sprites.push({image,width,height,center,r,y:h*y})
-   ctx.drawImage(image,w*x-center,0,width,height)
-   for(let i=start;i<motes.length;i++)motes[i].x+=w*x-center
-  }else cocoon(w*x,h*y,r,(x-.5)*.88,cool,lit,ctx)
-  const points=motes.slice(start).filter(p=>Math.abs(p.y-y*h)<r*1.1)
-  clouds.push({x:w*x,y:h*y,r,amount:0,points})
+   for(let i=start;i<motes.length;i++){
+    motes[i].x+=w*x-center
+    motes[i].owner=index
+   }
+  }
+  for(const group of particles)group.data=new Float32Array(group.data)
+  clouds.push({x:w*x,y:h*y,r,amount:0,particles,color:tone})
  }
  if(page>=6){
   ctx.globalCompositeOperation='lighter'
@@ -952,13 +1074,15 @@ function animateDust(ms){
  moving.clearRect(0,0,innerWidth,innerHeight)
  const t=reduced.matches?0:ms/1000
  moving.globalCompositeOperation='lighter'
+ spreadParticles(t)
  for(const p of motes){
+  if(p.owner!==undefined&&clouds[p.owner].amount>.25)continue
   const a=t*p.speed+p.phase
   moving.fillStyle=p.color
   moving.globalAlpha=.52+.4*Math.sin(3*a)
   moving.fillRect(p.x+p.spread*Math.cos(a),p.y+p.spread*Math.sin(a*1.7),p.size,p.size)
  }
- if(!reduced.matches)spreadParticles()
+
  if(loose){
   const [k,u,v]=loose,[x,y]=nodes[k]
   seed=1009
