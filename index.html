@@ -90,253 +90,462 @@ dialog.fabric article{background:#100d1852;box-shadow:0 0 35px 24px #100d1852}
 .personal-view .trail{top:85%}
 .personal-view section{top:12%}
 @media(max-width:760px){.personal-view .bud{width:40%}.personal-view section{top:11%}}
+.pair-links{display:grid;gap:.5em;margin-top:1.4em}
+.pair-links button{font-size:14px;text-align:left;border-top:1px solid #fde8b733;color:#efc7a1}
 </style>
 <canvas></canvas><header><button onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button onclick="menu()">目录</button></header><main></main><footer></footer>
 <dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><div id="reader"></div></dialog>
 <script>
 const archive=[
   {
-    id: "H01", title: "班昭《女诫》", chapter: 1, placement: "china-about",
-    date: "东汉（约1—2世纪）", actor: "班昭及其女儿",
-    archive: "关于女性的文字／历史规范",
-    body: "东汉史家班昭为家中女子写下七章家训。她在女子普遍难以受教的时代直言应当教女，却又把教育的目的紧紧系于夫妇礼法、谦卑与家庭秩序。这篇文字既是女性执笔立言的实证，也成了后世女训传统的重要范本。",
-    quote: {"text":"但教男而不教女，不亦蔽于彼此之数乎？","translationKind":"译","translation":"只教男子而不教女子，岂不是偏废了两者吗？","attribution":"班昭"},
-    source: "《女诫·夫妇第三》全文。",
+    "id": "H01",
+    "title": "班昭《女诫》",
+    "chapter": 1,
+    "placement": "china-about",
+    "date": "东汉（约1—2世纪）",
+    "actor": "班昭及其女儿",
+    "archive": "关于女性的文字／历史规范",
+    "body": "东汉史家班昭为家中女子写下七章家训。她在女子普遍难以受教的时代直言应当教女，却又把教育的目的紧紧系于夫妇礼法、谦卑与家庭秩序。这篇文字既是女性执笔立言的实证，也成了后世女训传统的重要范本。",
+    "quote": {
+      "text": "但教男而不教女，不亦蔽于彼此之数乎？",
+      "translationKind": "译",
+      "translation": "只教男子而不教女子，岂不是偏废了两者吗？",
+      "attribution": "班昭"
+    },
+    "source": "《女诫·夫妇第三》全文。"
   },
   {
-    id: "H02", title: "李清照《金石录后序》", chapter: 1, placement: "china-self",
-    date: "南宋（传本文末署绍兴二年，1132）", actor: "李清照",
-    archive: "女性自己写下的文字",
-    body: "在女性缺少正式学术身份的宋代，李清照用第一人称记下自己与丈夫校勘、编目金石文献的日常，也记下靖康战乱中藏书散失的漂泊。她不只是名著作者的妻子，更是亲手整理知识、为动荡时代留下见证的历史书写者。",
-    quote: {"text":"每获一书，即同共勘校，整集签题。","translationKind":"译","translation":"每得到一部书，便一同校勘、整理题签。","attribution":"李清照"},
-    source: "李清照《金石录后序》全文。",
+    "id": "H02",
+    "title": "李清照《金石录后序》",
+    "chapter": 1,
+    "placement": "china-self",
+    "date": "南宋（传本文末署绍兴二年，1132）",
+    "actor": "李清照",
+    "archive": "女性自己写下的文字",
+    "body": "在女性缺少正式学术身份的宋代，李清照用第一人称记下自己与丈夫校勘、编目金石文献的日常，也记下靖康战乱中藏书散失的漂泊。她不只是名著作者的妻子，更是亲手整理知识、为动荡时代留下见证的历史书写者。",
+    "quote": {
+      "text": "每获一书，即同共勘校，整集签题。",
+      "translationKind": "译",
+      "translation": "每得到一部书，便一同校勘、整理题签。",
+      "attribution": "李清照"
+    },
+    "source": "李清照《金石录后序》全文。"
   },
   {
-    id: "H03", title: "昭惠王后《内训》", chapter: 1, placement: "joseon-about",
-    date: "朝鲜成宗六年（1475）", actor: "昭惠王后韩氏（1437—1504）",
-    archive: "关于女性的文字／女性编纂的规范",
-    body: "朝鲜王室女性昭惠王后从既有典籍中摘录教导女性言行的文字，编成涵盖言行、孝亲、夫妇与母仪的德行读本。女性站到了儒教教科书的编纂席上，但她们笔下树立的榜样，依然指向礼法与家族秩序。",
-    source: "首尔大学奎章阁《内训》馆藏 GI40382_00。",
+    "id": "H03",
+    "title": "昭惠王后《内训》",
+    "chapter": 1,
+    "placement": "joseon-about",
+    "date": "朝鲜成宗六年（1475）",
+    "actor": "昭惠王后韩氏（1437—1504）",
+    "archive": "关于女性的文字／女性编纂的规范",
+    "body": "朝鲜王室女性昭惠王后从既有典籍中摘录教导女性言行的文字，编成涵盖言行、孝亲、夫妇与母仪的德行读本。女性站到了儒教教科书的编纂席上，但她们笔下树立的榜样，依然指向礼法与家族秩序。",
+    "source": "首尔大学奎章阁《内训》馆藏 GI40382_00。"
   },
   {
-    id: "H04", title: "许兰雪轩《哭子》", chapter: 1, placement: "joseon-self",
-    date: "朝鲜中期（1563—1589，身后刊传）", actor: "许兰雪轩、编选者许筠",
-    archive: "女性自己写下的文字／身后传播",
-    body: "生活于礼教森严的朝鲜中期，许兰雪轩在《哭子》里写尽痛失儿女的哀伤，却早早离世。她走后，弟弟许筠收拾遗稿交给明朝文人朱之蕃，诗集先在中国刊行，后来又东渡日本。生命早已停驻，她的文字却借由生者之手跨越山海。",
-    quote: {"text":"去年丧爱女，今年丧爱子；哀哀广陵土，双坟相向起。","translationKind":"译","translation":"去年失去了心爱的女儿，今年又失去了心爱的儿子；悲哀啊广陵的土上，两座坟墓相对而起。","attribution":"许兰雪轩"},
-    source: "韩国国史编纂委员会《许兰雪轩的作品》与诗文节录。",
+    "id": "H04",
+    "title": "许兰雪轩《哭子》",
+    "chapter": 1,
+    "placement": "joseon-self",
+    "date": "朝鲜中期（1563—1589，身后刊传）",
+    "actor": "许兰雪轩、编选者许筠",
+    "archive": "女性自己写下的文字／身后传播",
+    "body": "生活于礼教森严的朝鲜中期，许兰雪轩在《哭子》里写尽痛失儿女的哀伤，却早早离世。她走后，弟弟许筠收拾遗稿交给明朝文人朱之蕃，诗集先在中国刊行，后来又东渡日本。生命早已停驻，她的文字却借由生者之手跨越山海。",
+    "quote": {
+      "text": "去年丧爱女，今年丧爱子；哀哀广陵土，双坟相向起。",
+      "translationKind": "译",
+      "translation": "去年失去了心爱的女儿，今年又失去了心爱的儿子；悲哀啊广陵的土上，两座坟墓相对而起。",
+      "attribution": "许兰雪轩"
+    },
+    "source": "韩国国史编纂委员会《许兰雪轩的作品》与诗文节录。"
   },
   {
-    id: "H05", title: "《女大学》", chapter: 1, placement: "japan-about",
-    date: "日本江户时代", actor: "传统归于贝原益轩（作者归属有争议）",
-    archive: "关于女性的文字／历史规范",
-    body: "这类在江户时代广为流传的女子修身书，开篇便以女子婚后进入夫家、侍奉公婆为由，强调父母对女儿的教导，并将顺从丈夫写入日常的家庭伦理。《女大学宝箱》等众多版本，留下了这套规范在民间不断复制与流传的痕迹。",
-    source: "国立国会图书馆《女大学宝箱》书目；日本图书馆协作参考数据库版本说明。",
+    "id": "H05",
+    "title": "《女大学》",
+    "chapter": 1,
+    "placement": "japan-about",
+    "date": "日本江户时代",
+    "actor": "传统归于贝原益轩（作者归属有争议）",
+    "archive": "关于女性的文字／历史规范",
+    "body": "这类在江户时代广为流传的女子修身书，开篇便以女子婚后进入夫家、侍奉公婆为由，强调父母对女儿的教导，并将顺从丈夫写入日常的家庭伦理。《女大学宝箱》等众多版本，留下了这套规范在民间不断复制与流传的痕迹。",
+    "source": "国立国会图书馆《女大学宝箱》书目；日本图书馆协作参考数据库版本说明。"
   },
   {
-    id: "H06", title: "紫式部《源氏物语》", chapter: 1, placement: "japan-self",
-    date: "日本平安中期（约1008年前后）", actor: "紫式部",
-    archive: "女性自己写下的文字",
-    body: "身处平安宫廷，紫式部以假名写下长篇物语，直视权力、欲望与亲密关系中的女性处境。《萤》帖借小说人物的对话追问：正史与物语各自究竟留下了什么？经由一代代抄写者、译者与读者的接力，这部女性虚构书写流传至今。",
-    quote: {"text":"ただかたそばぞかし。","translationKind":"意译","translation":"也只是其中一面。——《萤》帖中源氏谈及正史《日本纪》时的台词"},
-    source: "《源氏物语·萤》原文。",
+    "id": "H06",
+    "title": "紫式部《源氏物语》",
+    "chapter": 1,
+    "placement": "japan-self",
+    "date": "日本平安中期（约1008年前后）",
+    "actor": "紫式部",
+    "archive": "女性自己写下的文字",
+    "body": "身处平安宫廷，紫式部以假名写下长篇物语，直视权力、欲望与亲密关系中的女性处境。《萤》帖借小说人物的对话追问：正史与物语各自究竟留下了什么？经由一代代抄写者、译者与读者的接力，这部女性虚构书写流传至今。",
+    "quote": {
+      "text": "ただかたそばぞかし。",
+      "translationKind": "意译",
+      "translation": "也只是其中一面。——《萤》帖中源氏谈及正史《日本纪》时的台词"
+    },
+    "source": "《源氏物语·萤》原文。"
   },
   {
-    id: "H07", title: "清少纳言《枕草子》", chapter: 1, placement: "japan-self",
-    date: "日本平安中期（约10世纪末—11世纪初）", actor: "清少纳言",
-    archive: "女性自己写下的文字",
-    body: "宫廷女官清少纳言用犀利、幽默的短章记录四季风物、宫中琐事与个人的好恶清单。她在卷末坦言这些文字原是私密随笔，却意外流传于世。早在千年前，女性便已用敏锐的观察与审美判断，在私人纸页上建立起独立的观看视角。",
-    quote: {"text":"この草子、目に見え心に思ふことを、人やは見むとすると思ひて","translationKind":"译","translation":"写下眼中所见、心中所想时，哪里料到会有人来看呢？","attribution":"清少纳言"},
-    source: "三省堂《枕草子》跋文选页。",
+    "id": "H07",
+    "title": "清少纳言《枕草子》",
+    "chapter": 1,
+    "placement": "japan-self",
+    "date": "日本平安中期（约10世纪末—11世纪初）",
+    "actor": "清少纳言",
+    "archive": "女性自己写下的文字",
+    "body": "宫廷女官清少纳言用犀利、幽默的短章记录四季风物、宫中琐事与个人的好恶清单。她在卷末坦言这些文字原是私密随笔，却意外流传于世。早在千年前，女性便已用敏锐的观察与审美判断，在私人纸页上建立起独立的观看视角。",
+    "quote": {
+      "text": "この草子、目に見え心に思ふことを、人やは見むとすると思ひて",
+      "translationKind": "译",
+      "translation": "写下眼中所见、心中所想时，哪里料到会有人来看呢？",
+      "attribution": "清少纳言"
+    },
+    "source": "三省堂《枕草子》跋文选页。"
   },
   {
-    id: "H08", title: "平塚雷鸟与《青鞜》", chapter: 2, placement: "publication",
-    date: "日本明治44年（1911年9月创刊）", actor: "平塚雷鸟、青鞜社女性作者群",
-    archive: "女性自己写下的文字／集体出版",
-    body: "1911年，平塚雷鸟与一群女性创作者创办杂志《青鞜》。面对社会对“新女性”的嘲讽，她们不再孤立地停留在私密纸页上，而是通过共同出版走入公共视野。平塚雷鸟以太阳比喻女性自身的力量，杂志也为多位女性作者开辟了面向公众发表作品的空间。",
-    quote: {"text":"元始、女性は実に太陽であつた。真正の人であつた。","translationKind":"译","translation":"远古之初，女性确实是太阳，是真正的人。","attribution":"平塚雷鸟"},
-    source: "平塚雷鸟《元始女性は太陽であつた。》原文转录。",
+    "id": "H08",
+    "title": "平塚雷鸟与《青鞜》",
+    "chapter": 2,
+    "placement": "publication",
+    "date": "日本明治44年（1911年9月创刊）",
+    "actor": "平塚雷鸟、青鞜社女性作者群",
+    "archive": "女性自己写下的文字／集体出版",
+    "body": "1911年，平塚雷鸟与一群女性创作者创办杂志《青鞜》。面对社会对“新女性”的嘲讽，她们不再孤立地停留在私密纸页上，而是通过共同出版走入公共视野。平塚雷鸟以太阳比喻女性自身的力量，杂志也为多位女性作者开辟了面向公众发表作品的空间。",
+    "quote": {
+      "text": "元始、女性は実に太陽であつた。真正の人であつた。",
+      "translationKind": "译",
+      "translation": "远古之初，女性确实是太阳，是真正的人。",
+      "attribution": "平塚雷鸟"
+    },
+    "source": "平塚雷鸟《元始女性は太陽であつた。》原文转录。"
   },
   {
-    id: "M01", title: "舆论规训：被写成“争议”的日常照片", chapter: 3, placement: "media",
-    date: "2016年8月、2019年6月", actor: "韩国娱乐媒体、崔雪莉",
-    archive: "关于女性的文字／舆论规训",
-    body: "2016年8月，一篇娱乐报道将雪莉的一张日常照片写成争议，围绕她是否穿了内衣展开连篇累牍的讨论。一件本只关乎个人舒适度的私密衣物，就这样被镜头和标题改写为公共议题；直到近三年后，她才在电视节目里得以正面谈起这项属于自己的选择。",
-    source: "Koreaboo 2016年8月8日原报道；JTBC 节目原片。",
+    "id": "M01",
+    "title": "舆论规训：被贴上“争议”标签的身体",
+    "chapter": 3,
+    "placement": "media",
+    "date": "2016年8月、2019年6月",
+    "actor": "韩国娱乐媒体、崔雪莉",
+    "archive": "关于女性的文字（舆论规训）",
+    "body": "2016年8月，一篇娱乐报道将雪莉的日常照片写成争议，讨论她是否穿了内衣。2019年，她在 JTBC 节目中亲自谈到这一穿着选择。一件本来关系到个人舒适度的衣物，就这样进入了报道与公众讨论。",
+    "source": "Koreaboo，2016年8月8日原报道；JTBC 节目原片。",
+    "excerpt": "材料提要：报道讨论一张日常照片里她是否穿了内衣；节目里，她从自己的穿着选择谈起。"
   },
   {
-    id: "M02", title: "门户评论区：随时敞开的围观入口", chapter: 3, placement: "media",
-    date: "2019年10月前后", actor: "Kakao／Daum 与门户娱乐新闻评论区",
-    archive: "关于女性的文字／媒介凝视",
-    body: "在当时的韩国门户新闻生态里，娱乐报道紧邻着随时开放的评论区，为公众评价艺人的私生活提供了即时入口。Kakao 后来在调整服务的公告中，将保护人格、名誉与私生活列为关闭评论的考量，侧面映照出这个入口长久以来施加在个体身上的压力。",
-    source: "Kakao 服务变更公告及时间表。",
+    "id": "M02",
+    "title": "流量循环：把私生活做成公共审判",
+    "chapter": 3,
+    "placement": "media",
+    "date": "2019年10月",
+    "actor": "Kakao／Daum 与门户娱乐新闻评论区",
+    "archive": "关于女性的文字（媒介凝视）",
+    "body": "在当时的韩国门户新闻生态里，娱乐报道旁的评论区为公众评价提供了即时入口。Kakao 在后来的公告中把保护人格、名誉和私生活列为调整服务的考虑。公告能说明入口如何变化，评论区的具体影响仍需结合其他材料判断。",
+    "source": "Kakao 服务变更及时间表。",
+    "excerpt": "材料提要：用户原本可在 Daum 娱乐新闻下发表评论。"
   },
   {
-    id: "M03", title: "身后评价中的分歧", chapter: 4, placement: "responses", sortDate: "2019-10",
-    date: "2019年10月及之后", actor: "离世后的公共悼念与媒体重新评价",
-    archive: "关于女性的文字／后来的重新解释",
-    body: "2019年秋，同一场面向韩国二十多岁年轻人的访谈，留下了截然不同的回忆：有人谈起雪莉带给同龄女性的勇气，也有人平静地提到自己生前很少关注过她。身后的肯定真切存在，却也提醒着人们，迟来的赞美并不能等同于曾经批评她的人悄然改变了立场。",
-    source: "《E每日》SnapTime《설리의 죽음이 남긴 의미, 20대가 말하다》。",
+    "id": "M03",
+    "title": "身后评价中的分歧",
+    "chapter": 4,
+    "placement": "responses",
+    "sortDate": "2019-10",
+    "date": "2019年10月及之后",
+    "actor": "离世后的公共悼念与媒体重新评价",
+    "archive": "关于女性的文字（后来的重新解释）",
+    "body": "同一场访谈保留了几种不同的回忆。身后的肯定值得记录，但这些发言不能证明先前批评她的人后来改变了看法。",
+    "source": "SnapTime《설리의 죽음이 남긴 의미, 20대가 말하다》。",
+    "excerpt": "材料提要：有受访者谈到雪莉给同龄女性的勇气，也有人谈到自己此前对她关注很少。"
   },
   {
-    id: "S01", title: "No Bra：把穿着选择还给自己", chapter: 3, placement: "personal", sortDate: "2016",
-    date: "2016—2019（节目于2019年6月21日播出）", actor: "崔雪莉（崔真理，1994—2019）",
-    archive: "女性自己写下的文字／个人时间线",
-    body: "面对持续数年的质疑，雪莉在2019年的电视节目里从个人感受出发，平静地解释自己不穿胸罩的选择，并请现场主持人看着她，确认这样是否真的显得奇怪。她把外界层层加码的议论，重新拉回了一项日常的穿着决定。",
-    quote: {"text":"제가 지금 이상해 보이지 않으시죠?","translationKind":"译","translation":"我现在看起来并不奇怪吧？","attribution":"崔雪莉"},
-    source: "JTBC Entertainment《恶评之夜》第1期官方片段及简介。",
+    "id": "S01",
+    "title": "No Bra：把身体还给自己",
+    "chapter": 3,
+    "placement": "personal",
+    "sortDate": "2016",
+    "date": "2016—2019（节目于2019年6月21日播出）",
+    "actor": "崔雪莉（崔真理，1994—2019）",
+    "archive": "女性公开表达／个人时间线",
+    "body": "面对围绕穿着的质疑，雪莉在2019年的节目中从自己的感受解释不穿胸罩的选择，并请现场主持人看看她当时是否显得奇怪。她把讨论拉回了一项日常穿着决定。",
+    "source": "JTBC Entertainment《恶评之夜》第1期官方片段及简介。",
+    "excerpt": "「제가 지금 이상해 보이지 않으시죠?」（译：我现在看起来并不奇怪吧？）"
   },
   {
-    id: "S02", title: "《恶评之夜》：在镜头前念出恶意", chapter: 3, placement: "personal", sortDate: "2019-06",
-    date: "2019年6月—10月（共16期）", actor: "崔雪莉、JTBC2 节目组",
-    archive: "女性自己写下的文字／个人时间线",
-    body: "2019年夏，雪莉担任脱口秀《恶评之夜》主持，与嘉宾一同在镜头前读出并回应针对自己的恶意评论。节目给了她直面舆论的麦克风，也将伤人的恶评作为娱乐内容再次展演。10月21日，制作方宣布10月11日播出的第16期成为最后一期。",
-    source: "JTBC 首期片段；iMBC 收录节目组停播说明。",
+    "id": "S02",
+    "title": "《恶评之夜》：直面镜头里的恶意",
+    "chapter": 3,
+    "placement": "personal",
+    "sortDate": "2019-06",
+    "date": "2019年6月—10月（共16期）",
+    "actor": "崔雪莉、JTBC2 节目组",
+    "archive": "女性自己写下的文字／个人时间线",
+    "body": "2019年夏，雪莉担任脱口秀《恶评之夜》主持，在镜头前亲自念出并回应针对自己的恶意评论。节目给了她直面舆论的麦克风，也将评论作为节目内容再次展示。10月21日，制作方宣布10月11日播出的第16期为最后一期。",
+    "source": "JTBC 首期片段；iMBC 收录节目组停播说明。",
+    "excerpt": "材料提要：主持人和嘉宾在节目中读出网上的恶评，并在镜头前回应。"
   },
   {
-    id: "S03", title: "《真理商店》：不止于争议的创作者", chapter: 3, placement: "personal", sortDate: "2018",
-    date: "2018—2019", actor: "崔雪莉、SM C&C 制作团队",
-    archive: "女性自己写下的文字／个人时间线",
-    body: "在真人秀《真理商店》里，雪莉以快闪店策划人的身份挑选物件、表达个人审美与趣味。第13期从服饰与日常喜好切入，留下了争议新闻之外的她——一位尝试在流行工业里寻找自主表达的年轻创作者。",
-    quote: {"text":"최진리 CEO의 진짜 취향을 담은 팝업스토어.","translationKind":"译","translation":"融入崔真理这位 CEO 个人喜好的快闪店。——节目简介"},
-    source: "JINRI MARKET（SM CCC LAB）第13期。",
+    "id": "S03",
+    "title": "《真理商店》：不止于争议的创作者",
+    "chapter": 3,
+    "placement": "personal",
+    "sortDate": "2018",
+    "date": "2018—2019",
+    "actor": "崔雪莉、SM C&C 制作团队",
+    "archive": "女性自己写下的文字／个人时间线",
+    "body": "在真人秀《真理商店》里，雪莉以快闪店策划人的身份参与表达自己的审美。第13期从衣服和个人趣味切入，留下了争议新闻之外的她：一位尝试在流行工业里寻找自主表达的年轻创作者。",
+    "source": "JINRI MARKET（SM CCC LAB）第13期。",
+    "excerpt": "「최진리 CEO의 진짜 취향을 담은 팝업스토어.」（译：融入崔真理这位 CEO 个人喜好的快闪店。节目简介）"
   },
   {
-    id: "S04", title: "有机卫生巾构想：谈论被回避的经期", chapter: 3, placement: "personal", sortDate: "2018",
-    date: "2018—2019", actor: "崔雪莉、清潭少女、《真理商店》团队",
-    archive: "女性自己写下的文字／个人时间线",
-    body: "据同期报道，雪莉在合作中提出制作有机卫生巾的想法，希望能做出对身体更友善的经期用品，并于2019年6月在粉丝见面会上亲手把产品送给到场观众。在喧嚣的娱乐话题之外，这项构想触及了女性具体而常被回避的日常处境。",
-    source: "《体育朝鲜》2019年11月27日；OSEN 制作人专访 11月28日。",
+    "id": "S04",
+    "title": "有机卫生巾构想：谈论被遮蔽的经期",
+    "chapter": 3,
+    "placement": "personal",
+    "sortDate": "2018",
+    "date": "2018—2019",
+    "actor": "崔雪莉、清潭少女、《真理商店》团队",
+    "archive": "女性自己写下的文字／个人时间线",
+    "body": "据同期报道，雪莉与合作品牌讨论有机卫生巾企划，希望做出对身体更友善的经期用品，并于2019年6月在粉丝见面会上把产品送给到场观众。这项构想触及了女性具体而常被回避的日常处境。",
+    "source": "《体育朝鲜》，2019年11月27日；OSEN 制作人专访，11月28日。",
+    "excerpt": "材料提要：她向合作方提出制作有机卫生巾的想法，产品随后出现在粉丝见面会上。"
   },
   {
-    id: "S05", title: "卫生用品捐赠：由生者作出的决定", chapter: 4, placement: "responses", sortDate: "2019-11",
-    date: "2019年11月", actor: "SM C&C、《真理商店》团队、清潭少女",
-    archive: "社会时间线／直接延续",
-    body: "雪莉离世后，《真理商店》制作方与合作品牌没有将这批尚未发售的产品搁置，而是宣布将她生前参与策划的卫生巾全部捐赠给有需要的人。最初的念头由她种下，而在她无法参与的后来作出捐赠决定的，是留下来继续做事的人。",
-    source: "OSEN 制作人专访及 SM C&C 声明。",
+    "id": "S05",
+    "title": "卫生用品捐赠：由生者作出的决定",
+    "chapter": 4,
+    "placement": "responses",
+    "sortDate": "2019-11",
+    "date": "2019年11月",
+    "actor": "SM C&C、《真理商店》团队、清潭少女",
+    "archive": "社会时间线／直接延续",
+    "body": "雪莉离世后，《真理商店》制作方宣布，将她参与策划的这批原拟发售的卫生巾全数捐出。她参与了产品构想，宣布捐赠的是留下来继续做事的人。当前来源可核实捐赠决定，产品的最终去向仍需交付记录。",
+    "source": "OSEN 制作人专访及 SM C&C 声明。",
+    "excerpt": "材料提要：制作方宣布把雪莉参与策划的该款卫生巾产品全部捐赠给有需要的人。"
   },
   {
-    id: "S06", title: "同龄女性的回声：“她给了我们勇气”", chapter: 4, placement: "responses", sortDate: "2019-10",
-    date: "2019年10月", actor: "《E每日》SnapTime 座谈受访者",
-    archive: "社会时间线／公众回应",
-    body: "雪莉离世不久，数位韩国二十多岁的年轻人在座谈中聊起她留下的痕迹。有受访者直言，雪莉为同龄女性带来了勇气；也有人回顾自己此前对她关注并不多。这句真切的回应，记录了一位普通年轻女性对她影响的个人理解。",
-    quote: {"text":"설리가 우리 또래 여성에게 용기를 줬다고 생각하거든.","translationKind":"译","translation":"我觉得雪莉给我们这一代女性带来了勇气。","attribution":"《E每日》SnapTime 座谈受访者"},
-    source: "《E每日》SnapTime 座谈原文。",
+    "id": "S06",
+    "title": "同龄女性的回声：“她给了我们勇气”",
+    "chapter": 4,
+    "placement": "responses",
+    "sortDate": "2019-10",
+    "date": "2019年10月",
+    "actor": "《E每日》SnapTime 座谈受访者",
+    "archive": "社会时间线／公众回应",
+    "body": "雪莉离世不久，数位韩国二十多岁的年轻人在访谈中谈起她留下的痕迹。有受访者说雪莉给了同龄女性勇气，也有人回顾自己此前对她关注不多。卡片中的引文是一位受访者对雪莉影响的理解。",
+    "source": "SnapTime 座谈原文。",
+    "excerpt": "「설리가 우리 또래 여성에게 용기를 줬다고 생각하거든.」（译：我觉得雪莉给我们这一代女性带来了勇气。）"
   },
   {
-    id: "S07", title: "《致真理》：一段身后上映的访谈", chapter: 4, placement: "responses", sortDate: "2023",
-    date: "2023年（釜山国际电影节首映）", actor: "崔真理（生前访谈）、导演郑允锡",
-    archive: "女性自己写下的文字／身后剪辑档案",
-    body: "2023年，釜山国际电影节以雪莉的本名放映了纪录片《致真理》。影片围绕她生前最后一次访谈展开，从录制到公开放映相隔数年。四年后走进影院的观众，听见的既是她当时留下的声音，也隔着导演后来作出的选择与编排。",
-    source: "釜山国际电影节 2023 年影片档案《Dear Jinri》。",
+    "id": "S07",
+    "title": "《致真理》：一段身后上映的访谈",
+    "chapter": 4,
+    "placement": "responses",
+    "sortDate": "2023",
+    "date": "2023年（釜山国际电影节首映）",
+    "actor": "崔真理（生前访谈）、导演郑允锡",
+    "archive": "女性自己写下的文字／身后剪辑档案",
+    "body": "电影节以她的本名介绍影片《致真理》。访谈录制与作品公开放映之间相隔数年。身后的观众看到的既有她当时留下的表达，也有导演后来作出的编排。",
+    "source": "釜山国际电影节 2023 年影片档案《Dear Jinri》。",
+    "excerpt": "材料提要：影片以雪莉生前最后一次访谈为核心。"
   },
   {
-    id: "S08", title: "门户网站关闭娱乐新闻评论区", chapter: 4, placement: "responses", sortDate: "2019-10-31",
-    date: "2019年10月—2020年7月", actor: "Kakao/Daum、Naver、Nate 三大门户",
-    archive: "社会时间线／制度变动",
-    body: "雪莉离世后，韩国三家主要门户网站在一年内相继关上了娱乐新闻评论区的入口：Daum 于2019年10月31日率先暂停，Naver 在2020年3月跟进，Nate 于同年7月7日正式关闭。持续多年的门户娱乐留言板由此落幕。",
-    source: "Kakao 服务时间表；韩联社引述 Nate 公告 2020年6月30日。",
+    "id": "S08",
+    "title": "门户网站关闭娱乐新闻评论区",
+    "chapter": 4,
+    "placement": "responses",
+    "sortDate": "2019-10-31",
+    "date": "2019年10月—2020年7月",
+    "actor": "Kakao/Daum、Naver、Nate 三大门户",
+    "archive": "社会时间线／制度变动",
+    "body": "雪莉离世后，韩国三家门户网站 Daum、Naver、Nate 在一年内相继暂停或关闭娱乐新闻评论区。Kakao 将 Daum 的暂停日期列为2019年10月31日，Naver 于2020年3月跟进，Nate 宣布于同年7月7日起关闭该入口。恶意内容是否以及如何迁移，仍需另有材料支持。",
+    "source": "Kakao 服务时间表；韩联社引述 Nate 公告，2020年6月30日。",
+    "excerpt": "材料提要：三家门户先后暂停或关闭娱乐新闻下的评论功能。"
   },
   {
-    id: "S09", title: "以“雪莉法”之名出现的公共讨论", chapter: 4, placement: "responses", sortDate: "2019-10-25",
-    date: "2019年10月", actor: "媒体评论者及反恶评倡议者",
-    archive: "社会时间线／制度倡议",
-    body: "2019年10月下旬，围绕网络恶评的立法呼声迅速进入韩国公共视野，媒体评论开始以“雪莉法（Sulli’s Law）”称呼酝酿中的反恶评倡议。但在当时的报道里，这项呼声尚未化作具体的法律条文，如何通过制度回应网络暴力依然悬而未决。",
-    source: "《韩国时报》评论 Sulli’s Law，2019年10月25日。",
+    "id": "S09",
+    "title": "以“雪莉法”之名出现的公共讨论",
+    "chapter": 4,
+    "placement": "responses",
+    "sortDate": "2019-10-25",
+    "date": "2019年10月",
+    "actor": "媒体评论者及反恶评倡议者",
+    "archive": "同期评论",
+    "body": "10月25日，《韩国时报》刊文讨论相关倡议，并指出具体法律内容仍未明朗。现有出处能证明这个称呼当时已进入公共讨论，尚不足以确定一项具体议案到2025年的审议状态。",
+    "source": "《韩国时报》评论 Sulli’s Law，2019年10月25日。",
+    "excerpt": "材料提要：同期评论使用“Sulli’s Law”指称当时酝酿中的反恶评立法倡议。"
   },
   {
-    id: "S10", title: "以雪莉之名募捐与感谢信报道", chapter: 4, placement: "responses", sortDate: "2026-09",
-    date: "2026年9月公开报道", actor: "中国社会福利基金会、微公益筹款参与者、媒体",
-    archive: "社会时间线／跨国接力与媒体报道",
-    body: "在微博微公益“女生扶持计划”页面上，可以看到“和崔雪莉的小桃子们一起捐”的联名募捐入口，粉丝群体以她的名义持续参与女生帮扶。\n2026年9月下旬，媒体另报道了一封写给雪莉的感谢信。",
-    displaySections: [
-      {"label":"公开募捐记录","text":"在微博微公益“女生扶持计划”页面上，可以看到“和崔雪莉的小桃子们一起捐”的联名募捐入口，粉丝群体以她的名义持续参与女生帮扶。"},
-      {"label":"媒体报道（二手材料）","text":"2026年9月下旬，媒体另报道了一封写给雪莉的感谢信。"},
-    ],
-    source: "微公益“女生扶持计划”项目页；《太报》2026年9月26日报道。",
+    "id": "S10",
+    "title": "以雪莉之名募捐与感谢信的报道",
+    "chapter": 4,
+    "placement": "responses",
+    "sortDate": "2026-09",
+    "date": "2026年9月有公开报道",
+    "actor": "中国社会福利基金会、微公益筹款参与者、媒体",
+    "archive": "项目页与二手报道",
+    "body": "微公益的“女生扶持计划”页面可核实联名募捐入口。《太报》9月26日报道了写给雪莉的感谢信。目前两份材料不足以确认信件出自该项目，也无法独立核实写信者当时是否知道雪莉已离世。",
+    "source": "微公益“女生扶持计划”项目页；《太报》感谢信报道。",
+    "excerpt": "材料提要：项目页显示“和 崔雪莉的小桃子们 一起捐”；感谢信来自另一份媒体材料。"
   },
   {
-    id: "K01", title: "惠化站集会：走上街头的反偷拍抗议", chapter: 4, placement: "background", sortDate: "2018-05",
-    date: "2018年5月—12月", actor: "集会组织者与参与女性",
-    archive: "社会时间线／现场抗争",
-    body: "2018年5月至12月，大批女性接连走上首尔惠化站街头举行系列集会，抗议警方在偷拍案件侦查中的性别差别对待，要求严肃处理未经同意拍摄与传播影像的犯罪。尽管政府的数字性犯罪受害者支援中心已在同年4月启动，持续半年的街头呼声仍照出了制度与现实之间的落差。",
-    source: "人权观察报告《My Life Is Not Your Porn》；韩国行政研究院集会年表。",
+    "id": "K01",
+    "title": "惠化站集会与偷拍案件的侦查",
+    "chapter": 4,
+    "placement": "background",
+    "sortDate": "2018-05",
+    "date": "2018年5月至12月",
+    "actor": "集会组织者与参与女性",
+    "archive": "现场记录、受访者研究",
+    "body": "2018年5月起，女性在首尔举行一系列集会，要求警方认真处理未经同意拍摄、传播影像的问题。政府的数字性犯罪受害者支援中心已于同年4月启动，时间早于首场集会。",
+    "source": "人权观察实地访谈报告《My Life Is Not Your Porn》及支援中心沿革；韩国行政研究院集会年表。",
+    "excerpt": "材料提要：参与者抗议偷拍案件侦查中的性别差别待遇。"
   },
   {
-    id: "K02", title: "林贤珠：晨间直播里的穿着选择", chapter: 4, placement: "korea", sortDate: "2020-02-13",
-    date: "2020年2月13日播出，16日回应", actor: "林贤珠、MBC",
-    archive: "女性自己写下的文字／社会时间线",
-    body: "2020年2月，主播林贤珠在 MBC 节目《Series M》中尝试不穿胸罩主持晨间直播，随后在公开帖文里分享一天的真实感受。面对节目之外涌来的动机质疑，她坦然回应：自己只是愿意与观众谈论真实的体验。关于身体自主的讨论，在不同女性的生活里继续展开。",
-    quote: {"text":"노브라가 선택이라는 건 당연히 알고 있었지만","translationKind":"译","translation":"我当然知道，不穿胸罩是个人的选择。","attribution":"林贤珠"},
-    source: "《首尔新闻》本人帖文全文；《体育京乡》本人专访。",
+    "id": "K02",
+    "title": "林贤珠在晨间直播中的穿着选择",
+    "chapter": 4,
+    "placement": "korea",
+    "sortDate": "2020-02-13",
+    "date": "2020年2月13日播出，16日回应",
+    "actor": "林贤珠、MBC",
+    "archive": "节目及本人公开帖",
+    "body": "MBC《Series M》记录林贤珠不穿胸罩主持晨间直播的体验。讨论延续到节目之外，她在公开帖中解释，自己愿意与观众谈论一天的真实感受，也回应了对她发声动机的质疑。",
+    "source": "《首尔新闻》收录本人帖文全文；《体育京乡》本人专访。",
+    "excerpt": "「노브라가 선택이라는 건 당연히 알고 있었지만」（译：我当然知道，不穿胸罩是个人的选择。）"
   },
   {
-    id: "K03", title: "声援射箭选手安山的短发行动", chapter: 4, placement: "korea", sortDate: "2021-07",
-    date: "2021年7月", actor: "安山、发起人韩智英及参与女性",
-    archive: "女性自己写下的文字／社会时间线",
-    body: "东京奥运期间，射箭选手安山的短发遭到部分网民曲解为政治立场。作家韩智英在网上发起倡议，号召女性晒出短发照片声援女运动员，大批参与者随即响应。原本指向一名选手的苛刻外貌审视，就这样被转化为一场围绕女性发型规范的集体回应。",
-    quote: {"text":"#여성_숏컷_캠페인","translationKind":"译","translation":"女性短发行动（社交媒体标签）"},
-    source: "Newsis 收录发起帖 2021年7月29日；行动帖文实证研究。",
+    "id": "K03",
+    "title": "声援射箭选手安山的短发照片",
+    "chapter": 4,
+    "placement": "korea",
+    "sortDate": "2021-07",
+    "date": "2021年7月",
+    "actor": "安山、发起人韩智英及参与者",
+    "archive": "行动标签、社交媒体材料研究",
+    "body": "东京奥运期间，安山的短发被部分网民解读为政治立场。韩智英在网上提议以短发照片声援韩国女运动员。随后参与者上传自己的照片，让原先针对一名选手的外貌评价成为对女性发型规范的公开讨论。",
+    "source": "Newsis 收录发起帖，2021年7月29日；行动帖文的实证研究。",
+    "excerpt": "原文标签「#여성_숏컷_캠페인」（译：女性短发行动。）"
   },
   {
-    id: "K04", title: "华莎的舞台表演与警方决定", chapter: 4, placement: "korea", sortDate: "2023-05",
-    date: "2023年5月演出，10月4日报道", actor: "华莎、投诉方、首尔城东警察署",
-    archive: "社会时间线／公权力介入",
-    body: "2023年5月，歌手华莎在大学庆典上的一段舞台动作遭到投诉，针对女艺人公开形象的苛刻审视不再止步于网络议论，而是直接进入了警务程序。经过询问当事人并听取工作人员陈述，首尔城东警察署最终作出了不移送检方的决定。",
-    source: "韩联社引述首尔城东警察署说明，2023年10月4日。",
+    "id": "K04",
+    "title": "华莎的舞台表演与警方决定",
+    "chapter": 4,
+    "placement": "korea",
+    "sortDate": "2023-05",
+    "date": "2023年5月演出，10月4日报道警方决定",
+    "actor": "华莎、投诉方、首尔城东警察署",
+    "archive": "警方说明的同期报道",
+    "body": "投诉针对华莎在大学庆典上的舞台动作。警方询问华莎，听取工作人员陈述后，作出不移送决定。报道日期、演出日期和警方决定的时间各有区别。",
+    "source": "韩联社引述城东警察署，2023年10月4日。",
+    "excerpt": "材料提要：警方决定不把有关大学庆典表演的案件移送检方。"
   },
   {
-    id: "K05", title: "张员瑛等受害者遭诽谤案刑事终审", chapter: 4, placement: "korea", sortDate: "2026-01-29",
-    date: "2026年1月29日终审，30日公开", actor: "张员瑛等被害人、视频频道运营者、韩国大法院",
-    archive: "社会时间线／司法追责",
-    body: "2026年1月，韩国大法院就一起针对张员瑛等多名艺人的视频频道诽谤案作出刑事终审，维持原审的缓刑判决。",
-    displaySections: [
-      {"label":"刑事终审","text":"2026年1月，韩国大法院就一起针对张员瑛等多名艺人的视频频道诽谤案作出刑事终审，维持原审的缓刑判决。"},
-    ],
-    source: "韩国大法院公开裁判页及判决书（案号 2025도19827）。",
+    "id": "K05",
+    "title": "张员瑛等人遭诽谤案的刑事终审",
+    "chapter": 4,
+    "placement": "korea",
+    "sortDate": "2026-01-29",
+    "date": "2026年1月29日裁判，30日法院网页发布",
+    "actor": "张员瑛等被害人、视频频道运营者、韩国大法院",
+    "archive": "刑事裁判",
+    "body": "涉案频道发布针对多人的诽谤视频。大法院的终审处理的是频道运营者的刑事责任。这一案号不能同时用来证明张员瑛及经纪公司另案民事求偿的金额或结果。",
+    "source": "韩国大法院裁判公开页及判决书附件。",
+    "excerpt": "文献提要：法院公开裁判案号为 2025도19827，维持原审缓刑判决。"
   },
   {
-    id: "K06", title: "六年后再回惠化站：反对深伪性剥削", chapter: 4, placement: "korea", sortDate: "2024-09-21",
-    date: "2024年9月21日", actor: "谴责厌女暴力共同行动、学生与集会参与者",
-    archive: "社会时间线／持续抗争",
-    body: "2024年9月，韩国女性与学生团体再次集结在首尔惠化站附近，抗议未经同意制作和传播深度伪造（Deepfake）性影像。组织者在现场主动回望六年前的2018年集会，追问早先提出的保护诉求为何至今仍然迫切——伤害换上了合成技术的新外壳，抗争却不得不一再重来。",
-    source: "《韩国时报》现场报道及组织者声明摘录，2024年9月22日。",
+    "id": "K06",
+    "title": "六年后再到惠化站：反对深伪性剥削",
+    "chapter": 4,
+    "placement": "korea",
+    "sortDate": "2024-09-21",
+    "date": "2024年9月21日",
+    "actor": "谴责厌女暴力共同行动、学生与集会参与者",
+    "archive": "现场报道与组织者声明摘录",
+    "body": "女性与学生团体在惠化站附近再次集会。这次诉求针对未经同意制作、传播深伪性影像。组织者主动提及2018年的抗议，追问早先提出的保护要求为何仍然迫切。",
+    "source": "《韩国时报》现场报道及声明摘录，2024年9月22日。",
+    "excerpt": "材料提要：组织者回顾六年前的集会，要求政府回应以合成影像实施的性剥削。"
   },
   {
-    id: "I01", title: "伊朗：“女性、生命、自由”运动", chapter: 5, placement: "international",
-    date: "2022年9月16日起；2024年调查报告", actor: "抗议者、联合国独立国际事实调查团",
-    archive: "社会时间线／国际参照",
-    body: "2022年9月，吉娜·玛赫萨·阿米尼在被拘期间身亡，伊朗随即爆发席卷全国的抗议。在国家强制着装与执法权的直接压力下，女性与女孩走上街头、公开摘下头巾，也承受了严厉的镇压。2024年联合国调查团发布的报告，为后来者留存了这些行动与遭遇的证据。",
-    quote: {"text":"Woman, Life, Freedom","translationKind":"译","translation":"女性、生命、自由"},
-    context: {"situation":"国家强制着装与执法权的直接压力","actors":"女性与女孩","action":"女性与女孩走上街头、公开摘下头巾，也承受了严厉的镇压。"},
-    source: "联合国调查团报告 A/HRC/55/67 及 2024年3月18日发布会。",
+    "id": "I01",
+    "title": "伊朗：“女性、生命、自由”运动",
+    "chapter": 5,
+    "placement": "international",
+    "date": "2022年9月16日起；2024年调查报告",
+    "actor": "抗议者、联合国独立国际事实调查团",
+    "archive": "社会时间线／国际参照",
+    "body": "2022年9月，吉娜·玛赫萨·阿米尼在被拘期间身亡，伊朗随即爆发席卷全国的抗议。在国家强制着装与执法权的直接压力下，女性与女孩走上街头、公开摘下头巾，也承受了严厉的镇压。2024年联合国调查团发布的报告，为后来者留存了这些行动与遭遇的证据。",
+    "quote": {
+      "text": "Woman, Life, Freedom",
+      "translationKind": "译",
+      "translation": "女性、生命、自由"
+    },
+    "context": {
+      "situation": "国家强制着装与执法权的直接压力",
+      "actors": "女性与女孩",
+      "action": "女性与女孩走上街头、公开摘下头巾，也承受了严厉的镇压。"
+    },
+    "source": "联合国调查团报告 A/HRC/55/67 及 2024年3月18日发布会。"
   },
   {
-    id: "I02", title: "喀布尔：要求重返课堂与职场的街头身影", chapter: 5, placement: "international",
-    date: "2023年3月26日—27日", actor: "喀布尔女性抗议者、事实当局、联合国阿富汗援助团",
-    archive: "社会时间线／国际参照",
-    body: "2023年3月末，在教育与工作机会接连受限的喀布尔，约二十五名女性走上街头，公开要求恢复受教育与工作的权利。集会很快遭到驱散，四名女性被捕，次日获释。联合国监测报告没有留下她们当时的逐字呐喊，却记录下一个清晰的现实：即使权利遭遇倒退，仍有人在现场为自己的未来发声。",
-    context: {"situation":"教育与工作机会接连受限的喀布尔","actors":"喀布尔女性抗议者","action":"约二十五名女性走上街头，公开要求恢复受教育与工作的权利。"},
-    source: "UNAMA《Human Rights Update: February–April 2023》。",
+    "id": "I02",
+    "title": "喀布尔：要求重返课堂与职场的街头身影",
+    "chapter": 5,
+    "placement": "international",
+    "date": "2023年3月26日—27日",
+    "actor": "喀布尔女性抗议者、事实当局、联合国阿富汗援助团",
+    "archive": "社会时间线／国际参照",
+    "body": "2023年3月末，在教育与工作机会接连受限的喀布尔，约二十五名女性走上街头，公开要求恢复受教育与工作的权利。集会很快遭到驱散，四名女性被捕，次日获释。联合国监测报告没有留下她们当时的逐字呐喊，却记录下一个清晰的现实：即使权利遭遇倒退，仍有人在现场为自己的未来发声。",
+    "context": {
+      "situation": "教育与工作机会接连受限的喀布尔",
+      "actors": "喀布尔女性抗议者",
+      "action": "约二十五名女性走上街头，公开要求恢复受教育与工作的权利。"
+    },
+    "source": "UNAMA《Human Rights Update: February–April 2023》。"
   },
   {
-    id: "I03", title: "美国 “me too.”：走红之前早已开始的十一年", chapter: 5, placement: "international",
-    date: "2006年创立，2017年广泛传播", actor: "Tarana Burke、幸存者与 me too. Movement",
-    archive: "女性自己写下的文字／国际参照",
-    body: "早在“#MeToo”标签于2017年席卷全球社交网络之前，塔拉纳·伯克（Tarana Burke）从2006年起便在社区里支持性暴力幸存者。组织历史将2006年与2017年分别记下，也让人们看见一种熟悉的时差：公众开始倾听的时间，往往远远晚于女性自己开始行动的时间。",
-    quote: {"text":"Me Too is a movement, not a moment.","translationKind":"意译","translation":"“我也是”是一场持续的运动，而非一时热潮","attribution":"Tarana Burke 演讲"},
-    context: {"situation":"公众开始倾听的时间，往往远远晚于女性自己开始行动的时间。","actors":"Tarana Burke、幸存者与 me too. Movement","action":"塔拉纳·伯克（Tarana Burke）从2006年起便在社区里支持性暴力幸存者。"},
-    source: "me too. Movement 官方历史；Tarana Burke 演讲。",
+    "id": "I03",
+    "title": "美国 “me too.”：走红之前早已开始的十一年",
+    "chapter": 5,
+    "placement": "international",
+    "date": "2006年创立，2017年广泛传播",
+    "actor": "Tarana Burke、幸存者与 me too. Movement",
+    "archive": "女性自己写下的文字／国际参照",
+    "body": "早在“#MeToo”标签于2017年席卷全球社交网络之前，塔拉纳·伯克（Tarana Burke）从2006年起便在社区里支持性暴力幸存者。组织历史将2006年与2017年分别记下，也让人们看见一种熟悉的时差：公众开始倾听的时间，往往远远晚于女性自己开始行动的时间。",
+    "quote": {
+      "text": "Me Too is a movement, not a moment.",
+      "translationKind": "意译",
+      "translation": "“我也是”是一场持续的运动，而非一时热潮",
+      "attribution": "Tarana Burke 演讲"
+    },
+    "context": {
+      "situation": "公众开始倾听的时间，往往远远晚于女性自己开始行动的时间。",
+      "actors": "Tarana Burke、幸存者与 me too. Movement",
+      "action": "塔拉纳·伯克（Tarana Burke）从2006年起便在社区里支持性暴力幸存者。"
+    },
+    "source": "me too. Movement 官方历史；Tarana Burke 演讲。"
   },
   {
-    id: "I04", title: "西班牙女足球员的有条件拒绝征召", chapter: 5, placement: "international",
-    date: "2023年8月25日联署，9月20日足协声明", actor: "Jennifer Hermoso、联署球员、FUTPRO、西班牙足协",
-    archive: "女性自己写下的文字／国际参照",
-    body: "2023年女足世界杯颁奖风波后，西班牙球员工会发表联合声明，联署球员明确表态：如果现任领导层继续留任，她们将不再接受国家队征召。一个月后，西班牙足协发表公开声明向球员、特别是 Hermoso 致歉并提出改革原则。面对越界与失范，女性同行选择以集体退场作为回应。",
-    quote: {"text":"si continúan los actuales dirigentes","translationKind":"译","translation":"如果现任领导层继续留任。","attribution":"FUTPRO 2023年8月25日球员联署原文"},
-    context: {"situation":"2023年女足世界杯颁奖风波后","actors":"Jennifer Hermoso、联署球员、FUTPRO、西班牙足协","action":"如果现任领导层继续留任，她们将不再接受国家队征召。"},
-    source: "FUTPRO 2023年8月25日球员联署原文；西班牙足协9月20日声明。",
-  },
+    "id": "I04",
+    "title": "西班牙女足球员的有条件拒绝征召",
+    "chapter": 5,
+    "placement": "international",
+    "date": "2023年8月25日联署，9月20日足协声明",
+    "actor": "Jennifer Hermoso、联署球员、FUTPRO、西班牙足协",
+    "archive": "女性自己写下的文字／国际参照",
+    "body": "2023年女足世界杯颁奖风波后，西班牙球员工会发表联合声明，联署球员明确表态：如果现任领导层继续留任，她们将不再接受国家队征召。一个月后，西班牙足协发表公开声明向球员、特别是 Hermoso 致歉并提出改革原则。面对越界与失范，女性同行选择以集体退场作为回应。",
+    "quote": {
+      "text": "si continúan los actuales dirigentes",
+      "translationKind": "译",
+      "translation": "如果现任领导层继续留任。",
+      "attribution": "FUTPRO 2023年8月25日球员联署原文"
+    },
+    "context": {
+      "situation": "2023年女足世界杯颁奖风波后",
+      "actors": "Jennifer Hermoso、联署球员、FUTPRO、西班牙足协",
+      "action": "如果现任领导层继续留任，她们将不再接受国家队征召。"
+    },
+    "source": "FUTPRO 2023年8月25日球员联署原文；西班牙足协9月20日声明。"
+  }
 ]
 const titles=['身后未来','谁书写了女性？','女性如何回应书写？','她的声音与选择','她离开之后，什么继续发生？','她的时间停在这里。','未来仍在发生','你想为未来留下什么？']
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), stage=document.querySelector('main'), modal=document.querySelector('dialog')
@@ -347,19 +556,59 @@ let page=0,region=0,nodes=[],note='',pointer=0
 let selected=-1,fromList=false
 
 const lanes=[
- ['S01','S04','S02','M01','S03','M02'],
- ['K02','S05','S07','S06','M03','S09','S08']
+ ['S01','S04','M01','S03','S02','M02'],
+ ['S07','S05','S10','K02','S06','M03','S09','S08']
 ]
 const labels={
  S01:'穿着与身体',S04:'卫生用品构想',S02:'面对公众',M01:'照片与争议',S03:'真理商店',M02:'门户评论区',
  K02:'林贤珠',S05:'卫生用品捐赠',S07:'《致真理》',S06:'同龄女性的回声',M03:'身后评价',S09:'“雪莉法”讨论',S08:'关闭评论区',
- K03:'短发声援',K04:'华莎的舞台',K06:'再回惠化站',K05:'诽谤案终审',S10:'募捐与感谢信',K01:'惠化站集会'
+ K03:'短发声援',K04:'华莎的舞台',K06:'再回惠化站',K05:'诽谤案终审',S10:'联名募捐与报道',K01:'惠化站集会'
 }
 const offset=[0,0]
 const currentIds=()=>lanes.flatMap((ids,i)=>ids.slice(offset[i],offset[i]+3))
+
 const relations={
- 'S01-K02':'议题呼应','S04-S05':'直接延续','S02-S07':'后来的重新解释',
- 'M02-S08':'平台改动'
+ 'S01-M01':'本人表达与媒体话术',
+ 'S02-M02':'主动回应与评论机制',
+ 'S03-S04':'创作背景',
+ 'S01-K02':'议题呼应 · 独立行动',
+ 'S04-S05':'直接延续',
+ 'S06-M03':'同一场访谈的两面',
+ 'M02-S08':'平台改动及其边界',
+ 'S08-S09':'平台决定与立法倡议',
+ 'S04-S10':'议题参照',
+ 'S05-S10':'议题参照'
+}
+const comparisons={
+ ...relations,
+ 'H01-S01':'跨时空呼应','H04-S05':'身后延续的不同方式','H08-S01':'女性公共表达',
+ 'M02-K01':'申诉对象与公共空间','K01-K06':'组织者回望六年前的集会',
+ 'S01-K03':'体育与娱乐领域的外貌审视','M01-K03':'外貌审视','M01-K04':'公开形象评价与警务程序',
+ 'S08-K05':'平台治理与司法追责','S09-K05':'立法讨论与司法追责',
+ 'S01-I01':'个人选择与国家强制着装及执法权','S07-I01':'事后记录如何保存证言',
+ 'M03-I03':'公众关注与行动的时间差','S06-I03':'公众关注与行动的时间差',
+ 'S02-I04':'当事人发声与同行声援','S08-I04':'机构回应与改革成效'
+}
+const relationshipNotes={
+ 'S01-K02':'林贤珠讲述了自己的穿着体验。现有材料没有记载她将这次行动归因于雪莉。',
+ 'S04-S05':'雪莉参与产品构想。SM C&C、《真理商店》团队与清潭少女推进后续计划，制作方宣布捐赠。最终交付情况尚待记录核实。',
+ 'S06-M03':'两份材料来自同一场座谈。受访者的个人感受与对公众评价的解释需要分别阅读。',
+ 'S08-S09':'平台关闭评论区有可查的执行日期。“雪莉法”是同期讨论中的称呼，资料尚不足以确认具体议案的审议状态。',
+ 'S04-S10':'两份材料可对照女性卫生与支持议题，现有记录未建立项目承接关系。',
+ 'S05-S10':'卫生用品捐赠决定和联名募捐入口各有来源，现有记录未建立项目承接关系。'
+}
+function compareLinks(id){
+ return Object.entries(comparisons).flatMap(([key,label])=>{
+  const pair=key.split('-')
+  if(!pair.includes(id))return []
+  const other=pair.find(card=>card!==id)
+  if(personalView()&&!lanes[0].includes(other))return []
+  return ['<button data-pair="'+key+'">'+label+' · '+other+' ↗</button>']
+ }).join('')
+}
+function openGap(){
+ endpoint=.83
+ go(5)
 }
 const personalIds=['S01','S03','S04','S02']
 const finished=new Set()
@@ -414,13 +663,16 @@ function finishReading(){
   moving.clearRect(0,0,width,height)
   moving.save()
   moving.globalCompositeOperation='source-over'
-  const hidden=oldSprites[1]
-  moving.globalAlpha=1-left
-  moving.drawImage(hidden.image,oldNodes[1][0]*width-hidden.center,0,hidden.width,hidden.height)
+  for(const [index,id] of personalIds.entries()){
+   if(ids.includes(id))continue
+   const hidden=oldSprites[index]
+   moving.globalAlpha=1-left
+   moving.drawImage(hidden.image,oldNodes[index][0]*width-hidden.center,0,hidden.width,hidden.height)
+  }
   sprites.forEach((sprite,k)=>{
    const [x,y]=nodes[k]
    const prev=personalIds.indexOf(ids[k])
-   const dx=prev<0?width*.19*(1-right):(oldNodes[prev][0]-x)*width*(1-left)
+   const dx=prev<0?(k<3?-1:1)*width*.19*(1-right):(oldNodes[prev][0]-x)*width*(1-left)
    const dy=prev<0?0:(oldNodes[prev][1]-y)*height*(1-left)
    const scale=prev<0?1:1+(oldSprites[prev].r/sprite.r-1)*(1-left)
    const alpha=prev<0?right:1
@@ -604,7 +856,7 @@ function movingLanes(now){
   ctx.globalAlpha=.66*Math.min(a.alpha,b.alpha)
   ctx.beginPath()
   ctx.moveTo(a.x,a.y)
-  const bend=k=>h*(w<=760?.03:[-.09,-.145,.18][k])
+  const bend=k=>h*(w<=760?.03:[-.09,-.145,.18][k%3])
   const sag=bend(a.i<0?a.j:a.i)*(1-progress)+bend(a.j<0?a.i:a.j)*progress
   ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+2*sag,b.x,b.y)
   ctx.stroke()
@@ -675,11 +927,10 @@ stage.addEventListener('pointerup',e=>{
 })
 function extras(restore=false){
  fromList=true
- const sets=['','H01 H02 H03 H04 H05 H06 H07','H06 H07 H08','M01 M02 S03 S04','','S06 M03 S07','I03 I04','I01 I02 I03 I04']
+ const sets=['','H01 H02 H03 H04 H05 H06 H07','H06 H07 H08','M01 M02','','K01 K03 K04 K05 K06','I03 I04','I01 I02 I03 I04']
  const groups=page===4?[
   ['其他女性的行动','K03 K04 K05'],
   ['从惠化站到六年后','K01 K06'],
-  ['以雪莉之名','S10'],
   ['同期媒体材料','M01 M02']
  ]:page===3?[['同期媒体材料','M01 M02']]:[['',sets[page]]]
  modal.className='list'
@@ -741,16 +992,17 @@ function bindWeaving(){
  function suggest(id){
   const candidates=Object.keys(relations).map(key=>key.split('-')).filter(pair=>pair.includes(id)).map(pair=>pair.find(other=>other!==id))
   buds.forEach((button,k)=>button.classList.toggle('suggest',candidates.includes(ids[k])))
+  if(id==='S07')return '生前录制 · 2023 年上映，点击阅读访谈档案'
   if(!candidates.length)return '这枚茧可单独阅读，换一枚试试'
-  if(candidates.some(other=>ids.includes(other)))return '将丝线牵到另一侧有光圈的茧'
-  const side=lanes[0].includes(id)?1:0
+  if(candidates.some(other=>ids.includes(other)))return ['S05','M03'].includes(id)?'牵向光圈并读，或牵回中央 2019 年':'将丝线牵到有光圈的茧'
+  const side=lanes[0].includes(candidates[0])?0:1
   const pos=lanes[side].indexOf(candidates[0])
   return '在'+(side?'右':'左')+'侧按 '+(pos<offset[side]?'←':'→')+' 寻找「'+labels[candidates[0]]+'」'
  }
  function reset(){
   selected=-1
   loose=null
-  show('点击阅读 · 滚动换茧 · 拖向另一侧的光圈',[['点选连线',pick]])
+  show('点击阅读 · 滚动换茧 · 拖向有光圈的茧',[['点选连线',pick]])
  }
  function pick(){
   selected=-2
@@ -764,9 +1016,8 @@ function bindWeaving(){
  function join(a,b){
   loose=null
   if(a===b){reset();return}
-  const left=lanes[0].includes(a)
-  if(left===lanes[0].includes(b)){start(b);return}
-  const key=left?a+'-'+b:b+'-'+a
+  const key=relations[a+'-'+b]?a+'-'+b:b+'-'+a
+  if(!relations[key]&&['M03','S05'].includes(a)&&personalIds.includes(b)){openGap();return}
   if(!relations[key]){start(a,'暂无已标注的关联，试试另一枚');return}
   woven.add(key)
   selected=-1
@@ -794,7 +1045,7 @@ function bindWeaving(){
   button.onpointerleave=()=>{
    if(!drag&&selected===-1&&!hint.querySelector('[data-linked]')){
     buds.forEach(b=>b.classList.remove('suggest'))
-    hint.firstChild.textContent='点击阅读 · 滚动换茧 · 拖向另一侧的光圈'
+    hint.firstChild.textContent='点击阅读 · 滚动换茧 · 拖向有光圈的茧'
    }
   }
   button.onpointerdown=e=>{
@@ -815,12 +1066,14 @@ function bindWeaving(){
    if(!loose){
     if(selected===-1){
      buds.forEach(b=>b.classList.remove('suggest'))
-     if(!hint.querySelector('[data-linked]'))hint.firstChild.textContent='点击阅读 · 滚动换茧 · 拖向另一侧的光圈'
+     if(!hint.querySelector('[data-linked]'))hint.firstChild.textContent='点击阅读 · 滚动换茧 · 拖向有光圈的茧'
     }
     activate(k)
     return
    }
-   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.bud')
+   const destination=document.elementFromPoint(e.clientX,e.clientY)
+   const target=destination?.closest('.bud')
+   if(['S05','M03'].includes(ids[k])&&Math.abs(e.clientX-innerWidth/2)<innerWidth*.05){loose=null;openGap();return}
    loose=null
    if(target)join(ids[k],ids[buds.indexOf(target)])
    else start(ids[k])
@@ -841,7 +1094,7 @@ function dual(){
  }).join('')
  return headings+controls+'<div class="axis">2019</div>'+nodes.map(([x,y,size],k)=>{
  const id=ids[k],card=archive.find(a=>a.id===id)
- const date=id==='K01'?'回看 2018':card.date.match(/\d{4}/)?.[0]||''
+ const date=id==='S07'?'生前录制 · 2023 上映':card.date.match(/\d{4}/)?.[0]||''
  return '<button class="bud '+(k>=3?'cool':'')+'" style="left:'+x*100+'%;top:'+(y-size/2)*100+'%;height:'+size*100+'%"><span>'+labels[id]+'<small>'+date+'</small></span></button>'
  }).join('')+'<div class="trail">触碰一枚茧，沿丝线寻找另一侧的档案</div>'
 }
@@ -858,11 +1111,37 @@ function read(ids){
  modal.className='fabric'
  reader.innerHTML=(fromList?'<button onclick="extras(true)">← 返回档案</button>':'')+ids.split(' ').map(id=>{
  const a=archive.find(item=>item.id===id),q=a.quote
- const quote=q?'<blockquote>'+q.text+'<br>'+q.translationKind+' · '+q.translation+(q.attribution?'<br><small>'+q.attribution+'</small>':'')+'</blockquote>':''
- const sections=a.displaySections?a.displaySections.map(part=>'<h4>'+part.label+'</h4><p>'+part.text+'</p>').join(''):'<p>'+a.body+'</p>'
- const note=a.id==='S06'?'<p>受访个体自述受到鼓舞</p>':''
- return '<article><small>'+a.id+' · '+a.date+'</small><h2>'+a.title+'</h2><p>主体　'+a.actor+'<br>档案归属　'+a.archive+'</p>'+note+quote+sections+'<h4>出处</h4><p>'+a.source+'</p></article>'
+ const quote=a.excerpt?'<blockquote>'+a.excerpt+'</blockquote>':q?'<blockquote>'+q.text+'<br>'+q.translationKind+' · '+q.translation+(q.attribution?'<br><small>'+q.attribution+'</small>':'')+'</blockquote>':''
+ const sections=id==='S10'?'<p>微公益的“女生扶持计划”页面可核实联名募捐入口。《太报》9月26日报道了写给雪莉的感谢信。两份材料不足以确认信件出自该项目。</p>':a.displaySections?a.displaySections.map(part=>'<h4>'+part.label+'</h4><p>'+part.text+'</p>').join(''):'<p>'+a.body+'</p>'
+ const note=({
+  S05:'后续参与方 · SM C&C、《真理商店》团队、清潭少女。制作方宣布捐赠，交付情况待核。',
+  S06:'受访个体自述受到鼓舞',S07:'生前录制 · 身后剪辑与上映',M03:'与 S06 同一场访谈',S10:'议题参照 · 项目页与二手报道分开阅读'
+ })[id]||''
+ return '<article><small>'+a.id+' · '+a.date+'</small><h2>'+a.title+'</h2><p>主体　'+a.actor+'<br>档案归属　'+a.archive+'</p>'+(note?'<p>'+note+'</p>':'')+quote+sections+'<h4>出处</h4><p>'+a.source+'</p></article>'
  }).join('<hr>')
+ const key=ids.replace(' ','-')
+ if(relations[key]||comparisons[key]){
+  reader.insertAdjacentHTML('afterbegin','<h3>'+comparisons[key]+'</h3><p>'+(relationshipNotes[key]||'')+'</p>')
+ }
+ const home=ids.split(' ')[0]
+ const links=ids.includes(' ')?'<button data-single="'+home+'">返回 '+home+'</button>':compareLinks(home)
+ const gap=['S05','M03'].includes(home)&&!personalView()?'<button data-gap>牵回她的时间 ↗</button>':''
+ reader.insertAdjacentHTML('beforeend','<nav class="pair-links">'+links+gap+'</nav>')
+ for(const link of reader.querySelectorAll('[data-pair]')){
+  link.onclick=()=>{
+   const previous=readingId
+   read(link.dataset.pair.replace('-',' '))
+   readingId=previous
+   reader.querySelector('[data-single]').dataset.single=home
+  }
+ }
+ const back=reader.querySelector('[data-single]')
+ if(back){
+  back.textContent='返回单卡'
+  back.onclick=()=>read(back.dataset.single)
+ }
+ const returnLine=reader.querySelector('[data-gap]')
+ if(returnLine)returnLine.onclick=openGap
  modal.showModal();modal.scrollTop=0
 }
 function go(i){
@@ -1115,7 +1394,7 @@ function paint(){
    const [j,k]=key.split('-').map(id=>ids.indexOf(id))
    if(j<0||k<0)continue
    const [x,y]=nodes[j],[u,v]=nodes[k]
-   beam(ctx,x*w,y*h,u*w,v*h,h*(w<=760?.03:[-.09,-.145,.18][j]),h*.065)
+   beam(ctx,x*w,y*h,u*w,v*h,h*(w<=760?.03:[-.09,-.145,.18][j%3]),h*.065)
   }
  }
  if(page===5){silk(-.1,.43,.46,.03,20);silk(endpoint,1.1,.49,-.03,18)}
