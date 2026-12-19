@@ -1,4 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>身后未来 · 丝</title>
+<!-- 汇文明朝体 · 特里王 / ZeoSeven Fonts 256 -->
+<link rel="stylesheet" href="https://fontsapi.zeoseven.com/256/main/result.css" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% 50%,#19151b,#09090e 65%);color:#f6e9d7;font:16px/1.8 "Songti SC",serif;min-height:100svh}
 button,input{font:inherit;color:inherit;background:none;border:0;letter-spacing:.12em;padding:9px;cursor:pointer}button:hover,button:focus-visible,.active{color:#ffc285;text-decoration:underline;text-underline-offset:8px}
@@ -146,6 +148,18 @@ html:lang(en) .label{white-space:normal;width:27%;line-height:1.3;text-wrap:bala
 dialog.fabric{isolation:isolate;overflow-x:hidden;background:#100f18}
 dialog.fabric:before{content:"";position:absolute;inset:-4%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 63% at center,#0c0b14fa 10%,#100f18db 63%,#110e1933 100%),var(--weave) center/100% 100% no-repeat;transform-origin:50% 120%;transform:skewX(var(--tilt,0deg)) scaleY(var(--lift,1));transition:transform .55s ease-out}
 dialog.fabric #reader{position:relative}
+html:lang(zh-CN){--book:"Baskerville","Huiwen-mincho","汇文明朝体","Songti SC","STSong",serif}
+html:lang(zh-CN) :is(h1,h2,.wing strong,#brand){font-family:"Huiwen-mincho","汇文明朝体","Songti SC",serif}
+.bud{border:0;background:transparent;appearance:none;overflow:visible;pointer-events:auto;z-index:1}
+.bud:before{content:"";position:absolute;inset:-6% 0;border-radius:50%}
+.bud span{left:0}
+.trail{z-index:2}
+.trail.invite{left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:10px 22px;top:81%;background:linear-gradient(90deg,transparent,#100e16ef 12% 88%,transparent);color:#ffebd1;text-shadow:0 1px 5px #000}
+.trail.invite button:first-of-type{color:#ffcf8a}
+.trail.invite button+button{border:none;color:#cfbfae}
+.trail.invite:before{content:"";display:block;width:100%;height:1px;margin-bottom:8px;background:linear-gradient(90deg,transparent,#f4ce975e,transparent)}
+@media(max-width:760px){.trail.invite{width:100%;top:80.5%;padding:3px 7px}.trail.invite:before{margin-bottom:3px}.trail.invite button{min-height:30px}.sliding .bud small{margin-top:1px}}
+@media(max-height:600px){.trail.invite{top:77%;padding:0 4px}.trail.invite:before{display:none}}
 </style>
 <canvas></canvas><header><button id="brand" onclick="go(0)">身 后 未 来</button><button id="extra" onclick="extras()">选读</button><button id="contents" onclick="menu()">目录</button><button class="language" onclick="switchLanguage()">EN</button></header><main></main><footer></footer>
 <dialog><button id="close" onclick="this.parentNode.close()">关闭 ×</button><button class="language" onclick="switchLanguage()">EN</button><div id="reader"></div></dialog>
@@ -942,7 +956,7 @@ const words={
  '生前录制 · 2023 年上映，点击阅读访谈档案':'Recorded in her lifetime, released in 2023. Open the interview.',
  '这枚茧可单独阅读，换一枚试试':'This cocoon stands alone. Try another.',
  '牵向光圈并读，或牵回中央 2019 年':'Drag to a glow or back to 2019',
- '将丝线牵到有光圈的茧':'Drag the thread to a glowing cocoon',
+ '将丝线牵到有光圈的茧':'Tap or drag to a glowing cocoon',
  '点击阅读 · 滚动换茧 · 拖向有光圈的茧':'Click to read · Scroll to browse · Drag to a glow',
  '点选连线':'Link by tapping','请选择第一枚茧':'Choose a first cocoon','未找到关联':'No recorded link','阅读档案':'Read','取消':'Cancel','解开':'Unlink','并读':'Read together',
  '社会时间':'Social time','上一枚':' · Previous','下一枚':' · Next','生前录制 · 2023 上映':'Recorded earlier · 2023','触碰一枚茧，沿丝线寻找另一侧的档案':'Touch a cocoon to follow a thread',
@@ -1043,10 +1057,17 @@ function finishReading(){
  if(!readingId||modal.open)return
  const id=readingId
  readingId=null
+ if(page===4&&!personalView()){offerThread(id);return}
  if(!personalView()||finished.has(id))return
  finished.add(id)
  if(finished.size<4){
   stage.innerHTML=ui(personalStage())
+  if(page===4){
+   const cue=stage.querySelector('.trail')
+   const left=4-finished.size
+   cue.textContent=english?'Read '+left+' more to begin linking · '+finished.size+' / 4':'再读 '+left+' 枚茧，就可以开始连线　·　'+finished.size+' / 4'
+   if(!reduced.matches)cue.animate([{opacity:0},{opacity:1}],{duration:440})
+  }
   stage.querySelectorAll('.bud')[personalIds.indexOf(id)].focus({preventScroll:true})
   return
  }
@@ -1054,6 +1075,7 @@ function finishReading(){
  const oldSprites=sprites.slice()
  offset.fill(0)
  go(4)
+ offerThread(id)
  if(reduced.matches)return
  opening=true
  const start=performance.now()
@@ -1384,6 +1406,7 @@ function turn(side,dir){
  const next=Math.max(0,Math.min(lanes[side].length-3,offset[side]+dir))
  if(next===offset[side])return
  offset[side]=next
+ invitation=null
  if(typeof selected==='string'&&!currentIds().includes(selected))selected=-2
  stage.innerHTML=ui(dual())
  bindWeaving()
@@ -1406,7 +1429,18 @@ stage.addEventListener('wheel',e=>{
 },{passive:false})
 let swipe=null
 stage.addEventListener('pointerdown',e=>{
- swipe=e.target.closest('button')?null:[e.clientX,e.clientY]
+ swipe=null
+ if(e.target.closest('button')||transition||opening)return
+ if(page===4||page===3){
+  const hit=clouds.findIndex(c=>overShell(c,e.clientX,e.clientY))
+  if(hit>=0){
+   const bud=stage.querySelectorAll('.bud')[hit]
+   if(personalView())bud.click()
+   else bud.onpointerdown(e)
+   return
+  }
+ }
+ swipe=[e.clientX,e.clientY]
 })
 stage.addEventListener('pointerup',e=>{
  if(!swipe)return
@@ -1460,15 +1494,118 @@ function addBuds(ids){
  motes.length=oldCount
 }
 const woven=new Set()
+// A suspended, translucent silk frame. Each documented pair owns one layer.
+const gauze=document.createElement('canvas')
+canvas.before(gauze)
+gauze.setAttribute('aria-hidden','true')
+let clothKey=''
+function updateCloth(){
+ gauze.hidden=page!==4
+ if(gauze.hidden)return
+ const size=Math.min(innerWidth*1.04,innerHeight*.85)
+ const resolution=Math.min(1800,Math.ceil(size*devicePixelRatio))
+ const signature=resolution+':'+[...woven].sort().join(',')
+ if(signature===clothKey)return
+ const grew=clothKey&&clothKey.split(':')[0]===String(resolution)
+ clothKey=signature
+ gauze.width=resolution
+ gauze.height=Math.ceil(resolution*1.3)
+ gauze.style.cssText='width:'+size+'px;height:'+size*1.3+'px;left:50%;top:49%;transform:translate(-50%,-50%);opacity:.86'
+ const c=gauze.getContext('2d')
+ c.scale(resolution/1000,resolution/1000)
+ c.translate(500,650)
+ let state=29301
+ function rand(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296}
+ const rim=(t,r=467)=>[Math.cos(t)*(r+3*Math.sin(5*t)+2*Math.sin(9*t))*.94,Math.sin(t)*(r+4*Math.cos(3*t))]
+ const progress=woven.size/Object.keys(relations).length
+ const wash=c.createRadialGradient(-80,-95,10,0,0,480)
+ wash.addColorStop(0,'rgba(211,185,166,'+(.025+.06*progress)+')')
+ wash.addColorStop(.72,'rgba(230,207,190,'+(.045+.09*progress)+')')
+ wash.addColorStop(1,'rgba(240,219,184,'+(.08+.13*progress)+')')
+ c.fillStyle=wash
+ c.beginPath()
+ for(let j=0;j<=400;j++)c.lineTo(...rim(j*tau/400))
+ c.fill()
+ c.save()
+ c.clip()
+ c.globalCompositeOperation='lighter'
+ function veil(layer){
+  state=12991+layer*728
+  const base=layer*2.39996
+  for(let i=0;i<(layer?320:840);i++){
+   const a=layer?base+(rand()-.5)*1.55:rand()*tau
+   const b=a+.7+rand()*3.9
+   const [x,y]=rim(a),[u,v]=rim(b)
+   const curl=(rand()-.5)*210
+   c.beginPath()
+   c.moveTo(x,y)
+   c.bezierCurveTo(x*.72+curl,y*.78,u*.67,v*.63-curl,u,v)
+   c.lineWidth=.3+rand()*1.1
+   c.globalAlpha=(layer?.023:.018)*(.35+rand())
+   c.strokeStyle=i%4?'#ffdfbd':'#bdbfed'
+   c.stroke()
+  }
+  // Fine folded fans accumulate around the rim, opening towards the centre.
+  if(layer)for(let i=0;i<190;i++){
+   const [x,y]=rim(base+.36*rand()),[u,v]=rim(base+2.2+rand()*.74)
+   c.beginPath();c.moveTo(x,y)
+   c.quadraticCurveTo(110*Math.sin(base)+rand()*55,140*Math.cos(base),u,v)
+   c.lineWidth=.56;c.globalAlpha=.029;c.stroke()
+  }
+ }
+ veil(0)
+ Object.keys(relations).forEach((key,i)=>{if(woven.has(key))veil(i+1)})
+ c.restore()
+ state=7853
+ for(let i=0;i<65;i++){
+  c.strokeStyle=i%3?'#fae2c6':'#c3bed9'
+  c.lineWidth=.4+rand()
+  c.globalAlpha=.055+progress*.045
+  const r=456+rand()*16
+  c.beginPath()
+  for(let j=0;j<=280;j++)c.lineTo(...rim(j*tau/280,r+rand()*3))
+  c.stroke()
+ }
+ c.globalAlpha=.42;c.lineWidth=1.1
+ c.beginPath();c.moveTo(0,-650);c.lineTo(0,-485)
+ c.stroke();c.beginPath();c.arc(0,-477,8,0,tau);c.stroke()
+ if(grew&&!reduced.matches)gauze.animate([{opacity:.54},{opacity:.94},{opacity:.86}],{duration:950})
+}
+let invitation=null
+function nextPair(id){
+ const options=Object.keys(relations).filter(k=>k.split('-').includes(id)&&!woven.has(k))
+ return options.find(k=>k.split('-').every(x=>currentIds().includes(x)))||options[0]
+}
+function offerThread(id){
+ if(page!==4||personalView())return
+ invitation=id
+ selected=-1
+ bindWeaving()
+}
+function locatePair(id,key){
+ const pair=key.split('-')
+ lanes.forEach((lane,i)=>{
+  for(const card of pair){
+   const pos=lane.indexOf(card)
+   if(pos>=0)offset[i]=Math.max(0,Math.min(lane.length-3,Math.max(pos-2,Math.min(pos,offset[i]))))
+  }
+ })
+ invitation=null
+ selected=id
+ stage.innerHTML=ui(dual())
+ bindWeaving()
+}
+
 let loose=null
 function bindWeaving(){
  const ids=currentIds()
  const buds=[...stage.querySelectorAll('.bud')]
  const hint=stage.querySelector('.trail')
  hint.setAttribute('aria-live','polite')
- let drag=null
+ let drag=null,handledPointer=false
  function show(message,controls=[]){
   if(typeof selected!=='string')buds.forEach(b=>b.classList.remove('suggest'))
+  hint.classList.toggle('invite',!!invitation)
   hint.textContent=ui(message)
   for(const [label,action] of controls){
    const button=document.createElement('button')
@@ -1482,17 +1619,20 @@ function bindWeaving(){
  }
 
  function suggest(id){
-  const candidates=Object.keys(relations).map(key=>key.split('-')).filter(pair=>pair.includes(id)).map(pair=>pair.find(other=>other!==id))
+  const available=Object.keys(relations).filter(key=>key.split('-').includes(id))
+  const remaining=available.filter(key=>!woven.has(key))
+  const candidates=(remaining.length?remaining:available).map(key=>key.split('-')).filter(pair=>pair.includes(id)).map(pair=>pair.find(other=>other!==id))
   buds.forEach((button,k)=>button.classList.toggle('suggest',candidates.includes(ids[k])))
   if(id==='S07')return '生前录制 · 2023 年上映，点击阅读访谈档案'
   if(!candidates.length)return '这枚茧可单独阅读，换一枚试试'
-  if(candidates.some(other=>ids.includes(other)))return ['S05','M03'].includes(id)?'牵向光圈并读，或牵回中央 2019 年':'将丝线牵到有光圈的茧'
+  if(candidates.some(other=>ids.includes(other)))return ['S05','M03'].includes(id)?'牵向光圈并读，或牵回中央 2019 年':(english?'Tap or drag to a glowing cocoon':'点选有光圈的茧，或将丝线牵向它')
   const side=lanes[0].includes(candidates[0])?0:1
   const pos=lanes[side].indexOf(candidates[0])
   if(english)return 'Use '+(pos<offset[side]?'←':'→')+' on the '+(side?'right':'left')+' to find '+ui(labels[candidates[0]])
   return '在'+(side?'右':'左')+'侧按 '+(pos<offset[side]?'←':'→')+' 寻找「'+labels[candidates[0]]+'」'
  }
  function reset(){
+  invitation=null
   selected=-1
   loose=null
   show('点击阅读 · 滚动换茧 · 拖向有光圈的茧',[['点选连线',pick]])
@@ -1502,11 +1642,13 @@ function bindWeaving(){
   show('请选择第一枚茧',[['取消',reset]])
  }
  function start(id,message=''){
+  invitation=null
   selected=id
   const clue=suggest(id)
   show(message?('未找到关联 · '+clue):clue,[['阅读档案',()=>read(id)],['取消',reset]])
  }
  function join(a,b){
+  invitation=null
   loose=null
   if(a===b){reset();return}
   const key=relations[a+'-'+b]?a+'-'+b:b+'-'+a
@@ -1514,58 +1656,49 @@ function bindWeaving(){
   if(!relations[key]){start(a,'暂无已标注的关联，试试另一枚');return}
   woven.add(key)
   selected=-1
-  show(labels[a]+' · '+relations[key]+' · '+labels[b],[
+  show(labels[a]+' · '+relations[key]+' · '+labels[b]+(english?'　Silk ':'　织入 ')+woven.size+' / '+Object.keys(relations).length,[
    ['并读',()=>read(key.replace('-',' '))],
    ['解开',()=>{woven.delete(key);reset()}]
   ])
  }
  function activate(k){
-  if(selected===-1)read(ids[k])
+  if(selected===-1||selected===ids[k])read(ids[k])
   else if(selected===-2)start(ids[k])
   else join(selected,ids[k])
  }
  buds.forEach((button,k)=>{
   button.onclick=e=>{
-   if(e.detail!==0)return
+   if(e.detail&&handledPointer){handledPointer=false;return}
    activate(k)
-  }
-  button.onpointerenter=()=>{
-   if(page===4&&!drag&&selected===-1&&!hint.querySelector('[data-linked]')){
-    const clue=suggest(ids[k])
-    hint.firstChild.textContent=ui(clue)
-   }
-  }
-  button.onpointerleave=()=>{
-   if(!drag&&selected===-1&&!hint.querySelector('[data-linked]')){
-    buds.forEach(b=>b.classList.remove('suggest'))
-    hint.firstChild.textContent=ui('点击阅读 · 滚动换茧 · 拖向有光圈的茧')
-   }
   }
   button.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0)return
+   handledPointer=false
    button.setPointerCapture(e.pointerId)
    drag={x:e.clientX,y:e.clientY,id:e.pointerId}
   }
   button.onpointermove=e=>{
    if(!drag||drag.id!==e.pointerId)return
    if(!loose&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
-   if(!loose)hint.textContent=ui(suggest(ids[k]))
+   if(!loose){invitation=null;hint.classList.remove('invite');hint.textContent=ui(suggest(ids[k]))}
    loose=[k,e.clientX,e.clientY]
    animateDust(performance.now())
   }
   button.onpointerup=e=>{
    if(!drag||drag.id!==e.pointerId)return
    drag=null
+   handledPointer=true
    if(!loose){
     if(selected===-1){
      buds.forEach(b=>b.classList.remove('suggest'))
-     if(!hint.querySelector('[data-linked]'))hint.firstChild.textContent=ui('点击阅读 · 滚动换茧 · 拖向有光圈的茧')
+     if(!invitation&&!hint.querySelector('[data-linked]'))hint.firstChild.textContent=ui('点击阅读 · 滚动换茧 · 拖向有光圈的茧')
     }
     activate(k)
     return
    }
    const destination=document.elementFromPoint(e.clientX,e.clientY)
-   const target=destination?.closest('.bud')
+   const hit=clouds.findIndex(c=>overShell(c,e.clientX,e.clientY))
+   const target=hit>=0?buds[hit]:destination?.closest('.bud')
    if(['S05','M03'].includes(ids[k])&&Math.abs(e.clientX-innerWidth/2)<innerWidth*.05){loose=null;openGap();return}
    loose=null
    if(target)join(ids[k],ids[buds.indexOf(target)])
@@ -1573,7 +1706,16 @@ function bindWeaving(){
   }
   button.onlostpointercapture=()=>{if(drag){drag=null;reset()}}
  })
- if(selected===-1)reset()
+ if(invitation){
+  const id=invitation,key=nextPair(id)
+  const title=ui(labels[id])
+  const message=key?(english?'Draw a thread from “'+title+'”':'从「'+title+'」牵出一根丝线'):
+   id==='S07'?(english?'Dear Jinri · Read independently':'《致真理》单独阅读，未标注连线'):
+   (english?'All links woven for “'+title+'”':'「'+title+'」的关联已织入绢面')
+  const controls=key?[[english?'Start linking':'开始连线',()=>locatePair(id,key)]]:[]
+  show(message,[...controls,[english?'Keep reading':'继续阅读',reset]])
+  if(!reduced.matches)hint.animate([{opacity:0,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:440})
+ }else if(selected===-1)reset()
  else if(selected===-2)pick()
  else start(selected)
 }
@@ -1600,7 +1742,7 @@ function menu(){
 }
 function read(ids){
  dialogView='read';activeCards=ids
- readingId=personalView()&&!fromList&&personalIds.includes(ids)?ids:null
+ readingId=!fromList&&(personalView()?personalIds.includes(ids):page===4&&currentIds().includes(ids))?ids:null
  hoverIndex=-1
  if(!modal.style.getPropertyValue('--weave'))weavePaper()
  modal.className='fabric'
@@ -1647,7 +1789,7 @@ function go(i,translating=false){
  hoverIndex=-1
  stage.classList.remove('turning')
  if(!translating)modal.close()
- page=i;if(!translating)selected=-1
+ page=i;if(!translating){selected=-1;invitation=null}
  stage.classList.toggle('sliding',i===4&&!personalView())
  stage.classList.toggle('personal-view',personalView())
  if(!translating)fromList=false
@@ -1896,6 +2038,7 @@ function cocoon(x,y,r,tilt,cool,lit,ctx,particles){
  ctx.restore()
 }
 function paint(){
+ updateCloth()
  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2)
  for(const layer of [canvas,air]){
   layer.width=w*d
