@@ -109,12 +109,17 @@ h1{letter-spacing:.19em;font-size:clamp(26px,2.75vw,54px);line-height:1.45}
 section{top:14%}section>button{margin:1.7vh 1.25vw 0;font-size:.9em;color:#d1c1af}
 .hero{top:35%;left:10.5%}.hero h1{letter-spacing:.23em;line-height:1.35;font-size:clamp(48px,5.7vw,116px)}
 .hero i{display:block;font-size:clamp(17px,1.65vw,34px);color:var(--honey);letter-spacing:.16em;margin-top:1vh}
-.hero button,.manifesto button,footer button:last-child:not(:only-child),form button{padding:8px 0;border-bottom:1px solid #d3ae7859;letter-spacing:.16em}
+.hero button,.manifesto .read-link,footer button:last-child:not(:only-child),form button{padding:8px 0;border-bottom:1px solid #d3ae7859;letter-spacing:.16em}
 .hero button{margin-top:8vh;font-size:15px}
-.manifesto{position:absolute;top:39%;left:48%;width:47%;text-align:left;text-shadow:0 2px 15px #06060b}
-.manifesto h2{font-size:clamp(26px,2.6vw,62px);line-height:1.55;letter-spacing:.08em;margin:1rem 0}
-.manifesto small,.manifesto button{font-size:14px}
-.manifesto button{margin-top:2vh}
+.manifesto{display:block;padding:0;letter-spacing:normal;position:absolute;top:39%;left:48%;width:47%;text-align:left;text-shadow:0 2px 15px #06060b}
+.manifesto .verse{display:block;font-family:var(--display);font-weight:400;text-wrap:balance;font-size:clamp(26px,2.6vw,62px);line-height:1.55;letter-spacing:.08em;margin:1rem 0}
+.manifesto small,.manifesto .read-link{font-size:14px}
+.manifesto .read-link{display:inline-block;margin-top:2vh}
+.manifesto:hover,.manifesto:focus-visible{text-decoration:none;color:#ffdfb5}
+.manifesto:hover .read-link,.manifesto:focus-visible .read-link{border-color:currentColor}
+[data-read]{touch-action:manipulation}
+.archive-hit:focus-visible{outline:1px solid var(--honey);outline-offset:3px}
+@media(max-height:520px){.manifesto .verse{font-size:clamp(15px,4.6vh,21px);margin:.35em 0}.manifesto .read-link{margin-top:0;padding:3px 0}}
 .trail,footer small{color:#cfbfae;font-size:13px;letter-spacing:.09em}
 .axis{background:#0c0b12;border-radius:50%;font-family:var(--book);font-variant-numeric:oldstyle-nums}
 .wing strong{margin:.25em 0}.wing{font-size:14px}.wing:not(.right) strong,.personal-view .bud{color:#f7daba}
@@ -141,7 +146,7 @@ html:lang(en) .label{white-space:normal;width:27%;line-height:1.3;text-wrap:bala
  h1{font-size:clamp(21px,5.6vw,32px);letter-spacing:.06em}section{padding:0 3%}
  .bud span,.trail,footer small{font-size:11px;letter-spacing:.02em}.bud small{margin-top:2px;font-size:10px}
  .wing{font-size:0}.wing strong{font-size:16px}
- .manifesto{left:49%;top:35%;width:47%}.manifesto h2{font-size:21px}.manifesto small,.manifesto button{font-size:12px}
+ .manifesto{left:49%;top:35%;width:47%}.manifesto .verse{font-size:21px}.manifesto small,.manifesto .read-link{font-size:12px}
  html:lang(en) .trail{font-size:11px;line-height:1.2;top:83%}
  html:lang(en) .label{width:32%;padding:4px}
  dialog.fabric article{font-size:16px;text-align:left}article blockquote{padding-left:.8em;font-size:1.04em}
@@ -155,7 +160,7 @@ dialog.fabric{
 dialog.fabric #reader{position:relative;isolation:isolate;z-index:0}
 dialog.fabric #reader:before{
  content:"";position:absolute;inset:0 -9%;z-index:-1;pointer-events:none;
- background:var(--weave) center/100% 100% no-repeat;opacity:.25;
+ background:var(--weave,none) center/100% 100% no-repeat;opacity:.25;
  -webkit-mask-image:radial-gradient(ellipse,#0002 38%,#000 96%);
  mask-image:radial-gradient(ellipse,#0002 38%,#000 96%);
  transform-origin:50% 120%;transform:skewX(var(--tilt,0deg)) scaleY(var(--lift,1));transition:transform .55s ease-out
@@ -1118,7 +1123,7 @@ function personalStage(){
  const items=nodes.map(([x,y,size],i)=>{
   const id=personalIds[i]
   const date=['2016 — 2019','2018 — 2019','2018 — 2019','2019'][i]
-  return '<button class="bud '+(finished.has(id)?'done':'')+'" style="left:'+x*100+'%;top:'+(y-size/2)*100+'%;height:'+size*100+'%" onclick="read(&quot;'+id+'&quot;)"><span>'+labels[id]+'<small>'+date+'</small></span></button>'
+  return '<button class="bud '+(finished.has(id)?'done':'')+'" style="left:'+x*100+'%;top:'+(y-size/2)*100+'%;height:'+size*100+'%" data-read="'+id+'"><span>'+labels[id]+'<small>'+date+'</small></span></button>'
  }).join('')
  const prompt=finished.size===4?'她的时间停在 2019 年。':'点击蚕茧阅读　'+finished.size+' / 4　·　读完后展开她离开之后的时间'
  return header+items+'<div class="trail" aria-live="polite">'+prompt+'</div>'
@@ -1254,6 +1259,19 @@ function overShell(cloud,x,y){
  const left=surface(Math.PI-angle)[0]*radius
  return u>=left&&u<=right
 }
+// One listener survives every chapter, region and language re-render.
+stage.addEventListener('click',e=>{
+ if(modal.open||regionRun)return
+ const button=e.target.closest('[data-read]')
+ if(button){
+  if(!button.hidden&&!button.disabled)read(button.dataset.read)
+  return
+ }
+ if(e.target.closest('button,input')||page>2||!e.detail)return
+ // Rounded button boxes can miss the sloping edges of a drawn cocoon.
+ const cloud=clouds.find(c=>overShell(c,e.clientX,e.clientY))
+ if(cloud?.button?.dataset.read)read(cloud.button.dataset.read)
+})
 stage.addEventListener('pointermove',e=>{
  if(e.pointerType==='touch'||transition||opening||regionRun||modal.open)return
  if(!reduced.matches)disturb(e.clientX,e.clientY,performance.now())
@@ -1510,6 +1528,7 @@ stage.addEventListener('wheel',e=>{
 let swipe=null
 stage.addEventListener('pointerdown',e=>{
  swipe=null
+ if(page!==3&&page!==4)return
  if(e.target.closest('button')||transition||opening)return
  if(page===4||page===3){
   const hit=clouds.findIndex(c=>overShell(c,e.clientX,e.clientY))
@@ -1903,7 +1922,7 @@ function read(ids){
  dialogView='read';activeCards=ids
  readingId=!fromList&&(personalView()?personalIds.includes(ids):page===4&&currentIds().includes(ids))?ids:null
  hoverIndex=-1
- if(!modal.style.getPropertyValue('--weave'))weavePaper()
+
  modal.className='fabric'
  reader.innerHTML=ui(fromList?'<button onclick="extras(true)">← 返回档案</button>':'')+ids.split(' ').map(id=>{
  const a=archive.find(item=>item.id===id),q=a.quote
@@ -1940,7 +1959,15 @@ function read(ids){
  }
  const returnLine=reader.querySelector('[data-gap]')
  if(returnLine)returnLine.onclick=openGap
- modal.showModal();modal.scrollTop=0
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+ // Let the browser present the text before rendering the optional textile.
+ if(!modal.style.getPropertyValue('--weave'))requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!modal.open||dialogView!=='read'||modal.style.getPropertyValue('--weave'))return
+  const savedSeed=seed
+  try{weavePaper()}catch(error){console.warn('Reading texture unavailable',error)}
+  finally{seed=savedSeed}
+ }))
 }
 const futures=['I01','I02','I03','I04']
 const futureLabels=[
@@ -1952,7 +1979,7 @@ const arrivals=[],thresholds=[.16,.38,.61,.84]
 function futureScene(){
  nodes=innerWidth<=760?[[.25,.323,.138],[.75,.352,.155],[.25,.563,.161],[.75,.583,.137]]:
  [[.15,.426,.246],[.385,.508,.214],[.615,.394,.262],[.85,.49,.218]]
- const buds=nodes.map(([x,y,h],i)=>'<button hidden class="bud future" style="left:'+x*100+'%;top:'+(y-h/2)*100+'%;height:'+h*100+'%" onclick="read(&quot;'+futures[i]+'&quot;)"><span>'+futureLabels[+english][i]+'</span></button>').join('')
+ const buds=nodes.map(([x,y,h],i)=>'<button hidden class="bud future" style="left:'+x*100+'%;top:'+(y-h/2)*100+'%;height:'+h*100+'%" data-read="'+futures[i]+'"><span>'+futureLabels[+english][i]+'</span></button>').join('')
  return buds+'<button id="selvage"><span aria-hidden="true">→</span></button><div id="unroll" aria-live="polite"></div>'
 }
 function positionSilk(){
@@ -2173,14 +2200,14 @@ function go(i,translating=false,unfold=false){
  if(personalView())nodes=innerWidth<=760?
  [[.25,.334,.16],[.75,.334,.16],[.25,.635,.18],[.75,.635,.18]]:
  [[.135,.505,.315],[.372,.403,.277],[.615,.542,.34],[.856,.414,.298]]
- const action=(label,ids,x,y)=>'<button class="label" style="left:'+100*x+'%;top:'+100*y+'%" onclick="read(\''+ids+'\')">'+label+'</button>'
+ const action=(label,ids,x,y)=>'<button class="label" style="left:'+100*x+'%;top:'+100*y+'%" data-read="'+ids+'">'+label+'</button>'
  const group=(labels,ids)=>nodes.map(([x,y,h],k)=>action(labels[k],ids[k],x,y+h*.52+.048)).join('')
  let content='<section><h1>'+titles[i]+'</h1>'
  if(i===1)content+=['中国','朝鲜王朝','日本'].map((r,k)=>'<button class="'+(region===k?'active':'')+'" onclick="changeRegion('+k+')">'+r+'</button>').join('')
  content+='</section>'
  if(i===0)content='<div class="hero"><h1>身后未来</h1><i>' + (english?'身　后　未　来':'The Future After Death') + '</i><button onclick="go(1)">进入时间之间　→</button></div>'
  if(i===1)content+=group(pair.split(' ').slice(0,2).map(id=>archive.find(a=>a.id===id).title),[pair.slice(0,3),pair.slice(4)])+action('并读',pair,.5,.57)
- if(i===2)content+='<div class="manifesto"><small>'+(english?'Hiratsuka Raichō · Seitō · 1911':'平塚雷鸟　·　《青鞜》　·　1911')+'</small><h2>'+(english?'“In the beginning, woman was indeed the sun.”':'「远古之初，女性确实是太阳。」')+'</h2><button onclick="read(&quot;H08&quot;)">'+(english?'Read the first issue ↗':'读创刊词　↗')+'</button></div>'
+ if(i===2)content+='<button type="button" class="manifesto" data-read="H08"><small>'+(english?'Hiratsuka Raichō · Seitō · 1911':'平塚雷鸟　·　《青鞜》　·　1911')+'</small><span class="verse">'+(english?'“In the beginning, woman was indeed the sun.”':'「远古之初，女性确实是太阳。」')+'</span><span class="read-link">'+(english?'Read the first issue ↗':'读创刊词　↗')+'</span></button>'
  if(i===3||i===4)content=personalView()?personalStage():dual()
  if(i===5)content='<button id="thread" aria-label="将丝线牵向左侧"><span class="eye" aria-hidden="true">←</span><small id="eyeCue">向左牵动丝线</small></button><div class="center" style="left:50%;top:65%;width:90%">2019<br>'+titles[i]+'</div>'
  if(i===6)content+=futureScene()
@@ -2194,9 +2221,10 @@ function go(i,translating=false,unfold=false){
    const ids=targets[i][k]
    const button=document.createElement('button')
    button.className='archive-hit'
-   button.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:min('+size*83+'vh,36vw);height:'+size*100+'%'
+   button.type='button'
+   button.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:min('+size*90+'vh,'+(i===0?43:36)+'vw);height:'+size*104+'%'
    button.setAttribute('aria-label',ids.split(' ').map(id=>ui(archive.find(a=>a.id===id).title)).join(english?', ':'、'))
-   button.onclick=()=>read(ids)
+   button.dataset.read=ids
    stage.append(button)
   })
  }
